@@ -148,10 +148,10 @@
 
 .hero__petal-lower {
   z-index: 3;
-  left: 30.886%;
-  top: 72.779%;
-  width: 11.905%;
-  height: 16.970%;
+  left: 32.011%;
+  top: 74.032%;
+  width: 10.780%;
+  height: 15.148%;
 }
 
 .hero__petal-large {
@@ -203,7 +203,6 @@
   top: 50%;
   width: 14.484%;
   height: 34.396%;
-  transform: scaleX(-1);
   opacity: 0.6;
 }
 

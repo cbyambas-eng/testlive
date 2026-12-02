@@ -91,7 +91,7 @@ export default function Hero() {
       </div>
       <div className="hero__stage">
         {diamonds.map((diamond) => (
-          <DiamondGlow key={`${diamond.left}-${diamond.top}`} {...diamond} />
+          <DiamondGlow key={`${diamond.left}-${diamond.top}`} {...diamond} twinkle />
         ))}
         <GradientOrb
           width="20%"

@@ -115,11 +115,11 @@
 @keyframes petal-sway {
   0%,
   100% {
-    transform: translate3d(0, 0, 0) rotate(var(--sway-a, -2deg));
+    transform: translate3d(0, 0, 0) rotate(var(--sway-a, -3.5deg));
   }
 
   50% {
-    transform: translate3d(var(--sway-x, 6px), var(--sway-y, -8px), 0) rotate(var(--sway-b, 2.5deg));
+    transform: translate3d(var(--sway-x, 6px), var(--sway-y, -8px), 0) rotate(var(--sway-b, 4deg));
   }
 }
 

@@ -1,9 +1,59 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { BackgroundEffects, GradientOrb } from './BackgroundEffects.jsx'
 import Header from './Header.jsx'
 import StippleFlower from './StippleFlower.jsx'
 import { CROP, POINT_COUNT, POINTS_B64, VB_H, VB_W } from './flower2StipplePoints.js'
 import './Hero.css'
+
+function usePrefersReducedMotion() {
+  const [reduced, setReduced] = useState(
+    () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  )
+
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const onChange = () => setReduced(media.matches)
+    media.addEventListener('change', onChange)
+    return () => media.removeEventListener('change', onChange)
+  }, [])
+
+  return reduced
+}
+
+function randomLeft() {
+  return `${Math.round(4 + Math.random() * 78)}%`
+}
+
+function FallingPetal({ src, className, delay, reduced }) {
+  const [hidden, setHidden] = useState(false)
+  const [left, setLeft] = useState(randomLeft)
+
+  if (hidden) return null
+
+  if (reduced) {
+    return (
+      <div className={`hero__art-item ${className}`}>
+        <img src={src} alt="" onError={() => setHidden(true)} />
+      </div>
+    )
+  }
+
+  return (
+    <div className={`hero__art-item ${className}`} style={{ top: 0, left, '--fall-delay': delay }}>
+      <img
+        className="sway-fall"
+        src={src}
+        alt=""
+        onError={() => setHidden(true)}
+        onAnimationIteration={(event) => {
+          const next = randomLeft()
+          event.currentTarget.parentElement.style.left = next
+          setLeft(next)
+        }}
+      />
+    </div>
+  )
+}
 
 function HeroArt({ src, className, style, sway = true }) {
   const [hidden, setHidden] = useState(false)
@@ -21,6 +71,34 @@ function HeroArt({ src, className, style, sway = true }) {
     </div>
   )
 }
+
+const petals = [
+  {
+    src: new URL('../assets/hero/petal-small.png', import.meta.url).href,
+    className: 'hero__petal-small',
+    delay: '0s',
+  },
+  {
+    src: new URL('../assets/hero/petal-upper.png', import.meta.url).href,
+    className: 'hero__petal-upper',
+    delay: '3s',
+  },
+  {
+    src: new URL('../assets/hero/petal-lower.png', import.meta.url).href,
+    className: 'hero__petal-lower',
+    delay: '1.5s',
+  },
+  {
+    src: new URL('../assets/hero/petal-large.png', import.meta.url).href,
+    className: 'hero__petal-large',
+    delay: '6s',
+  },
+  {
+    src: new URL('../assets/hero/petal-tiny.png', import.meta.url).href,
+    className: 'hero__petal-tiny',
+    delay: '9s',
+  },
+]
 
 const orbs = [
   {
@@ -68,6 +146,8 @@ const orbs = [
 ]
 
 export default function Hero() {
+  const reducedMotion = usePrefersReducedMotion()
+
   return (
     <section className="hero" id="top">
       <div className="hero__backdrop" aria-hidden="true">
@@ -107,26 +187,9 @@ export default function Hero() {
           </p>
         </div>
         <div className="hero__art">
-          <HeroArt
-            src={new URL('../assets/hero/petal-small.png', import.meta.url).href}
-            className="hero__petal-small"
-            style={{ '--sway-dur': '8.5s', '--sway-delay': '-2s', '--sway-x': '7px', '--sway-y': '-9px', '--sway-a': '-3deg', '--sway-b': '2.5deg' }}
-          />
-          <HeroArt
-            src={new URL('../assets/hero/petal-upper.png', import.meta.url).href}
-            className="hero__petal-upper"
-            style={{ '--sway-dur': '10s', '--sway-delay': '-4s', '--sway-x': '-8px', '--sway-y': '-6px', '--sway-a': '2deg', '--sway-b': '-3.5deg' }}
-          />
-          <HeroArt
-            src={new URL('../assets/hero/petal-lower.png', import.meta.url).href}
-            className="hero__petal-lower"
-            style={{ '--sway-dur': '9.2s', '--sway-delay': '-1s', '--sway-x': '6px', '--sway-y': '-8px', '--sway-a': '-2deg', '--sway-b': '3deg' }}
-          />
-          <HeroArt
-            src={new URL('../assets/hero/petal-large.png', import.meta.url).href}
-            className="hero__petal-large"
-            style={{ '--sway-dur': '11s', '--sway-delay': '-3s', '--sway-x': '10px', '--sway-y': '-7px', '--sway-a': '-2.5deg', '--sway-b': '2deg' }}
-          />
+          {petals.map((petal) => (
+            <FallingPetal key={petal.className} {...petal} reduced={reducedMotion} />
+          ))}
           <HeroArt
             src={new URL('../assets/hero/leaf.png', import.meta.url).href}
             className="hero__leaf"
@@ -146,11 +209,6 @@ export default function Hero() {
               className="hero__hand-flower-canvas"
             />
           </div>
-          <HeroArt
-            src={new URL('../assets/hero/petal-tiny.png', import.meta.url).href}
-            className="hero__petal-tiny"
-            style={{ '--sway-dur': '7.8s', '--sway-delay': '-2.5s', '--sway-x': '-5px', '--sway-y': '-8px', '--sway-a': '2.5deg', '--sway-b': '-2deg' }}
-          />
           <HeroArt
             src={new URL('../assets/hero/hand.png', import.meta.url).href}
             className="hero__hand"

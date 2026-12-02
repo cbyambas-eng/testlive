@@ -16,3 +16,34 @@
   border-radius: 50%;
   background: var(--orb-gradient, var(--gradient-orb));
 }
+
+.sway-fall {
+  animation: sway-fall 12s linear infinite;
+  animation-delay: var(--fall-delay, 0s);
+  animation-fill-mode: backwards;
+  will-change: transform, opacity;
+}
+
+@keyframes sway-fall {
+  0% {
+    transform: translateY(-10px) rotate(-6deg);
+    opacity: 0.9;
+  }
+
+  50% {
+    transform: translateY(50vh) rotate(6deg);
+    opacity: 0.6;
+  }
+
+  100% {
+    transform: translateY(110vh) rotate(-6deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sway-fall {
+    animation: none;
+    will-change: auto;
+  }
+}

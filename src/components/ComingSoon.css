@@ -1,0 +1,70 @@
+.coming-soon {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--space-64);
+  background: var(--color-panel-teaser);
+  border-radius: var(--radius-card);
+  padding: var(--space-6);
+  text-align: left;
+}
+
+.coming-soon__pill {
+  margin: 0;
+  border: 1px solid var(--color-text-primary);
+  border-radius: var(--radius-button);
+  padding: var(--space-1) var(--space-2);
+  font-family: var(--font-body);
+  font-size: var(--text-nav);
+  font-weight: 400;
+  line-height: 24px;
+  color: var(--color-text-primary);
+  flex: 0 0 auto;
+}
+
+.coming-soon__row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.coming-soon__logo {
+  display: block;
+  flex: 0 0 auto;
+  width: 74px;
+  height: 86px;
+}
+
+.coming-soon__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  text-align: left;
+}
+
+.coming-soon__name {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: var(--text-company-name);
+  line-height: normal;
+  color: var(--color-text-primary);
+}
+
+.coming-soon__title {
+  font-family: var(--font-display);
+  font-size: var(--text-project-title);
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: 0.18px;
+  color: var(--color-text-primary);
+}
+
+@media (max-width: 720px) {
+  .coming-soon {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

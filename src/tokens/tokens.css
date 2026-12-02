@@ -1,0 +1,55 @@
+:root {
+  --color-bg-hero-1: #050505;
+  --color-bg-hero-2: #1a1c1a;
+  --color-bg-hero-3: #686060;
+  --color-bg-page: #0f0e0e;
+  --color-panel-olive: #484637;
+  --color-panel-maroon: #4d3f3f;
+  --color-panel-dark: #2b2b2b;
+  --color-panel-teaser: #171917;
+  --color-frame-bg: #242528;
+  --color-frame-border: #515257;
+  --color-frame-bezel: #101113;
+  --color-text-primary: #f3f3f3;
+  --color-text-white: #ffffff;
+  --color-accent: #9cb68f;
+  --color-text-muted: #787777;
+  --color-case-button-border: #e8e8e8;
+  --color-case-button-text: #f1f1f1;
+  --color-frame-glass: #000000;
+  --color-device-metal: #c6c6c3;
+
+  --font-display: 'Vidaloka', serif;
+  --font-body: 'Raleway', sans-serif;
+  --text-hero: 96px;
+  --text-page-title: 64px;
+  --text-project-title: 36px;
+  --text-nav: 16px;
+  --text-logo: 18px;
+  --text-body: 18px;
+  --text-meta: 20px;
+  --text-company-name: 20px;
+
+  --space-1: 8px;
+  --space-2: 12px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+  --space-7: 96px;
+  --space-64: 64px;
+
+  --radius-button: 6px;
+  --radius-card: 12px;
+  --radius-bezel: 11px;
+  --radius-frame: 14px;
+
+  --noise-opacity: 0.25;
+  --gradient-orb-1: radial-gradient(ellipse 21.255% 21.255% at 50% 50%, rgba(77, 63, 63, 0.6) 0%, rgba(58, 61, 57, 0) 100%);
+  --gradient-orb-2: radial-gradient(ellipse 39.013% 39.013% at 53.475% 54.181%, rgba(64, 55, 55, 0.2) 0%, rgba(41, 42, 40, 0.8) 30.972%, rgba(25, 27, 24, 0) 100%);
+  --gradient-orb-3: radial-gradient(ellipse 46.897% 46.896% at 50% 50%, rgba(254, 253, 253, 0.7) 0%, rgba(197, 197, 196, 0.525) 25%, rgba(139, 140, 139, 0.35) 50%, rgba(82, 84, 81, 0.175) 75%, rgba(25, 27, 24, 0) 100%);
+  --gradient-orb-4: radial-gradient(ellipse 54.694% 54.693% at 50% 50%, rgba(102, 102, 102, 1) 0%, rgba(64, 64, 63, 0.5) 50%, rgba(25, 27, 24, 0) 100%);
+  --gradient-orb-5: radial-gradient(ellipse 21.255% 21.255% at 50% 50%, rgba(77, 63, 63, 0.6) 0%, rgba(58, 61, 57, 0) 100%);
+  --gradient-orb: var(--gradient-orb-4);
+  --gradient-glow: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(58, 58, 58, 1) 0%, rgba(25, 27, 24, 0) 100%);
+}

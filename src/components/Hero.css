@@ -1,0 +1,242 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  background: linear-gradient(
+    180deg,
+    var(--color-bg-hero-1) 0%,
+    var(--color-bg-hero-2) 58.173%,
+    var(--color-bg-hero-3) 100%
+  );
+}
+
+.hero__backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero__stage {
+  container-type: inline-size;
+  position: relative;
+  z-index: 1;
+  width: min(1512px, 100%);
+  aspect-ratio: 1512 / 878;
+}
+
+.hero__stage .gradient-orb {
+  z-index: 0;
+}
+
+.hero .header {
+  position: absolute;
+  z-index: 2;
+  top: 7.062%;
+  left: 6.614%;
+  width: 86.772%;
+  padding: 0;
+}
+
+.hero__copy {
+  position: absolute;
+  z-index: 2;
+  top: 26.538%;
+  left: 6.614%;
+  width: 42.925%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-5);
+}
+
+.hero__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+  width: 100%;
+}
+
+.hero__line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-meta);
+  font-weight: 400;
+  line-height: 30px;
+  color: var(--color-text-primary);
+}
+
+.hero__dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: 0 0 auto;
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-size: min(var(--text-hero), 6.35cqi);
+  font-weight: 400;
+  line-height: normal;
+  color: var(--color-text-primary);
+}
+
+.hero__art-item {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero__art-item img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+.hero__sway {
+  transform-origin: 50% 40%;
+  animation: petal-sway var(--sway-dur, 9s) ease-in-out infinite;
+  animation-delay: var(--sway-delay, 0s);
+}
+
+@keyframes petal-sway {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(var(--sway-a, -2deg));
+  }
+
+  50% {
+    transform: translate3d(var(--sway-x, 6px), var(--sway-y, -8px), 0) rotate(var(--sway-b, 2.5deg));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__sway {
+    animation: none;
+  }
+}
+
+.hero__petal-small {
+  left: 44.974%;
+  top: 66.401%;
+  width: 5.688%;
+  height: 9.453%;
+}
+
+.hero__petal-upper {
+  left: 47.950%;
+  top: 52.733%;
+  width: 11.905%;
+  height: 16.970%;
+}
+
+.hero__petal-lower {
+  left: 30.886%;
+  top: 72.779%;
+  width: 11.905%;
+  height: 16.970%;
+}
+
+.hero__petal-large {
+  left: 2.315%;
+  top: 69.134%;
+  width: 19.180%;
+  height: 27.335%;
+}
+
+.hero__leaf {
+  left: 30.886%;
+  top: 72.779%;
+  width: 11.905%;
+  height: 16.970%;
+}
+
+.hero__flower {
+  left: 59.855%;
+  top: 14.920%;
+  width: 30.026%;
+  height: 75.626%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero__flower-canvas {
+  position: absolute;
+  left: -73.2%;
+  top: 0;
+  width: 242.61%;
+  height: 99.94%;
+  display: block;
+  pointer-events: auto;
+}
+
+.hero__petal-tiny {
+  left: 55.754%;
+  top: 82.005%;
+  width: 6.151%;
+  height: 10.251%;
+}
+
+.hero__hand-flower {
+  left: 78.5%;
+  top: 70%;
+  width: 14.484%;
+  height: 34.396%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero__hand-flower-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: auto;
+}
+
+.hero__hand {
+  z-index: 3;
+  left: 67.063%;
+  top: 64.465%;
+  width: 24.735%;
+  height: 48.064%;
+}
+
+@media (max-width: 800px) {
+  .hero__stage {
+    aspect-ratio: auto;
+    min-height: 100vh;
+    width: 100%;
+  }
+
+  .hero .header {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: auto;
+    padding: var(--space-4);
+  }
+
+  .hero__copy {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: auto;
+    padding: var(--space-6) var(--space-4);
+  }
+
+  .hero__title {
+    font-size: var(--text-page-title);
+  }
+}

@@ -78,8 +78,12 @@ export default function Hero() {
         ))}
       </div>
       <div className="hero__stage">
-        <DiamondGlow width="22.354%" height="33.713%" top="9.909%" left="83.466%" />
-        <DiamondGlow width="13.757%" height="20.729%" top="32.005%" left="50%" />
+        <DiamondGlow twinkle width="22.354%" height="33.713%" top="9.909%" left="83.466%" />
+        <DiamondGlow twinkle width="13.757%" height="20.729%" top="32.005%" left="50%" />
+        <DiamondGlow twinkle width="13.228%" height="20.046%" top="15.034%" left="24.471%" />
+        <DiamondGlow twinkle width="13.228%" height="20.046%" top="46.924%" left="48.082%" />
+        <DiamondGlow twinkle width="12.566%" height="18.907%" top="7.631%" left="33.399%" />
+        <DiamondGlow twinkle width="12.566%" height="18.907%" top="72.551%" left="20.172%" />
         <GradientOrb
           width="20%"
           height="22%"

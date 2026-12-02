@@ -191,20 +191,35 @@
   height: 10.251%;
 }
 
-.hero__hand-flower {
-  left: 78.5%;
-  top: 70%;
+.hero__second-flower {
+  left: 89.484%;
+  top: 50%;
   width: 14.484%;
   height: 34.396%;
-  overflow: hidden;
-  pointer-events: none;
 }
 
-.hero__hand-flower-canvas {
-  width: 100%;
-  height: 100%;
-  display: block;
-  pointer-events: auto;
+.hero__second-flower-sway {
+  transform-origin: 18% 96%;
+  animation: second-flower-sway 9s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes second-flower-sway {
+  0%,
+  100% {
+    transform: rotate(-2.2deg);
+  }
+
+  50% {
+    transform: rotate(2.2deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__second-flower-sway {
+    animation: none;
+    will-change: auto;
+  }
 }
 
 .hero__hand {

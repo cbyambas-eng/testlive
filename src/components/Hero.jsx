@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { BackgroundEffects, GradientOrb } from './BackgroundEffects.jsx'
 import Header from './Header.jsx'
 import StippleFlower from './StippleFlower.jsx'
-import { CROP, POINT_COUNT, POINTS_B64, VB_H, VB_W } from './flower2StipplePoints.js'
 import './Hero.css'
 
 function Petal({ src, place, name }) {
@@ -156,15 +155,11 @@ export default function Hero() {
           <div className="hero__art-item hero__flower">
             <StippleFlower />
           </div>
-          <div className="hero__art-item hero__hand-flower">
-            <StippleFlower
-              pointCount={POINT_COUNT}
-              pointsB64={POINTS_B64}
-              viewWidth={VB_W}
-              viewHeight={VB_H}
-              crop={CROP}
-              mirror
-              className="hero__hand-flower-canvas"
+          <div className="hero__art-item hero__second-flower">
+            <img
+              className="hero__second-flower-sway"
+              src={new URL('../assets/hero/second-flower.png', import.meta.url).href}
+              alt=""
             />
           </div>
           <HeroArt

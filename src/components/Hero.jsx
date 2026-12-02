@@ -68,6 +68,18 @@ const orbs = [
   },
 ]
 
+const diamonds = [
+  { width: '22.354%', height: '33.713%', top: '9.909%', left: '83.466%' },
+  { width: '22.354%', height: '33.713%', top: '7.062%', left: '20.437%' },
+  { width: '13.757%', height: '20.729%', top: '32.005%', left: '50%' },
+  { width: '8.995%', height: '13.554%', top: '20.273%', left: '43.452%' },
+  { width: '8.995%', height: '13.554%', top: '9.226%', left: '49.537%' },
+  { width: '8.995%', height: '13.554%', top: '34.510%', left: '87.302%' },
+  { width: '8.995%', height: '13.554%', top: '8.428%', left: '19.114%' },
+  { width: '13.757%', height: '20.729%', top: '9.909%', left: '58.862%' },
+  { width: '13.757%', height: '20.729%', top: '24.829%', left: '-2.579%' },
+]
+
 export default function Hero() {
   return (
     <section className="hero" id="top">
@@ -78,12 +90,9 @@ export default function Hero() {
         ))}
       </div>
       <div className="hero__stage">
-        <DiamondGlow twinkle width="22.354%" height="33.713%" top="9.909%" left="83.466%" />
-        <DiamondGlow twinkle width="13.757%" height="20.729%" top="32.005%" left="50%" />
-        <DiamondGlow twinkle width="13.228%" height="20.046%" top="15.034%" left="24.471%" />
-        <DiamondGlow twinkle width="13.228%" height="20.046%" top="46.924%" left="48.082%" />
-        <DiamondGlow twinkle width="12.566%" height="18.907%" top="7.631%" left="33.399%" />
-        <DiamondGlow twinkle width="12.566%" height="18.907%" top="72.551%" left="20.172%" />
+        {diamonds.map((diamond) => (
+          <DiamondGlow key={`${diamond.left}-${diamond.top}`} {...diamond} />
+        ))}
         <GradientOrb
           width="20%"
           height="22%"

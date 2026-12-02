@@ -66,20 +66,6 @@ const orbs = [
     left: '-9.92%',
     gradient: 'var(--gradient-orb-1)',
   },
-  {
-    width: '22.35%',
-    height: '33.71%',
-    top: '9.91%',
-    left: '83.47%',
-    gradient: 'var(--gradient-glow)',
-  },
-  {
-    width: '13.76%',
-    height: '20.73%',
-    top: '32.00%',
-    left: '50.00%',
-    gradient: 'var(--gradient-glow)',
-  },
 ]
 
 export default function Hero() {
@@ -92,6 +78,8 @@ export default function Hero() {
         ))}
       </div>
       <div className="hero__stage">
+        <div className="hero__diamond hero__diamond--large" aria-hidden="true" />
+        <div className="hero__diamond hero__diamond--small" aria-hidden="true" />
         <GradientOrb
           width="20%"
           height="22%"

@@ -198,51 +198,6 @@
   height: 34.396%;
 }
 
-.hero__diamond {
-  position: absolute;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.hero__diamond--large {
-  left: 83.466%;
-  top: 9.909%;
-  width: 22.354%;
-  height: 33.713%;
-}
-
-.hero__diamond--small {
-  left: 50%;
-  top: 32.005%;
-  width: 13.757%;
-  height: 20.729%;
-}
-
-.hero__diamond::before,
-.hero__diamond::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%) rotate(45deg);
-}
-
-.hero__diamond::before {
-  z-index: 1;
-  width: 24%;
-  height: 24%;
-  background: radial-gradient(circle, #bdbdbf 0%, #6e6e70 42%, #3c3c3e 78%, #2a2a2c 100%);
-  filter: drop-shadow(0 0 7px rgba(236, 236, 236, 0.55));
-}
-
-.hero__diamond::after {
-  z-index: 0;
-  width: 30%;
-  height: 30%;
-  background: rgba(210, 210, 210, 0.28);
-  filter: blur(5px);
-}
-
 .hero__second-flower-sway {
   transform-origin: 18% 96%;
   animation: second-flower-sway 9s ease-in-out infinite;

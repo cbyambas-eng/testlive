@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { BackgroundEffects, GradientOrb } from './BackgroundEffects.jsx'
+import { BackgroundEffects, DiamondGlow, GradientOrb } from './BackgroundEffects.jsx'
 import Header from './Header.jsx'
 import StippleFlower from './StippleFlower.jsx'
 import './Hero.css'
@@ -78,8 +78,8 @@ export default function Hero() {
         ))}
       </div>
       <div className="hero__stage">
-        <div className="hero__diamond hero__diamond--large" aria-hidden="true" />
-        <div className="hero__diamond hero__diamond--small" aria-hidden="true" />
+        <DiamondGlow width="22.354%" height="33.713%" top="9.909%" left="83.466%" />
+        <DiamondGlow width="13.757%" height="20.729%" top="32.005%" left="50%" />
         <GradientOrb
           width="20%"
           height="22%"

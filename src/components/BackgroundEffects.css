@@ -17,6 +17,32 @@
   background: var(--orb-gradient, var(--gradient-orb));
 }
 
+.diamond-glow {
+  position: absolute;
+  pointer-events: none;
+  background: var(--gradient-diamond) center / 100% 100% no-repeat;
+}
+
+.diamond-glow--twinkle {
+  animation: diamond-twinkle 5s ease-in-out infinite alternate;
+}
+
+@keyframes diamond-twinkle {
+  from {
+    opacity: 0.6;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .diamond-glow--twinkle {
+    animation: none;
+  }
+}
+
 .petal-fall,
 .petal-swing {
   width: 100%;

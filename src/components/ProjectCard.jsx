@@ -1,16 +1,35 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Button from './Button.jsx'
 import './ProjectCard.css'
 
 function ProjectScreen({ kind, src, imageAlt }) {
   const [failed, setFailed] = useState(false)
+  const videoRef = useRef(null)
+
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video) return undefined
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        const playPromise = video.play()
+        if (playPromise) playPromise.catch(() => {})
+      } else {
+        video.pause()
+      }
+    })
+
+    observer.observe(video)
+    return () => observer.disconnect()
+  }, [src])
 
   if (kind === 'video' && src) {
     return (
       <video
+        ref={videoRef}
         className="project-card__image"
         src={src}
-        autoPlay
+        preload="none"
         loop
         muted
         playsInline

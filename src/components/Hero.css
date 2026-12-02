@@ -109,6 +109,7 @@
   transform-origin: 50% 40%;
   animation: petal-sway var(--sway-dur, 9s) ease-in-out infinite;
   animation-delay: var(--sway-delay, 0s);
+  will-change: transform;
 }
 
 @keyframes petal-sway {
@@ -125,6 +126,7 @@
 @media (prefers-reduced-motion: reduce) {
   .hero__sway {
     animation: none;
+    will-change: auto;
   }
 }
 

@@ -123,16 +123,6 @@ export default function Hero() {
         </div>
         <div className="hero__art">
           <Petal
-            src={new URL('../assets/hero/petal-large.png', import.meta.url).href}
-            place="hero__petal-large"
-            name="petal-large"
-          />
-          <Petal
-            src={new URL('../assets/hero/petal-lower.png', import.meta.url).href}
-            place="hero__petal-lower"
-            name="petal-lower"
-          />
-          <Petal
             src={new URL('../assets/hero/petal-small.png', import.meta.url).href}
             place="hero__petal-small"
             name="petal-small"
@@ -143,18 +133,20 @@ export default function Hero() {
             name="petal-upper"
           />
           <Petal
-            src={new URL('../assets/hero/petal-tiny.png', import.meta.url).href}
-            place="hero__petal-tiny"
-            name="petal-tiny"
+            src={new URL('../assets/hero/petal-lower.png', import.meta.url).href}
+            place="hero__petal-lower"
+            name="petal-lower"
+          />
+          <Petal
+            src={new URL('../assets/hero/petal-large.png', import.meta.url).href}
+            place="hero__petal-large"
+            name="petal-large"
           />
           <HeroArt
             src={new URL('../assets/hero/leaf.png', import.meta.url).href}
             className="hero__leaf"
             style={{ '--sway-dur': '9.6s', '--sway-delay': '-5s', '--sway-x': '5px', '--sway-y': '-6px', '--sway-a': '-3.5deg', '--sway-b': '4deg' }}
           />
-          <div className="hero__art-item hero__flower">
-            <StippleFlower />
-          </div>
           <div className="hero__art-item hero__second-flower">
             <img
               className="hero__second-flower-sway"
@@ -162,6 +154,14 @@ export default function Hero() {
               alt=""
             />
           </div>
+          <div className="hero__art-item hero__flower">
+            <StippleFlower />
+          </div>
+          <Petal
+            src={new URL('../assets/hero/petal-tiny.png', import.meta.url).href}
+            place="hero__petal-tiny"
+            name="petal-tiny"
+          />
           <HeroArt
             src={new URL('../assets/hero/hand.png', import.meta.url).href}
             className="hero__hand"

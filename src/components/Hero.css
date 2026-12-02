@@ -37,7 +37,7 @@
 
 .hero .header {
   position: absolute;
-  z-index: 2;
+  z-index: 10;
   top: 7.062%;
   left: 6.614%;
   width: 86.772%;
@@ -46,7 +46,7 @@
 
 .hero__copy {
   position: absolute;
-  z-index: 2;
+  z-index: 10;
   top: 26.538%;
   left: 6.614%;
   width: 42.925%;
@@ -131,6 +131,7 @@
 }
 
 .hero__petal-small {
+  z-index: 1;
   left: 44.974%;
   top: 66.401%;
   width: 5.688%;
@@ -138,6 +139,7 @@
 }
 
 .hero__petal-upper {
+  z-index: 2;
   left: 47.950%;
   top: 52.733%;
   width: 11.905%;
@@ -145,6 +147,7 @@
 }
 
 .hero__petal-lower {
+  z-index: 3;
   left: 30.886%;
   top: 72.779%;
   width: 11.905%;
@@ -152,6 +155,7 @@
 }
 
 .hero__petal-large {
+  z-index: 4;
   left: 2.315%;
   top: 69.134%;
   width: 19.180%;
@@ -166,6 +170,7 @@
 }
 
 .hero__flower {
+  z-index: 6;
   left: 59.855%;
   top: 14.920%;
   width: 30.026%;
@@ -185,6 +190,7 @@
 }
 
 .hero__petal-tiny {
+  z-index: 7;
   left: 55.754%;
   top: 82.005%;
   width: 6.151%;
@@ -192,10 +198,13 @@
 }
 
 .hero__second-flower {
-  left: 89.484%;
+  z-index: 5;
+  left: 75%;
   top: 50%;
   width: 14.484%;
   height: 34.396%;
+  transform: scaleX(-1);
+  opacity: 0.6;
 }
 
 .hero__second-flower-sway {
@@ -223,11 +232,16 @@
 }
 
 .hero__hand {
-  z-index: 3;
+  z-index: 8;
   left: 67.063%;
   top: 64.465%;
   width: 24.735%;
-  height: 48.064%;
+  height: 35.535%;
+}
+
+.hero__hand img {
+  object-fit: cover;
+  object-position: top center;
 }
 
 @media (max-width: 800px) {

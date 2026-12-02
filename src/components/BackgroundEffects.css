@@ -24,22 +24,37 @@
 }
 
 .diamond-glow--twinkle {
-  animation: diamond-twinkle 5s ease-in-out infinite alternate;
+  opacity: 0.5;
+  animation: diamond-twinkle var(--twinkle-cycle, 18s) ease-in-out infinite;
+  animation-delay: calc(var(--twinkle-phase, 0) * -2s);
 }
 
 @keyframes diamond-twinkle {
-  from {
-    opacity: 0.6;
+  0% {
+    opacity: 0.5;
+    transform: scale(1);
   }
 
-  to {
+  12% {
     opacity: 1;
+    transform: scale(1.06);
+  }
+
+  30% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0.5;
+    transform: scale(1);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .diamond-glow--twinkle {
     animation: none;
+    opacity: 0.75;
   }
 }
 

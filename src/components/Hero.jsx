@@ -69,15 +69,15 @@ const orbs = [
 ]
 
 const diamonds = [
-  { width: '22.354%', height: '33.713%', top: '9.909%', left: '83.466%' },
-  { width: '22.354%', height: '33.713%', top: '7.062%', left: '20.437%' },
-  { width: '13.757%', height: '20.729%', top: '32.005%', left: '50%' },
-  { width: '8.995%', height: '13.554%', top: '20.273%', left: '43.452%' },
-  { width: '8.995%', height: '13.554%', top: '9.226%', left: '49.537%' },
-  { width: '8.995%', height: '13.554%', top: '34.510%', left: '87.302%' },
-  { width: '8.995%', height: '13.554%', top: '8.428%', left: '19.114%' },
-  { width: '13.757%', height: '20.729%', top: '9.909%', left: '58.862%' },
-  { width: '13.757%', height: '20.729%', top: '24.829%', left: '-2.579%' },
+  { width: '22.354%', height: '33.713%', top: '9.909%', left: '83.466%', phase: 0 },
+  { width: '22.354%', height: '33.713%', top: '7.062%', left: '20.437%', phase: 7 },
+  { width: '13.757%', height: '20.729%', top: '32.005%', left: '50%', phase: 2 },
+  { width: '8.995%', height: '13.554%', top: '20.273%', left: '43.452%', phase: 5 },
+  { width: '8.995%', height: '13.554%', top: '9.226%', left: '49.537%', phase: 8 },
+  { width: '8.995%', height: '13.554%', top: '34.510%', left: '87.302%', phase: 4 },
+  { width: '8.995%', height: '13.554%', top: '8.428%', left: '19.114%', phase: 3 },
+  { width: '13.757%', height: '20.729%', top: '9.909%', left: '58.862%', phase: 6 },
+  { width: '13.757%', height: '20.729%', top: '24.829%', left: '-2.579%', phase: 1 },
 ]
 
 export default function Hero() {

@@ -5,6 +5,22 @@ import StippleFlower from './StippleFlower.jsx'
 import { CROP, POINT_COUNT, POINTS_B64, VB_H, VB_W } from './flower2StipplePoints.js'
 import './Hero.css'
 
+function Petal({ src, place, name }) {
+  const [hidden, setHidden] = useState(false)
+
+  if (hidden) return null
+
+  return (
+    <div className={`hero__art-item petal ${place} ${name}`}>
+      <div className="petal-fall">
+        <div className="petal-swing">
+          <img src={src} alt="" onError={() => setHidden(true)} />
+        </div>
+      </div>
+    </div>
+  )
+}
+
 function HeroArt({ src, className, style, sway = true }) {
   const [hidden, setHidden] = useState(false)
 
@@ -107,25 +123,30 @@ export default function Hero() {
           </p>
         </div>
         <div className="hero__art">
-          <HeroArt
-            src={new URL('../assets/hero/petal-small.png', import.meta.url).href}
-            className="hero__petal-small"
-            style={{ '--sway-dur': '8.5s', '--sway-delay': '-2s', '--sway-x': '7px', '--sway-y': '-9px', '--sway-a': '-4.5deg', '--sway-b': '4deg' }}
-          />
-          <HeroArt
-            src={new URL('../assets/hero/petal-upper.png', import.meta.url).href}
-            className="hero__petal-upper"
-            style={{ '--sway-dur': '10s', '--sway-delay': '-4s', '--sway-x': '-8px', '--sway-y': '-6px', '--sway-a': '3.5deg', '--sway-b': '-5deg' }}
-          />
-          <HeroArt
-            src={new URL('../assets/hero/petal-lower.png', import.meta.url).href}
-            className="hero__petal-lower"
-            style={{ '--sway-dur': '9.2s', '--sway-delay': '-1s', '--sway-x': '6px', '--sway-y': '-8px', '--sway-a': '-3.5deg', '--sway-b': '4.5deg' }}
-          />
-          <HeroArt
+          <Petal
             src={new URL('../assets/hero/petal-large.png', import.meta.url).href}
-            className="hero__petal-large"
-            style={{ '--sway-dur': '11s', '--sway-delay': '-3s', '--sway-x': '10px', '--sway-y': '-7px', '--sway-a': '-4deg', '--sway-b': '3.5deg' }}
+            place="hero__petal-large"
+            name="petal-large"
+          />
+          <Petal
+            src={new URL('../assets/hero/petal-lower.png', import.meta.url).href}
+            place="hero__petal-lower"
+            name="petal-lower"
+          />
+          <Petal
+            src={new URL('../assets/hero/petal-small.png', import.meta.url).href}
+            place="hero__petal-small"
+            name="petal-small"
+          />
+          <Petal
+            src={new URL('../assets/hero/petal-upper.png', import.meta.url).href}
+            place="hero__petal-upper"
+            name="petal-upper"
+          />
+          <Petal
+            src={new URL('../assets/hero/petal-tiny.png', import.meta.url).href}
+            place="hero__petal-tiny"
+            name="petal-tiny"
           />
           <HeroArt
             src={new URL('../assets/hero/leaf.png', import.meta.url).href}
@@ -146,11 +167,6 @@ export default function Hero() {
               className="hero__hand-flower-canvas"
             />
           </div>
-          <HeroArt
-            src={new URL('../assets/hero/petal-tiny.png', import.meta.url).href}
-            className="hero__petal-tiny"
-            style={{ '--sway-dur': '7.8s', '--sway-delay': '-2.5s', '--sway-x': '-5px', '--sway-y': '-8px', '--sway-a': '4deg', '--sway-b': '-3.5deg' }}
-          />
           <HeroArt
             src={new URL('../assets/hero/hand.png', import.meta.url).href}
             className="hero__hand"

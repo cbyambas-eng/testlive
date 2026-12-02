@@ -16,3 +16,69 @@
   border-radius: 50%;
   background: var(--orb-gradient, var(--gradient-orb));
 }
+
+.petal-fall,
+.petal-swing {
+  width: 100%;
+  height: 100%;
+}
+
+.petal-fall {
+  animation: petal-drop 10s linear infinite;
+  will-change: transform;
+}
+
+.petal-swing {
+  animation: petal-swing 2.55s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.petal-large .petal-fall { animation-delay: 0s; }
+.petal-lower .petal-fall { animation-delay: -2s; }
+.petal-small .petal-fall { animation-delay: -4s; }
+.petal-upper .petal-fall { animation-delay: -6s; }
+.petal-tiny .petal-fall { animation-delay: -8s; }
+
+.petal-large .petal-swing { animation-delay: 0s; }
+.petal-lower .petal-swing { animation-delay: -0.64s; }
+.petal-small .petal-swing { animation-delay: -1.27s; }
+.petal-upper .petal-swing { animation-delay: -1.91s; }
+.petal-tiny .petal-swing { animation-delay: -2.55s; }
+
+@keyframes petal-drop {
+  0% {
+    transform: translateY(-260px);
+    opacity: 0;
+  }
+
+  12% {
+    opacity: 1;
+  }
+
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(320px);
+    opacity: 0;
+  }
+}
+
+@keyframes petal-swing {
+  from {
+    transform: translateX(-19.6px) rotate(-9.8deg);
+  }
+
+  to {
+    transform: translateX(19.6px) rotate(9.8deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .petal-fall,
+  .petal-swing {
+    animation: none;
+    will-change: auto;
+  }
+}

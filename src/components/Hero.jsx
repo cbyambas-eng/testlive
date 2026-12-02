@@ -142,11 +142,6 @@ export default function Hero() {
             place="hero__petal-large"
             name="petal-large"
           />
-          <HeroArt
-            src={new URL('../assets/hero/leaf.png', import.meta.url).href}
-            className="hero__leaf"
-            style={{ '--sway-dur': '9.6s', '--sway-delay': '-5s', '--sway-x': '5px', '--sway-y': '-6px', '--sway-a': '-3.5deg', '--sway-b': '4deg' }}
-          />
           <div className="hero__art-item hero__second-flower">
             <img
               className="hero__second-flower-sway"

@@ -13,6 +13,10 @@
   --color-text-primary: #f3f3f3;
   --color-text-white: #ffffff;
   --color-accent: #9cb68f;
+  --color-light-bg: #f8f8f8;
+  --color-light-text: #1c1c1c;
+  --color-light-line: #e4e4e4;
+  --color-accent-on-light: #5e7853; /* #9cb68f is only 2.1:1 on #f8f8f8, this is 4.6:1 */
   --color-text-muted: #787777;
   --color-case-button-border: #e8e8e8;
   --color-case-button-text: #f1f1f1;

@@ -3,7 +3,7 @@ import ComingSoon from './ComingSoon.jsx'
 import ProjectCard from './ProjectCard.jsx'
 import './SelectedWork.css'
 
-export const projects = [
+const projects = [
   {
     panelColor: 'var(--color-panel-olive)',
     role: 'Lead Designer',

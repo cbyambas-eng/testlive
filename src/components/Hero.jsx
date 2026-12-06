@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { BackgroundEffects, DiamondGlow, GradientOrb } from './BackgroundEffects.jsx'
-import Header from './Header.jsx'
 import StippleFlower from './StippleFlower.jsx'
 import './Hero.css'
 
@@ -82,7 +81,7 @@ const diamonds = [
 
 export default function Hero() {
   return (
-    <section className="hero" id="top">
+    <section className="hero" id="top" data-tone="dark">
       <div className="hero__backdrop" aria-hidden="true">
         <BackgroundEffects />
         {orbs.map((orb) => (
@@ -100,7 +99,6 @@ export default function Hero() {
           left="70%"
           gradient="var(--gradient-orb-3)"
         />
-        <Header />
         <div className="hero__copy">
           <div className="hero__intro">
             <p className="hero__line">

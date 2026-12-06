@@ -92,7 +92,7 @@ const projects = [
 
 export default function SelectedWork() {
   return (
-    <section className="selected-work" id="about" aria-labelledby="selected-work-title">
+    <section className="selected-work" id="about" data-tone="dark" aria-labelledby="selected-work-title">
       <BackgroundEffects />
       <GradientOrb
         width="512px"

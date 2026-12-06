@@ -35,15 +35,6 @@
   z-index: 0;
 }
 
-.hero .header {
-  position: absolute;
-  z-index: 10;
-  top: 7.062%;
-  left: 6.614%;
-  width: 86.772%;
-  padding: 0;
-}
-
 .hero__copy {
   position: absolute;
   z-index: 10;
@@ -240,14 +231,6 @@
     aspect-ratio: auto;
     min-height: 100vh;
     width: 100%;
-  }
-
-  .hero .header {
-    position: relative;
-    top: auto;
-    left: auto;
-    width: auto;
-    padding: var(--space-4);
   }
 
   .hero__copy {

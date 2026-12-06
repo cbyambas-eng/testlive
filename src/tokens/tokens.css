@@ -13,6 +13,10 @@
   --color-text-primary: #f3f3f3;
   --color-text-white: #ffffff;
   --color-accent: #9cb68f;
+  --color-light-bg: #f8f8f8;
+  --color-light-text: #1c1c1c;
+  --color-light-line: #e4e4e4;
+  --color-accent-on-light: #5e7853;
   --color-text-muted: #787777;
   --color-case-button-border: #e8e8e8;
   --color-case-button-text: #f1f1f1;
@@ -52,4 +56,25 @@
   --gradient-orb-5: radial-gradient(ellipse 21.255% 21.255% at 50% 50%, rgba(77, 63, 63, 0.6) 0%, rgba(58, 61, 57, 0) 100%);
   --gradient-orb: var(--gradient-orb-4);
   --gradient-diamond: url("data:image/svg+xml;utf8,<svg viewBox='0 0 338 296' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><g transform='matrix(-9.5948e-7 5.25 -5.9951 -0.018962 169 148)'><rect height='535.61' width='535.72' fill='url(%23grad)' id='quad' shape-rendering='crispEdges'/><use href='%23quad' transform='scale(1 -1)'/><use href='%23quad' transform='scale(-1 1)'/><use href='%23quad' transform='scale(-1 -1)'/></g><defs><linearGradient id='grad' gradientUnits='userSpaceOnUse' x2='5' y2='5'><stop stop-color='rgba(58,58,58,1)' offset='0'/><stop stop-color='rgba(25,27,24,0)' offset='1'/></linearGradient></defs></svg>");
+}
+
+:root,
+[data-tone="dark"] {
+  --tone-text: #f3f3f3;
+  --tone-accent: #9cb68f;
+  --tone-mark-ring: #64745c;
+  --tone-mark-fill: #93ac87;
+  --tone-bar: rgba(15, 14, 14, 0.92);
+  --tone-bar-line: rgba(243, 243, 243, 0.08);
+  --tone-bar-blur: 0px;
+}
+
+[data-tone="light"] {
+  --tone-text: #1c1c1c;
+  --tone-accent: #5e7853;
+  --tone-mark-ring: #5e7853;
+  --tone-mark-fill: #7f9a72;
+  --tone-bar: rgba(248, 248, 248, 0.9);
+  --tone-bar-line: #e4e4e4;
+  --tone-bar-blur: 12px;
 }

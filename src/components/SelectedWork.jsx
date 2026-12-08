@@ -149,9 +149,8 @@ export default function SelectedWork() {
           {projects.map((project) => (
             <ProjectCard key={project.caseStudyHref} {...project} />
           ))}
-          {layout === 'grid' ? <ComingSoon /> : null}
         </div>
-        {layout === 'grid' ? null : <ComingSoon />}
+        <ComingSoon />
       </div>
     </section>
   )

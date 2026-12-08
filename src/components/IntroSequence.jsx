@@ -3,7 +3,7 @@ import './IntroSequence.css'
 
 const GREETING = 'hey, i am chuka'
 const PETAL_SRC = new URL('../assets/hero/petal-upper.png', import.meta.url).href
-const FALL_MS = 3800
+const FALL_MS = 5700
 const FALL_EASE = 'cubic-bezier(0.33, 0.08, 0.35, 1)'
 
 function wait(ms) {
@@ -116,18 +116,18 @@ export default function IntroSequence({ reduced = false, onReveal, onComplete, o
         }, 50)
         later(1000, () => window.clearInterval(retryId))
       }
-      later(3600, () => {
+      later(5400, () => {
         if (!stopped) onRevealRef.current('flora')
       })
-      later(4000, () => {
+      later(6000, () => {
         if (!stopped) onRevealRef.current('hand')
       })
-      later(4400, () => {
+      later(6600, () => {
         if (!stopped) onRevealRef.current('copy')
       })
-      later(5000, () => stop('done'))
+      later(7500, () => stop('done'))
     } else {
-      later(2800, () => stop('done'))
+      later(4200, () => stop('done'))
     }
 
     const stageObserver = new ResizeObserver(() => retarget())
@@ -166,7 +166,7 @@ export default function IntroSequence({ reduced = false, onReveal, onComplete, o
           /* type with whatever font is available */
         }
         if (stopped) return
-        const remaining = 300 - (performance.now() - startedAt)
+        const remaining = 450 - (performance.now() - startedAt)
         if (remaining > 0) await wait(remaining)
         if (stopped) return
         let count = 0
@@ -174,7 +174,7 @@ export default function IntroSequence({ reduced = false, onReveal, onComplete, o
           if (stopped) return
           count += 1
           setTyped(GREETING.slice(0, count))
-          if (count < GREETING.length) typeTimer = window.setTimeout(step, 80)
+          if (count < GREETING.length) typeTimer = window.setTimeout(step, 120)
         }
         step()
       }

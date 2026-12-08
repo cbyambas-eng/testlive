@@ -1,0 +1,54 @@
+.view-toggle {
+  display: inline-flex;
+  gap: 10px;
+  color: var(--tone-text);
+}
+
+.view-toggle button {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  display: grid;
+  place-items: center;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.4;
+  transition:
+    opacity 150ms ease,
+    filter 150ms ease;
+}
+
+.view-toggle button:hover {
+  opacity: 0.75;
+}
+
+.view-toggle button[aria-pressed='true'] {
+  opacity: 1;
+  filter: drop-shadow(0 0 5px rgba(243, 243, 243, 0.45));
+}
+
+.view-toggle button:focus-visible {
+  outline: 1px solid var(--tone-accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.view-toggle svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .view-toggle button {
+    transition: none;
+  }
+}
+
+@media (max-width: 899px) {
+  .view-toggle {
+    display: none;
+  }
+}

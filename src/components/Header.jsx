@@ -7,7 +7,7 @@ function readToneText(node) {
   return getComputedStyle(target).getPropertyValue('--tone-text').trim()
 }
 
-export default function Header({ pageKey = '' }) {
+export default function Header({ pageKey = '', held = false, revealed = false }) {
   const headerRef = useRef(null)
   const menuId = useId()
   const filterId = `mark-${useId().replace(/:/g, '')}`
@@ -95,7 +95,13 @@ export default function Header({ pageKey = '' }) {
     }
   }, [pageKey, scrolled])
 
-  const className = ['header', scrolled ? 'header--scrolled' : '', open ? 'header--open' : '']
+  const className = [
+    'header',
+    scrolled ? 'header--scrolled' : '',
+    open ? 'header--open' : '',
+    held ? 'header--intro' : '',
+    held && revealed ? 'is-in' : '',
+  ]
     .filter(Boolean)
     .join(' ')
 

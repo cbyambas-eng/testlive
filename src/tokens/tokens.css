@@ -9,6 +9,7 @@
   --color-frame-bg: #242528;
   --color-frame-border: #515257;
   --color-text-primary: #f3f3f3;
+  --color-text-soft: #dbdada;
   --color-text-white: #ffffff;
   --color-accent: #9cb68f;
   /* Reserved for the light case study sections. */
@@ -25,6 +26,15 @@
   --font-display: 'Vidaloka', serif;
   --font-body: 'Raleway', sans-serif;
   --text-hero: 96px;
+  --text-hero-eyebrow: 32px;
+  --text-hero-body: 32px;
+  --leading-hero-eyebrow: 52px;
+  --leading-hero: 100px;
+  --leading-hero-body: 48px;
+  --tracking-hero-eyebrow: 0.02em;
+  --tracking-hero: 0.01em;
+  --tracking-hero-body: 0.02em;
+  --measure-hero-body: 582px;
   --text-page-title: 64px;
   --text-project-title: 36px;
   --text-nav: 16px;
@@ -46,6 +56,23 @@
   --radius-card: 12px;
   --radius-bezel: 11px;
   --radius-frame: 14px;
+
+  /* Hero load sequence. Copy and the nav start when typing ends. */
+  --motion-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --motion-flora-delay: 200ms;
+  --motion-flora-duration: 900ms;
+  --motion-flora-rise: 8px;
+  --motion-hand-delay: 600ms;
+  --motion-hand-duration: 1000ms;
+  --motion-hand-rise: 16px;
+  --motion-type-delay: 1500ms;
+  --motion-type-step: 80ms;
+  --motion-caret-duration: 900ms;
+  --motion-caret-width: 0.012em;
+  --motion-copy-stagger: 150ms;
+  --motion-copy-duration: 600ms;
+  --motion-copy-rise: 10px;
+  --motion-reduced: 400ms;
 
   --noise-opacity: 0.25;
   --gradient-orb-1: radial-gradient(ellipse 21.255% 21.255% at 50% 50%, rgba(77, 63, 63, 0.6) 0%, rgba(58, 61, 57, 0) 100%);

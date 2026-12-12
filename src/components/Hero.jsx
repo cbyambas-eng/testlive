@@ -1,7 +1,16 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { BackgroundEffects, DiamondGlow, GradientOrb } from './BackgroundEffects.jsx'
 import StippleFlower from './StippleFlower.jsx'
 import './Hero.css'
+
+const TITLE = 'hi, i am chuka'
+
+function cssMs(name, fallback) {
+  const raw = getComputedStyle(document.documentElement).getPropertyValue(name).trim()
+  const value = Number.parseFloat(raw)
+  if (!Number.isFinite(value)) return fallback
+  return raw.endsWith('ms') ? value : value * 1000
+}
 
 function Petal({ src, place, name }) {
   const [hidden, setHidden] = useState(false)
@@ -74,9 +83,99 @@ const diamonds = [
   { width: '13.757%', height: '20.729%', top: '24.829%', left: '-2.579%', phase: 1 },
 ]
 
-export default function Hero() {
+export default function Hero({ reduced = false, onArrive, onSkip }) {
+  const [typed, setTyped] = useState(reduced ? TITLE : '')
+  const [caret, setCaret] = useState(false)
+  const [caretDone, setCaretDone] = useState(false)
+  const [copyIn, setCopyIn] = useState(reduced)
+  const [settled, setSettled] = useState(reduced)
+  const onArriveRef = useRef(onArrive)
+  const onSkipRef = useRef(onSkip)
+
+  useEffect(() => {
+    onArriveRef.current = onArrive
+    onSkipRef.current = onSkip
+  })
+
+  useEffect(() => {
+    if (reduced) return undefined
+
+    let stopped = false
+    const timers = []
+    const later = (ms, fn) => {
+      const id = window.setTimeout(() => {
+        if (!stopped) fn()
+      }, ms)
+      timers.push(id)
+    }
+
+    const delay = cssMs('--motion-type-delay', 1500)
+    const step = cssMs('--motion-type-step', 80)
+
+    later(delay, () => {
+      let count = 0
+      const tick = () => {
+        if (stopped) return
+        count += 1
+        setTyped(TITLE.slice(0, count))
+        setCaret(true)
+        if (count < TITLE.length) {
+          later(step, tick)
+          return
+        }
+        setCaretDone(true)
+        setCopyIn(true)
+        onArriveRef.current?.()
+        const tail = Math.max(
+          cssMs('--motion-copy-stagger', 150) + cssMs('--motion-copy-duration', 600),
+          cssMs('--motion-caret-duration', 900),
+        )
+        later(tail, () => {
+          stopped = true
+        })
+      }
+      tick()
+    })
+
+    function finish(event) {
+      if (event && event.isTrusted === false) return
+      if (stopped) return
+      stopped = true
+      timers.forEach((id) => window.clearTimeout(id))
+      setTyped(TITLE)
+      setCaret(false)
+      setCaretDone(false)
+      setCopyIn(true)
+      setSettled(true)
+      onSkipRef.current?.()
+    }
+
+    function onScroll() {
+      if (window.scrollY > 1) finish()
+    }
+
+    window.addEventListener('keydown', finish)
+    window.addEventListener('pointerdown', finish)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('wheel', finish, { passive: true })
+    window.addEventListener('touchmove', finish, { passive: true })
+
+    return () => {
+      stopped = true
+      timers.forEach((id) => window.clearTimeout(id))
+      window.removeEventListener('keydown', finish)
+      window.removeEventListener('pointerdown', finish)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('wheel', finish)
+      window.removeEventListener('touchmove', finish)
+    }
+  }, [reduced])
+
+  const mode = reduced ? 'hero--reduced' : settled ? 'hero--settled' : 'hero--play'
+  const copyClass = copyIn ? 'is-in' : ''
+
   return (
-    <section className="hero" id="top" data-tone="dark">
+    <section className={`hero ${mode}`} id="top" data-tone="dark">
       <div className="hero__backdrop" aria-hidden="true">
         <BackgroundEffects />
         {orbs.map((orb) => (
@@ -95,24 +194,21 @@ export default function Hero() {
           gradient="var(--gradient-orb-3)"
         />
         <div className="hero__copy">
-          <div className="hero__intro">
-            <p className="hero__line">
-              <span>9 years of building 0 → 1</span>
-              <span className="hero__dot" aria-hidden="true" />
-              <span>NYC</span>
-            </p>
-            <h1 className="hero__title">
-              Senior Product
-              <br />
-              Designer
-            </h1>
-          </div>
-          <p className="hero__line">
-            <span>Fintech</span>
-            <span className="hero__dot" aria-hidden="true" />
-            <span>Internal tools</span>
-            <span className="hero__dot" aria-hidden="true" />
-            <span>Startups</span>
+          <p className={`hero__eyebrow ${copyClass}`}>new york</p>
+          <h1 className="hero__title" aria-label={TITLE}>
+            <span className="hero__title-sizer" aria-hidden="true">{TITLE}</span>
+            <span className="hero__title-typed" aria-hidden="true">
+              {typed}
+              {caret ? (
+                <span className={caretDone ? 'hero__caret is-done' : 'hero__caret'} aria-hidden="true" />
+              ) : null}
+            </span>
+          </h1>
+          <p className={`hero__body ${copyClass}`}>
+            previously sr. product designer at{' '}
+            <a className="hero__link" href="#wells-fargo">Wells Fargo</a>
+            {' '}
+            and before that at VMware. when i{'\u2019'}m OOO, catch me making things.
           </p>
         </div>
         <div className="hero__art">
@@ -136,13 +232,6 @@ export default function Hero() {
             place="hero__petal-large"
             name="petal-large"
           />
-          <div className="hero__art-item hero__second-flower">
-            <img
-              className="hero__second-flower-sway"
-              src={new URL('../assets/hero/second-flower.png', import.meta.url).href}
-              alt=""
-            />
-          </div>
           <div className="hero__art-item hero__flower">
             <StippleFlower />
           </div>

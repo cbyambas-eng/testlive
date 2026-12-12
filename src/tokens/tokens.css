@@ -11,6 +11,12 @@
   --color-text-primary: #f3f3f3;
   --color-text-white: #ffffff;
   --color-accent: #9cb68f;
+  /* Reserved for the light case study sections. */
+  --color-light-bg: #f8f8f8;
+  --color-light-text: #1c1c1c;
+  --color-light-line: #e4e4e4;
+  --color-accent-on-light: #5e7853;
+  --color-text-muted: #787777;
   --color-case-button-border: #e8e8e8;
   --color-case-button-text: #f1f1f1;
   --color-frame-glass: #000000;
@@ -62,11 +68,11 @@
 }
 
 [data-tone="light"] {
-  --tone-text: #1c1c1c;
-  --tone-accent: #5e7853;
+  --tone-text: var(--color-light-text);
+  --tone-accent: var(--color-accent-on-light);
   --tone-mark-ring: #5e7853;
   --tone-mark-fill: #7f9a72;
   --tone-bar: rgba(248, 248, 248, 0.9);
-  --tone-bar-line: #e4e4e4;
+  --tone-bar-line: var(--color-light-line);
   --tone-bar-blur: 12px;
 }

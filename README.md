@@ -1,16 +1,24 @@
-# React + Vite
+# chuka.design
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Portfolio for Chuka, a senior product designer in New York. The page is a dark hero — title, stipple flower, and falling petals — followed by selected work that can switch between a stack and a grid.
 
-Currently, two official plugins are available:
+## Run
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev
+```
 
-## React Compiler
+Before every commit, `npm run lint` and `npm run build` both need to pass with no errors and no new warnings.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Structure
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- `index.html` — document shell and webfonts
+- `src/main.jsx` — mounts the app
+- `src/App.jsx` — header, hero, and selected work
+- `src/index.css` — base element styles
+- `src/tokens/tokens.css` — colors, type, spacing, radii, and gradients
+- `src/components/` — one job per component: `Name.jsx` with its own `Name.css`
+- `src/assets/hero/` — hero artwork
+- `src/assets/case-studies/` — project images and video (see the note in that folder)
+- `public/` — static files, including the favicon

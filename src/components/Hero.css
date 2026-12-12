@@ -96,31 +96,6 @@
   object-fit: contain;
 }
 
-.hero__sway {
-  transform-origin: 50% 40%;
-  animation: petal-sway var(--sway-dur, 9s) ease-in-out infinite;
-  animation-delay: var(--sway-delay, 0s);
-  will-change: transform;
-}
-
-@keyframes petal-sway {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) rotate(var(--sway-a, -3.5deg));
-  }
-
-  50% {
-    transform: translate3d(var(--sway-x, 6px), var(--sway-y, -8px), 0) rotate(var(--sway-b, 4deg));
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero__sway {
-    animation: none;
-    will-change: auto;
-  }
-}
-
 .hero__petal-small {
   z-index: 1;
   left: 44.974%;

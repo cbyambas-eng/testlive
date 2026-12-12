@@ -70,8 +70,9 @@
 [data-tone="light"] {
   --tone-text: var(--color-light-text);
   --tone-accent: var(--color-accent-on-light);
-  --tone-mark-ring: #5e7853;
+  --tone-mark-ring: var(--color-accent-on-light);
   --tone-mark-fill: #7f9a72;
+  /* --color-light-bg at 90% opacity. */
   --tone-bar: rgba(248, 248, 248, 0.9);
   --tone-bar-line: var(--color-light-line);
   --tone-bar-blur: 12px;

@@ -9,16 +9,8 @@ export default function StippleFlower({
   crop = null,
   mirror = false,
   className = 'hero__flower-canvas',
-  paused = false,
 }) {
   const canvasRef = useRef(null)
-  const pausedRef = useRef(paused)
-  const apiRef = useRef(null)
-  pausedRef.current = paused
-
-  useEffect(() => {
-    apiRef.current?.setHeld(paused)
-  }, [paused])
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -76,7 +68,6 @@ export default function StippleFlower({
     let visY0 = 0
     let visX1 = 0
     let visY1 = 0
-    let held = pausedRef.current
 
     function resize() {
       const ratio = Math.min(window.devicePixelRatio || 1, 2)
@@ -204,7 +195,7 @@ export default function StippleFlower({
     }
 
     function loop(timestamp) {
-      if (!onScreen || held) {
+      if (!onScreen) {
         looping = false
         return
       }
@@ -220,7 +211,7 @@ export default function StippleFlower({
     }
 
     function start() {
-      if (reducedMotion || held || looping || !onScreen) return
+      if (reducedMotion || looping || !onScreen) return
       looping = true
       frame = window.requestAnimationFrame(loop)
     }
@@ -230,20 +221,6 @@ export default function StippleFlower({
       lastStamp = 0
       looping = false
       window.cancelAnimationFrame(frame)
-    }
-
-    apiRef.current = {
-      setHeld(next) {
-        held = next
-        if (next) {
-          window.cancelAnimationFrame(frame)
-          looping = false
-          lastStamp = 0
-          if (width) drawFrame(0, ease)
-        } else if (!reducedMotion && onScreen) {
-          start()
-        }
-      },
     }
 
     const observer = new ResizeObserver(resize)
@@ -261,14 +238,13 @@ export default function StippleFlower({
     canvas.addEventListener('mouseleave', onLeave)
     resize()
 
-    if (reducedMotion || held) {
+    if (reducedMotion) {
       drawFrame(0, ease)
     } else {
       start()
     }
 
     return () => {
-      apiRef.current = null
       window.cancelAnimationFrame(frame)
       observer.disconnect()
       visibility.disconnect()

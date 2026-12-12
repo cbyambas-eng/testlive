@@ -7,7 +7,7 @@ function readToneText(node) {
   return getComputedStyle(target).getPropertyValue('--tone-text').trim()
 }
 
-export default function Header({ pageKey = '', held = false, revealed = false }) {
+export default function Header() {
   const headerRef = useRef(null)
   const menuId = useId()
   const filterId = `mark-${useId().replace(/:/g, '')}`
@@ -15,10 +15,6 @@ export default function Header({ pageKey = '', held = false, revealed = false })
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const [buttonColor, setButtonColor] = useState(() => readToneText())
-
-  useEffect(() => {
-    setOpen(false)
-  }, [pageKey])
 
   useLayoutEffect(() => {
     const header = headerRef.current
@@ -93,14 +89,12 @@ export default function Header({ pageKey = '', held = false, revealed = false })
       resize.disconnect()
       window.removeEventListener('resize', watch)
     }
-  }, [pageKey, scrolled])
+  }, [scrolled])
 
   const className = [
     'header',
     scrolled ? 'header--scrolled' : '',
     open ? 'header--open' : '',
-    held ? 'header--intro' : '',
-    held && revealed ? 'is-in' : '',
   ]
     .filter(Boolean)
     .join(' ')

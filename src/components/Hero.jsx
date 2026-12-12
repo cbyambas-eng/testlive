@@ -3,23 +3,13 @@ import { BackgroundEffects, DiamondGlow, GradientOrb } from './BackgroundEffects
 import StippleFlower from './StippleFlower.jsx'
 import './Hero.css'
 
-function Petal({ src, place, name, falling = false, shown = false }) {
+function Petal({ src, place, name }) {
   const [hidden, setHidden] = useState(false)
 
   if (hidden) return null
 
-  const className = [
-    'hero__art-item petal',
-    place,
-    name,
-    falling ? 'is-falling' : '',
-    shown ? 'is-in' : '',
-  ]
-    .filter(Boolean)
-    .join(' ')
-
   return (
-    <div className={className}>
+    <div className={`hero__art-item petal ${place} ${name}`}>
       <div className="petal-fall">
         <div className="petal-swing">
           <img src={src} alt="" onError={() => setHidden(true)} />
@@ -29,19 +19,14 @@ function Petal({ src, place, name, falling = false, shown = false }) {
   )
 }
 
-function HeroArt({ src, className, style, sway = true }) {
+function HeroArt({ src, className }) {
   const [hidden, setHidden] = useState(false)
 
   if (hidden) return null
 
   return (
-    <div className={`hero__art-item ${className}`} style={style}>
-      <img
-        className={sway ? 'hero__sway' : undefined}
-        src={src}
-        alt=""
-        onError={() => setHidden(true)}
-      />
+    <div className={`hero__art-item ${className}`}>
+      <img src={src} alt="" onError={() => setHidden(true)} />
     </div>
   )
 }
@@ -89,20 +74,9 @@ const diamonds = [
   { width: '13.757%', height: '20.729%', top: '24.829%', left: '-2.579%', phase: 1 },
 ]
 
-const NO_PETALS = new Set()
-
-export default function Hero({
-  waiting = false,
-  sequenced = false,
-  revealed = { flora: false, hand: false, copy: false },
-  falling = NO_PETALS,
-}) {
-  const className = ['hero', waiting ? 'hero--waiting' : '', sequenced ? 'hero--sequenced' : '']
-    .filter(Boolean)
-    .join(' ')
-
+export default function Hero() {
   return (
-    <section className={className} id="top" data-tone="dark">
+    <section className="hero" id="top" data-tone="dark">
       <div className="hero__backdrop" aria-hidden="true">
         <BackgroundEffects />
         {orbs.map((orb) => (
@@ -120,7 +94,7 @@ export default function Hero({
           left="70%"
           gradient="var(--gradient-orb-3)"
         />
-        <div className={revealed.copy ? 'hero__copy is-in' : 'hero__copy'}>
+        <div className="hero__copy">
           <div className="hero__intro">
             <p className="hero__line">
               <span>9 years of building 0 → 1</span>
@@ -146,50 +120,40 @@ export default function Hero({
             src={new URL('../assets/hero/petal-small.png', import.meta.url).href}
             place="hero__petal-small"
             name="petal-small"
-            falling={falling.has('petal-small')}
-            shown={revealed.flora}
           />
           <Petal
             src={new URL('../assets/hero/petal-upper.png', import.meta.url).href}
             place="hero__petal-upper"
             name="petal-upper"
-            falling={falling.has('petal-upper')}
           />
           <Petal
             src={new URL('../assets/hero/petal-lower.png', import.meta.url).href}
             place="hero__petal-lower"
             name="petal-lower"
-            falling={falling.has('petal-lower')}
-            shown={revealed.flora}
           />
           <Petal
             src={new URL('../assets/hero/petal-large.png', import.meta.url).href}
             place="hero__petal-large"
             name="petal-large"
-            falling={falling.has('petal-large')}
-            shown={revealed.flora}
           />
-          <div className={revealed.flora ? 'hero__art-item hero__second-flower is-in' : 'hero__art-item hero__second-flower'}>
+          <div className="hero__art-item hero__second-flower">
             <img
               className="hero__second-flower-sway"
               src={new URL('../assets/hero/second-flower.png', import.meta.url).href}
               alt=""
             />
           </div>
-          <div className={revealed.flora ? 'hero__art-item hero__flower is-in' : 'hero__art-item hero__flower'}>
-            <StippleFlower paused={waiting} />
+          <div className="hero__art-item hero__flower">
+            <StippleFlower />
           </div>
           <Petal
             src={new URL('../assets/hero/petal-tiny.png', import.meta.url).href}
             place="hero__petal-tiny"
             name="petal-tiny"
-            falling={falling.has('petal-tiny')}
-            shown={revealed.flora}
           />
           <HeroArt
             src={new URL('../assets/hero/hand.png', import.meta.url).href}
-            className={revealed.hand ? 'hero__hand is-in' : 'hero__hand'}
-            sway={false}
+            className="hero__hand"
           />
         </div>
       </div>

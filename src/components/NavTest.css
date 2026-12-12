@@ -1,0 +1,26 @@
+.nav-test__block {
+  display: flex;
+  align-items: flex-end;
+  padding: var(--space-6);
+}
+
+.nav-test__block h1 {
+  font-family: var(--font-display);
+  font-size: var(--text-page-title);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.nav-test__block--dark {
+  min-height: 100vh;
+  background: var(--color-bg-page);
+  color: var(--color-text-primary);
+}
+
+.nav-test__block--light {
+  min-height: 200vh;
+  align-items: flex-start;
+  padding-top: calc(var(--header-content, 33px) + 2 * var(--space-3) + var(--space-6));
+  background: var(--color-light-bg);
+  color: var(--color-light-text);
+}

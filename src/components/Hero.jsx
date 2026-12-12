@@ -1,9 +1,33 @@
 import { useState } from 'react'
-import { BackgroundEffects, GradientOrb } from './BackgroundEffects.jsx'
-import Header from './Header.jsx'
+import { BackgroundEffects, DiamondGlow, GradientOrb } from './BackgroundEffects.jsx'
 import StippleFlower from './StippleFlower.jsx'
-import { CROP, POINT_COUNT, POINTS_B64, VB_H, VB_W } from './flower2StipplePoints.js'
 import './Hero.css'
+
+function Petal({ src, place, name, falling = false, shown = false }) {
+  const [hidden, setHidden] = useState(false)
+
+  if (hidden) return null
+
+  const className = [
+    'hero__art-item petal',
+    place,
+    name,
+    falling ? 'is-falling' : '',
+    shown ? 'is-in' : '',
+  ]
+    .filter(Boolean)
+    .join(' ')
+
+  return (
+    <div className={className}>
+      <div className="petal-fall">
+        <div className="petal-swing">
+          <img src={src} alt="" onError={() => setHidden(true)} />
+        </div>
+      </div>
+    </div>
+  )
+}
 
 function HeroArt({ src, className, style, sway = true }) {
   const [hidden, setHidden] = useState(false)
@@ -51,25 +75,34 @@ const orbs = [
     left: '-9.92%',
     gradient: 'var(--gradient-orb-1)',
   },
-  {
-    width: '22.35%',
-    height: '33.71%',
-    top: '9.91%',
-    left: '83.47%',
-    gradient: 'var(--gradient-glow)',
-  },
-  {
-    width: '13.76%',
-    height: '20.73%',
-    top: '32.00%',
-    left: '50.00%',
-    gradient: 'var(--gradient-glow)',
-  },
 ]
 
-export default function Hero() {
+const diamonds = [
+  { width: '22.354%', height: '33.713%', top: '9.909%', left: '83.466%', phase: 0 },
+  { width: '22.354%', height: '33.713%', top: '7.062%', left: '20.437%', phase: 7 },
+  { width: '13.757%', height: '20.729%', top: '32.005%', left: '50%', phase: 2 },
+  { width: '8.995%', height: '13.554%', top: '20.273%', left: '43.452%', phase: 5 },
+  { width: '8.995%', height: '13.554%', top: '9.226%', left: '49.537%', phase: 8 },
+  { width: '8.995%', height: '13.554%', top: '34.510%', left: '87.302%', phase: 4 },
+  { width: '8.995%', height: '13.554%', top: '8.428%', left: '19.114%', phase: 3 },
+  { width: '13.757%', height: '20.729%', top: '9.909%', left: '58.862%', phase: 6 },
+  { width: '13.757%', height: '20.729%', top: '24.829%', left: '-2.579%', phase: 1 },
+]
+
+const NO_PETALS = new Set()
+
+export default function Hero({
+  waiting = false,
+  sequenced = false,
+  revealed = { flora: false, hand: false, copy: false },
+  falling = NO_PETALS,
+}) {
+  const className = ['hero', waiting ? 'hero--waiting' : '', sequenced ? 'hero--sequenced' : '']
+    .filter(Boolean)
+    .join(' ')
+
   return (
-    <section className="hero" id="top">
+    <section className={className} id="top" data-tone="dark">
       <div className="hero__backdrop" aria-hidden="true">
         <BackgroundEffects />
         {orbs.map((orb) => (
@@ -77,6 +110,9 @@ export default function Hero() {
         ))}
       </div>
       <div className="hero__stage">
+        {diamonds.map((diamond) => (
+          <DiamondGlow key={`${diamond.left}-${diamond.top}`} {...diamond} twinkle />
+        ))}
         <GradientOrb
           width="20%"
           height="22%"
@@ -84,8 +120,7 @@ export default function Hero() {
           left="70%"
           gradient="var(--gradient-orb-3)"
         />
-        <Header />
-        <div className="hero__copy">
+        <div className={revealed.copy ? 'hero__copy is-in' : 'hero__copy'}>
           <div className="hero__intro">
             <p className="hero__line">
               <span>9 years of building 0 → 1</span>
@@ -107,53 +142,53 @@ export default function Hero() {
           </p>
         </div>
         <div className="hero__art">
-          <HeroArt
+          <Petal
             src={new URL('../assets/hero/petal-small.png', import.meta.url).href}
-            className="hero__petal-small"
-            style={{ '--sway-dur': '8.5s', '--sway-delay': '-2s', '--sway-x': '7px', '--sway-y': '-9px', '--sway-a': '-3deg', '--sway-b': '2.5deg' }}
+            place="hero__petal-small"
+            name="petal-small"
+            falling={falling.has('petal-small')}
+            shown={revealed.flora}
           />
-          <HeroArt
+          <Petal
             src={new URL('../assets/hero/petal-upper.png', import.meta.url).href}
-            className="hero__petal-upper"
-            style={{ '--sway-dur': '10s', '--sway-delay': '-4s', '--sway-x': '-8px', '--sway-y': '-6px', '--sway-a': '2deg', '--sway-b': '-3.5deg' }}
+            place="hero__petal-upper"
+            name="petal-upper"
+            falling={falling.has('petal-upper')}
           />
-          <HeroArt
+          <Petal
             src={new URL('../assets/hero/petal-lower.png', import.meta.url).href}
-            className="hero__petal-lower"
-            style={{ '--sway-dur': '9.2s', '--sway-delay': '-1s', '--sway-x': '6px', '--sway-y': '-8px', '--sway-a': '-2deg', '--sway-b': '3deg' }}
+            place="hero__petal-lower"
+            name="petal-lower"
+            falling={falling.has('petal-lower')}
+            shown={revealed.flora}
           />
-          <HeroArt
+          <Petal
             src={new URL('../assets/hero/petal-large.png', import.meta.url).href}
-            className="hero__petal-large"
-            style={{ '--sway-dur': '11s', '--sway-delay': '-3s', '--sway-x': '10px', '--sway-y': '-7px', '--sway-a': '-2.5deg', '--sway-b': '2deg' }}
+            place="hero__petal-large"
+            name="petal-large"
+            falling={falling.has('petal-large')}
+            shown={revealed.flora}
           />
-          <HeroArt
-            src={new URL('../assets/hero/leaf.png', import.meta.url).href}
-            className="hero__leaf"
-            style={{ '--sway-dur': '9.6s', '--sway-delay': '-5s', '--sway-x': '5px', '--sway-y': '-6px', '--sway-a': '-2deg', '--sway-b': '2.5deg' }}
-          />
-          <div className="hero__art-item hero__flower">
-            <StippleFlower />
-          </div>
-          <div className="hero__art-item hero__hand-flower">
-            <StippleFlower
-              pointCount={POINT_COUNT}
-              pointsB64={POINTS_B64}
-              viewWidth={VB_W}
-              viewHeight={VB_H}
-              crop={CROP}
-              mirror
-              className="hero__hand-flower-canvas"
+          <div className={revealed.flora ? 'hero__art-item hero__second-flower is-in' : 'hero__art-item hero__second-flower'}>
+            <img
+              className="hero__second-flower-sway"
+              src={new URL('../assets/hero/second-flower.png', import.meta.url).href}
+              alt=""
             />
           </div>
-          <HeroArt
+          <div className={revealed.flora ? 'hero__art-item hero__flower is-in' : 'hero__art-item hero__flower'}>
+            <StippleFlower paused={waiting} />
+          </div>
+          <Petal
             src={new URL('../assets/hero/petal-tiny.png', import.meta.url).href}
-            className="hero__petal-tiny"
-            style={{ '--sway-dur': '7.8s', '--sway-delay': '-2.5s', '--sway-x': '-5px', '--sway-y': '-8px', '--sway-a': '2.5deg', '--sway-b': '-2deg' }}
+            place="hero__petal-tiny"
+            name="petal-tiny"
+            falling={falling.has('petal-tiny')}
+            shown={revealed.flora}
           />
           <HeroArt
             src={new URL('../assets/hero/hand.png', import.meta.url).href}
-            className="hero__hand"
+            className={revealed.hand ? 'hero__hand is-in' : 'hero__hand'}
             sway={false}
           />
         </div>

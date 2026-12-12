@@ -9,8 +9,16 @@ export default function StippleFlower({
   crop = null,
   mirror = false,
   className = 'hero__flower-canvas',
+  paused = false,
 }) {
   const canvasRef = useRef(null)
+  const pausedRef = useRef(paused)
+  const apiRef = useRef(null)
+  pausedRef.current = paused
+
+  useEffect(() => {
+    apiRef.current?.setHeld(paused)
+  }, [paused])
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -46,6 +54,12 @@ export default function StippleFlower({
     const ease = 0.15
     const idleWaveAmp = reducedMotion ? 0 : 1.1
 
+    const buckets = 8
+    const bucketX = Array.from({ length: buckets }, () => new Float32Array(pointCount))
+    const bucketY = Array.from({ length: buckets }, () => new Float32Array(pointCount))
+    const bucketSize = Array.from({ length: buckets }, () => new Float32Array(pointCount))
+    const bucketCount = new Int32Array(buckets)
+
     let mouseActive = false
     let mouseX = 0
     let mouseY = 0
@@ -55,6 +69,14 @@ export default function StippleFlower({
     let offsetX = 0
     let offsetY = 0
     let frame = 0
+    let looping = false
+    let onScreen = true
+    let lastStamp = 0
+    let visX0 = 0
+    let visY0 = 0
+    let visX1 = 0
+    let visY1 = 0
+    let held = pausedRef.current
 
     function resize() {
       const ratio = Math.min(window.devicePixelRatio || 1, 2)
@@ -70,6 +92,16 @@ export default function StippleFlower({
       scale = Math.min(width / boxW, height / boxH)
       offsetX = (width - boxW * scale) / 2 - boxX * scale
       offsetY = (height - boxH * scale) / 2 - boxY * scale
+      const parent = canvas.parentElement
+      const clipX = parent ? -canvas.offsetLeft : 0
+      const clipY = parent ? -canvas.offsetTop : 0
+      const clipW = parent ? parent.clientWidth : width
+      const clipH = parent ? parent.clientHeight : height
+      const pad = 4
+      visX0 = Math.max(0, clipX) - pad
+      visY0 = Math.max(0, clipY) - pad
+      visX1 = Math.min(width, clipX + clipW) + pad
+      visY1 = Math.min(height, clipY + clipH) + pad
     }
 
     function toArtwork(clientX, clientY) {
@@ -102,15 +134,15 @@ export default function StippleFlower({
       }
     }
 
-    function drawFrame(time) {
+    function drawFrame(time, stepEase) {
       const cursor = mouseActive
         ? { x: mouseX, y: mouseY }
         : reducedMotion
           ? null
           : phantomCursor(time)
 
+      bucketCount.fill(0)
       ctx.clearRect(0, 0, width, height)
-      ctx.fillStyle = '#ffffff'
 
       for (let p = 0; p < pointCount; p += 1) {
         let targetX = 0
@@ -133,41 +165,113 @@ export default function StippleFlower({
           targetY += wave * 0.6
         }
 
-        ox[p] += (targetX - ox[p]) * ease
-        oy[p] += (targetY - oy[p]) * ease
+        ox[p] += (targetX - ox[p]) * stepEase
+        oy[p] += (targetY - oy[p]) * stepEase
 
         const rawX = offsetX + (hx[p] + ox[p]) * scale
         const x = mirror ? width - rawX : rawX
         const y = offsetY + (hy[p] + oy[p]) * scale
         const radius = Math.max(0.35, pr[p] * scale)
-        ctx.globalAlpha = pa[p] + (1 - pa[p]) * boost * 0.85
+        const size = radius * 2
+        const left = x - radius
+        const top = y - radius
+        if (left + size < visX0 || left > visX1 || top + size < visY0 || top > visY1) continue
+
+        let alpha = pa[p] + (1 - pa[p]) * boost * 0.85
+        if (alpha <= 0) continue
+        if (alpha > 1) alpha = 1
+        const bucket = Math.min(buckets - 1, Math.floor(alpha * buckets))
+        const index = bucketCount[bucket]
+        bucketX[bucket][index] = left
+        bucketY[bucket][index] = top
+        bucketSize[bucket][index] = size
+        bucketCount[bucket] = index + 1
+      }
+
+      ctx.fillStyle = '#ffffff'
+      for (let bucket = 0; bucket < buckets; bucket += 1) {
+        const count = bucketCount[bucket]
+        if (!count) continue
+        ctx.globalAlpha = bucket === buckets - 1 ? 1 : (bucket + 0.5) / buckets
         ctx.beginPath()
-        ctx.arc(x, y, radius, 0, Math.PI * 2)
+        const xs = bucketX[bucket]
+        const ys = bucketY[bucket]
+        const sizes = bucketSize[bucket]
+        for (let i = 0; i < count; i += 1) ctx.rect(xs[i], ys[i], sizes[i], sizes[i])
         ctx.fill()
       }
       ctx.globalAlpha = 1
     }
 
     function loop(timestamp) {
-      drawFrame(timestamp * 0.001)
+      if (!onScreen || held) {
+        looping = false
+        return
+      }
+      const elapsed = lastStamp ? timestamp - lastStamp : 1000 / 30
+      if (!mouseActive && elapsed < 1000 / 30 - 1) {
+        frame = window.requestAnimationFrame(loop)
+        return
+      }
+      const steps = Math.min(3, Math.max(1, elapsed / 16.67))
+      drawFrame(timestamp * 0.001, 1 - (1 - ease) ** steps)
+      lastStamp = timestamp
       frame = window.requestAnimationFrame(loop)
+    }
+
+    function start() {
+      if (reducedMotion || held || looping || !onScreen) return
+      looping = true
+      frame = window.requestAnimationFrame(loop)
+    }
+
+    function pause() {
+      onScreen = false
+      lastStamp = 0
+      looping = false
+      window.cancelAnimationFrame(frame)
+    }
+
+    apiRef.current = {
+      setHeld(next) {
+        held = next
+        if (next) {
+          window.cancelAnimationFrame(frame)
+          looping = false
+          lastStamp = 0
+          if (width) drawFrame(0, ease)
+        } else if (!reducedMotion && onScreen) {
+          start()
+        }
+      },
     }
 
     const observer = new ResizeObserver(resize)
     observer.observe(canvas)
+    const visibility = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        onScreen = true
+        start()
+      } else {
+        pause()
+      }
+    })
+    visibility.observe(canvas)
     canvas.addEventListener('mousemove', onMove)
     canvas.addEventListener('mouseleave', onLeave)
     resize()
 
-    if (reducedMotion) {
-      drawFrame(0)
+    if (reducedMotion || held) {
+      drawFrame(0, ease)
     } else {
-      frame = window.requestAnimationFrame(loop)
+      start()
     }
 
     return () => {
+      apiRef.current = null
       window.cancelAnimationFrame(frame)
       observer.disconnect()
+      visibility.disconnect()
       canvas.removeEventListener('mousemove', onMove)
       canvas.removeEventListener('mouseleave', onLeave)
     }

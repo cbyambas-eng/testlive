@@ -10,4 +10,3 @@ The large flower is the stipple-drift canvas, not a file in this folder.
 - petal-lower.png — second mid petal, 180 × 149 (not included yet)
 - petal-small.png — small petal, 86 × 83
 - petal-tiny.png — smallest petal, 93 × 90
-- leaf.png — leaf beside the stem

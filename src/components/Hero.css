@@ -35,18 +35,9 @@
   z-index: 0;
 }
 
-.hero .header {
-  position: absolute;
-  z-index: 2;
-  top: 7.062%;
-  left: 6.614%;
-  width: 86.772%;
-  padding: 0;
-}
-
 .hero__copy {
   position: absolute;
-  z-index: 2;
+  z-index: 10;
   top: 26.538%;
   left: 6.614%;
   width: 42.925%;
@@ -109,26 +100,29 @@
   transform-origin: 50% 40%;
   animation: petal-sway var(--sway-dur, 9s) ease-in-out infinite;
   animation-delay: var(--sway-delay, 0s);
+  will-change: transform;
 }
 
 @keyframes petal-sway {
   0%,
   100% {
-    transform: translate3d(0, 0, 0) rotate(var(--sway-a, -2deg));
+    transform: translate3d(0, 0, 0) rotate(var(--sway-a, -3.5deg));
   }
 
   50% {
-    transform: translate3d(var(--sway-x, 6px), var(--sway-y, -8px), 0) rotate(var(--sway-b, 2.5deg));
+    transform: translate3d(var(--sway-x, 6px), var(--sway-y, -8px), 0) rotate(var(--sway-b, 4deg));
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hero__sway {
     animation: none;
+    will-change: auto;
   }
 }
 
 .hero__petal-small {
+  z-index: 1;
   left: 44.974%;
   top: 66.401%;
   width: 5.688%;
@@ -136,6 +130,7 @@
 }
 
 .hero__petal-upper {
+  z-index: 2;
   left: 47.950%;
   top: 52.733%;
   width: 11.905%;
@@ -143,27 +138,23 @@
 }
 
 .hero__petal-lower {
-  left: 30.886%;
-  top: 72.779%;
-  width: 11.905%;
-  height: 16.970%;
+  z-index: 3;
+  left: 32.011%;
+  top: 74.032%;
+  width: 10.780%;
+  height: 15.148%;
 }
 
 .hero__petal-large {
+  z-index: 4;
   left: 2.315%;
   top: 69.134%;
   width: 19.180%;
   height: 27.335%;
 }
 
-.hero__leaf {
-  left: 30.886%;
-  top: 72.779%;
-  width: 11.905%;
-  height: 16.970%;
-}
-
 .hero__flower {
+  z-index: 6;
   left: 59.855%;
   top: 14.920%;
   width: 30.026%;
@@ -183,34 +174,56 @@
 }
 
 .hero__petal-tiny {
+  z-index: 7;
   left: 55.754%;
   top: 82.005%;
   width: 6.151%;
   height: 10.251%;
 }
 
-.hero__hand-flower {
-  left: 78.5%;
-  top: 70%;
+.hero__second-flower {
+  z-index: 5;
+  left: 75%;
+  top: 50%;
   width: 14.484%;
   height: 34.396%;
-  overflow: hidden;
-  pointer-events: none;
 }
 
-.hero__hand-flower-canvas {
-  width: 100%;
-  height: 100%;
-  display: block;
-  pointer-events: auto;
+.hero__second-flower-sway {
+  transform-origin: 18% 96%;
+  animation: second-flower-sway 9s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes second-flower-sway {
+  0%,
+  100% {
+    transform: rotate(-2.2deg);
+  }
+
+  50% {
+    transform: rotate(2.2deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__second-flower-sway {
+    animation: none;
+    will-change: auto;
+  }
 }
 
 .hero__hand {
-  z-index: 3;
+  z-index: 8;
   left: 67.063%;
   top: 64.465%;
   width: 24.735%;
-  height: 48.064%;
+  height: 35.535%;
+}
+
+.hero__hand img {
+  object-fit: cover;
+  object-position: top center;
 }
 
 @media (max-width: 800px) {
@@ -218,14 +231,6 @@
     aspect-ratio: auto;
     min-height: 100vh;
     width: 100%;
-  }
-
-  .hero .header {
-    position: relative;
-    top: auto;
-    left: auto;
-    width: auto;
-    padding: var(--space-4);
   }
 
   .hero__copy {

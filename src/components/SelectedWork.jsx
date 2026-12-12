@@ -1,7 +1,21 @@
+import { useState } from 'react'
 import { BackgroundEffects, GradientOrb } from './BackgroundEffects.jsx'
 import ComingSoon from './ComingSoon.jsx'
 import ProjectCard from './ProjectCard.jsx'
+import ViewToggle from './ViewToggle.jsx'
 import './SelectedWork.css'
+
+const LAYOUT_KEY = 'selected-work-layout'
+
+function storedLayout() {
+  try {
+    const value = window.localStorage.getItem(LAYOUT_KEY)
+    if (value === 'stack' || value === 'grid') return value
+  } catch {
+    /* storage unavailable */
+  }
+  return 'stack'
+}
 
 const projects = [
   {
@@ -91,8 +105,24 @@ const projects = [
 ]
 
 export default function SelectedWork() {
+  const [layout, setLayout] = useState(storedLayout)
+
+  function chooseLayout(next) {
+    setLayout(next)
+    try {
+      window.localStorage.setItem(LAYOUT_KEY, next)
+    } catch {
+      /* storage unavailable */
+    }
+  }
+
   return (
-    <section className="selected-work" id="about" aria-labelledby="selected-work-title">
+    <section
+      className={layout === 'grid' ? 'selected-work selected-work--grid' : 'selected-work'}
+      id="about"
+      data-tone="dark"
+      aria-labelledby="selected-work-title"
+    >
       <BackgroundEffects />
       <GradientOrb
         width="512px"
@@ -110,24 +140,10 @@ export default function SelectedWork() {
       />
       <div className="selected-work__inner">
         <div className="selected-work__heading">
-          <svg
-            className="selected-work__mark"
-            width="50"
-            height="22"
-            viewBox="0 0 50.004 21.219"
-            overflow="visible"
-            aria-hidden="true"
-          >
-            <rect x="0" y="0" width="22" height="8" rx="1" fill="currentColor" />
-            <rect x="0" y="13" width="22" height="8" rx="1" fill="currentColor" />
-            <rect x="28" y="0" width="10.214" height="9.429" rx="2" fill="none" stroke="currentColor" strokeWidth="1" />
-            <rect x="39.79" y="0" width="10.214" height="9.429" rx="2" fill="none" stroke="currentColor" strokeWidth="1" />
-            <rect x="28" y="11.79" width="10.214" height="9.429" rx="2" fill="none" stroke="currentColor" strokeWidth="1" />
-            <rect x="39.79" y="11.79" width="10.214" height="9.429" rx="2" fill="none" stroke="currentColor" strokeWidth="1" />
-          </svg>
           <h2 className="selected-work__title" id="selected-work-title">
             Selected Work
           </h2>
+          <ViewToggle layout={layout} onChange={chooseLayout} />
         </div>
         <div className="selected-work__list">
           {projects.map((project) => (

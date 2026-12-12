@@ -109,7 +109,7 @@ export default function Hero({ reduced = false, onArrive, onSkip }) {
       timers.push(id)
     }
 
-    const delay = cssMs('--motion-type-delay', 1500)
+    const delay = cssMs('--motion-type-delay', 1600)
     const step = cssMs('--motion-type-step', 80)
 
     later(delay, () => {
@@ -124,14 +124,17 @@ export default function Hero({ reduced = false, onArrive, onSkip }) {
           return
         }
         setCaretDone(true)
-        setCopyIn(true)
-        onArriveRef.current?.()
-        const tail = Math.max(
-          cssMs('--motion-copy-stagger', 150) + cssMs('--motion-copy-duration', 600),
-          cssMs('--motion-caret-duration', 900),
-        )
-        later(tail, () => {
-          stopped = true
+        const hold = cssMs('--motion-copy-hold', 600)
+        later(hold, () => {
+          setCopyIn(true)
+          onArriveRef.current?.()
+          const tail = Math.max(
+            cssMs('--motion-copy-stagger', 150) + cssMs('--motion-copy-duration', 600),
+            cssMs('--motion-caret-duration', 900) - hold,
+          )
+          later(tail, () => {
+            stopped = true
+          })
         })
       }
       tick()

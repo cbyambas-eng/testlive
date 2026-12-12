@@ -57,18 +57,22 @@
   --radius-bezel: 11px;
   --radius-frame: 14px;
 
-  /* Hero load sequence. Copy and the nav start when typing ends. */
+  /* Hero load sequence. The flower starts after the hand. Copy waits after the last letter. */
   --motion-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
-  --motion-flora-delay: 200ms;
-  --motion-flora-duration: 900ms;
-  --motion-flora-rise: 8px;
-  --motion-hand-delay: 600ms;
-  --motion-hand-duration: 1000ms;
-  --motion-hand-rise: 16px;
-  --motion-type-delay: 1500ms;
+  --motion-hand-delay: 200ms;
+  --motion-hand-duration: 900ms;
+  --motion-hand-rise: 24px;
+  --motion-flower-delay: 1000ms;
+  --motion-flower-duration: 1400ms;
+  --motion-flower-rise: 30px;
+  --motion-petal-delay: 2400ms;
+  --motion-petal-stagger: 300ms;
+  --motion-petal-duration: 600ms;
+  --motion-type-delay: 1600ms;
   --motion-type-step: 80ms;
   --motion-caret-duration: 900ms;
   --motion-caret-width: 0.012em;
+  --motion-copy-hold: 600ms;
   --motion-copy-stagger: 150ms;
   --motion-copy-duration: 600ms;
   --motion-copy-rise: 10px;

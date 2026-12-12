@@ -5,6 +5,8 @@
   display: flex;
   justify-content: center;
   width: 100vw;
+  min-height: 100vh;
+  min-height: 100svh;
   margin-left: calc(50% - 50vw);
   background: linear-gradient(
     180deg,
@@ -28,7 +30,8 @@
   position: relative;
   z-index: 1;
   width: min(1512px, 100%);
-  aspect-ratio: 1512 / 878;
+  min-height: 100vh;
+  min-height: 100svh;
 }
 
 .hero__stage .gradient-orb {
@@ -136,43 +139,47 @@
 
 .hero__petal-small {
   z-index: 1;
+  --petal-index: 2;
   left: 44.974%;
-  top: 66.401%;
+  bottom: calc(212 / 1512 * 100cqi);
   width: 5.688%;
-  height: 9.453%;
+  aspect-ratio: 86 / 83;
 }
 
 .hero__petal-upper {
   z-index: 2;
+  --petal-index: 4;
   left: 47.950%;
-  top: 52.733%;
+  bottom: calc(266 / 1512 * 100cqi);
   width: 11.905%;
-  height: 16.970%;
+  aspect-ratio: 180 / 149;
 }
 
 .hero__petal-lower {
   z-index: 3;
+  --petal-index: 1;
   left: 32.011%;
-  top: 74.032%;
+  bottom: calc(95 / 1512 * 100cqi);
   width: 10.780%;
-  height: 15.148%;
+  aspect-ratio: 163 / 133;
 }
 
 .hero__petal-large {
   z-index: 4;
+  --petal-index: 0;
   left: 2.315%;
-  top: 69.134%;
+  bottom: calc(31 / 1512 * 100cqi);
   width: 19.180%;
-  height: 27.335%;
+  aspect-ratio: 290 / 240;
 }
 
 .hero__flower {
   z-index: 6;
-  /* 955 / 1512, 170 / 878, 454 / 1512, 664 / 878. */
+  /* 955 / 1512 wide. Bottom sits 180px above the hand on the 1512 frame, behind the hand. */
   left: 63.161%;
-  top: 19.362%;
+  bottom: calc(180 / 1512 * 100cqi);
   width: 30.026%;
-  height: 75.626%;
+  aspect-ratio: 454 / 664;
   overflow: hidden;
   pointer-events: none;
 }
@@ -189,35 +196,41 @@
 
 .hero__petal-tiny {
   z-index: 7;
+  --petal-index: 3;
   left: 55.754%;
-  top: 82.005%;
+  bottom: calc(68 / 1512 * 100cqi);
   width: 6.151%;
-  height: 10.251%;
+  aspect-ratio: 93 / 90;
 }
 
 .hero__hand {
   z-index: 8;
-  /* 1050 / 1512, 592 / 878, 374 / 1512, 422 / 878. The hero clips the rest. */
   left: 69.444%;
-  top: 67.426%;
+  bottom: 0;
   width: 24.735%;
-  height: 48.064%;
-}
-
-.hero__hand img {
-  object-fit: cover;
-  object-position: top center;
-}
-
-.hero--play .hero__flower,
-.hero--play .petal {
-  --hero-rise: var(--motion-flora-rise);
-  animation: hero-rise var(--motion-flora-duration) var(--motion-ease) var(--motion-flora-delay) both;
+  aspect-ratio: 374 / 422;
 }
 
 .hero--play .hero__hand {
+  opacity: 0;
   --hero-rise: var(--motion-hand-rise);
   animation: hero-rise var(--motion-hand-duration) var(--motion-ease) var(--motion-hand-delay) both;
+}
+
+.hero--play .hero__flower {
+  clip-path: inset(100% 0 0 0);
+  animation: hero-flower var(--motion-flower-duration) var(--motion-ease) var(--motion-flower-delay) both;
+}
+
+.hero--play .petal {
+  opacity: 0;
+  animation: hero-petal-in var(--motion-petal-duration) var(--motion-ease) both;
+  animation-delay: calc(var(--motion-petal-delay) + var(--petal-index, 0) * var(--motion-petal-stagger));
+}
+
+.hero--play .petal .petal-fall {
+  animation-delay: calc(var(--motion-petal-delay) + var(--petal-index, 0) * var(--motion-petal-stagger));
+  animation-fill-mode: backwards;
 }
 
 .hero--play .hero__eyebrow,
@@ -248,6 +261,10 @@
   animation: none;
 }
 
+.hero--settled .hero__flower {
+  clip-path: none;
+}
+
 .hero--settled .hero__eyebrow,
 .hero--settled .hero__body {
   pointer-events: auto;
@@ -262,6 +279,28 @@
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes hero-flower {
+  from {
+    clip-path: inset(100% 0 0 0);
+    transform: translateY(var(--motion-flower-rise));
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-petal-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
   }
 }
 
@@ -318,17 +357,12 @@
   .hero--reduced .hero__caret {
     opacity: 1;
     transform: none;
+    clip-path: none;
     animation: none;
   }
 }
 
 @media (max-width: 800px) {
-  .hero__stage {
-    aspect-ratio: auto;
-    min-height: 100vh;
-    width: 100%;
-  }
-
   .hero__copy {
     position: relative;
     top: auto;

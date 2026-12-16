@@ -31,11 +31,13 @@ export default function StippleFlower({
     const wavePhase = new Float32Array(pointCount)
     const waveFreq = new Float32Array(pointCount)
 
+    let maxRadius = 0
     for (let p = 0; p < pointCount; p += 1) {
       const off = p * 6
       hx[p] = view.getUint16(off, true) / 8
       hy[p] = view.getUint16(off + 2, true) / 8
       pr[p] = view.getUint8(off + 4) / 200
+      if (pr[p] > maxRadius) maxRadius = pr[p]
       pa[p] = view.getUint8(off + 5) / 255
       wavePhase[p] = Math.random() * Math.PI * 2
       waveFreq[p] = 0.5 + Math.random() * 0.6
@@ -44,7 +46,9 @@ export default function StippleFlower({
     const pushRadius = Math.min(viewWidth, viewHeight) * 0.16
     const pushStrength = pushRadius * 0.4
     const ease = 0.15
-    const idleWaveAmp = reducedMotion ? 0 : 1.1
+    const idleWaveReach = 1.1
+    const idleWaveAmp = reducedMotion ? 0 : idleWaveReach
+    const maxDotSize = maxRadius * 2
 
     const buckets = 8
     const bucketX = Array.from({ length: buckets }, () => new Float32Array(pointCount))
@@ -71,28 +75,50 @@ export default function StippleFlower({
 
     function resize() {
       const ratio = Math.min(window.devicePixelRatio || 1, 2)
-      width = canvas.offsetWidth || canvas.clientWidth
-      height = canvas.offsetHeight || canvas.clientHeight
-      canvas.width = Math.max(1, Math.round(width * ratio))
-      canvas.height = Math.max(1, Math.round(height * ratio))
-      ctx.setTransform(ratio, 0, 0, ratio, 0, 0)
       const boxW = crop ? crop.w : viewWidth
       const boxH = crop ? crop.h : viewHeight
       const boxX = crop ? crop.x : 0
       const boxY = crop ? crop.y : 0
-      scale = Math.min(width / boxW, height / boxH)
+      const parent = canvas.parentElement
+      const slotStyle = getComputedStyle(canvas)
+      const slotWFrac = parseFloat(slotStyle.getPropertyValue('--flower-slot-w'))
+      const slotHFrac = parseFloat(slotStyle.getPropertyValue('--flower-slot-h'))
+      let fitW = 0
+      let fitH = 0
+
+      if (parent && Number.isFinite(slotWFrac) && Number.isFinite(slotHFrac)) {
+        const parentRect = parent.getBoundingClientRect()
+        fitW = (slotWFrac / 100) * parentRect.width
+        fitH = (slotHFrac / 100) * parentRect.height
+        if (fitW > 0 && fitH > 0) {
+          const slotScale = Math.min(fitW / boxW, fitH / boxH)
+          // Full push, idle drift, and the largest square, in CSS pixels.
+          // Ceil so that square still lands inside the canvas. The slot is not resized.
+          const bleedPx = Math.ceil((pushStrength + idleWaveReach + maxDotSize) * slotScale)
+          const nextBleed = `${bleedPx}px`
+          if (canvas.style.getPropertyValue('--flower-bleed') !== nextBleed) {
+            canvas.style.setProperty('--flower-bleed', nextBleed)
+          }
+        }
+      }
+
+      const canvasRect = canvas.getBoundingClientRect()
+      width = canvasRect.width || canvas.offsetWidth || canvas.clientWidth
+      height = canvasRect.height || canvas.offsetHeight || canvas.clientHeight
+      const bufferW = Math.max(1, Math.round(width * ratio))
+      const bufferH = Math.max(1, Math.round(height * ratio))
+      if (canvas.width !== bufferW || canvas.height !== bufferH) {
+        canvas.width = bufferW
+        canvas.height = bufferH
+      }
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0)
+      scale = Math.min((fitW > 0 ? fitW : width) / boxW, (fitH > 0 ? fitH : height) / boxH)
       offsetX = (width - boxW * scale) / 2 - boxX * scale
       offsetY = (height - boxH * scale) / 2 - boxY * scale
-      const parent = canvas.parentElement
-      const clipX = parent ? -canvas.offsetLeft : 0
-      const clipY = parent ? -canvas.offsetTop : 0
-      const clipW = parent ? parent.clientWidth : width
-      const clipH = parent ? parent.clientHeight : height
-      const pad = 4
-      visX0 = Math.max(0, clipX) - pad
-      visY0 = Math.max(0, clipY) - pad
-      visX1 = Math.min(width, clipX + clipW) + pad
-      visY1 = Math.min(height, clipY + clipH) + pad
+      visX0 = 0
+      visY0 = 0
+      visX1 = width
+      visY1 = height
     }
 
     function toArtwork(clientX, clientY) {
@@ -223,7 +249,10 @@ export default function StippleFlower({
       window.cancelAnimationFrame(frame)
     }
 
-    const observer = new ResizeObserver(resize)
+    const observer = new ResizeObserver(() => {
+      resize()
+      if (reducedMotion) drawFrame(0, ease)
+    })
     observer.observe(canvas)
     const visibility = new IntersectionObserver((entries) => {
       if (entries.some((entry) => entry.isIntersecting)) {
@@ -234,8 +263,9 @@ export default function StippleFlower({
       }
     })
     visibility.observe(canvas)
-    canvas.addEventListener('mousemove', onMove)
-    canvas.addEventListener('mouseleave', onLeave)
+    const hitTarget = canvas.parentElement ?? canvas
+    hitTarget.addEventListener('mousemove', onMove)
+    hitTarget.addEventListener('mouseleave', onLeave)
     resize()
 
     if (reducedMotion) {
@@ -248,8 +278,8 @@ export default function StippleFlower({
       window.cancelAnimationFrame(frame)
       observer.disconnect()
       visibility.disconnect()
-      canvas.removeEventListener('mousemove', onMove)
-      canvas.removeEventListener('mouseleave', onLeave)
+      hitTarget.removeEventListener('mousemove', onMove)
+      hitTarget.removeEventListener('mouseleave', onLeave)
     }
   }, [crop, mirror, pointCount, pointsB64, viewHeight, viewWidth])
 

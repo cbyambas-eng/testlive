@@ -5,6 +5,8 @@
   display: flex;
   justify-content: center;
   width: 100vw;
+  min-height: 100vh;
+  min-height: 100svh;
   margin-left: calc(50% - 50vw);
   background: linear-gradient(
     180deg,
@@ -28,7 +30,8 @@
   position: relative;
   z-index: 1;
   width: min(1512px, 100%);
-  aspect-ratio: 1512 / 878;
+  min-height: 100vh;
+  min-height: 100svh;
 }
 
 .hero__stage .gradient-orb {
@@ -38,49 +41,87 @@
 .hero__copy {
   position: absolute;
   z-index: 10;
-  top: 26.538%;
-  left: 6.614%;
-  width: 42.925%;
+  /* 112 / 1512 and 251 / 878 on the hero frame. */
+  top: 28.588%;
+  left: 7.407%;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-5);
 }
 
-.hero__intro {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-1);
-  width: 100%;
-}
-
-.hero__line {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
+.hero__eyebrow,
+.hero__body {
   margin: 0;
   font-family: var(--font-body);
-  font-size: var(--text-meta);
   font-weight: 400;
-  line-height: 30px;
-  color: var(--color-text-primary);
+  color: var(--color-text-soft);
 }
 
-.hero__dot {
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: currentColor;
-  flex: 0 0 auto;
+.hero__eyebrow {
+  font-size: var(--text-hero-eyebrow);
+  line-height: var(--leading-hero-eyebrow);
+  letter-spacing: var(--tracking-hero-eyebrow);
 }
 
 .hero__title {
+  position: relative;
   font-family: var(--font-display);
-  font-size: min(var(--text-hero), 6.35cqi);
+  font-size: var(--text-hero);
   font-weight: 400;
-  line-height: normal;
+  line-height: var(--leading-hero);
+  letter-spacing: var(--tracking-hero);
   color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+.hero__title-sizer {
+  visibility: hidden;
+  user-select: none;
+}
+
+.hero__title-typed {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+}
+
+.hero__caret {
+  display: inline-block;
+  width: var(--motion-caret-width);
+  height: 0.72em;
+  margin-left: 0.04em;
+  background: var(--color-accent);
+  vertical-align: -0.06em;
+}
+
+.hero__caret.is-done {
+  animation: hero-caret var(--motion-caret-duration) var(--motion-ease) forwards;
+}
+
+.hero__body {
+  max-width: var(--measure-hero-body);
+  font-size: var(--text-hero-body);
+  line-height: var(--leading-hero-body);
+  letter-spacing: var(--tracking-hero-body);
+}
+
+.hero__link {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.15em;
+}
+
+.hero__link:hover {
+  color: var(--color-accent);
+}
+
+.hero__link:focus-visible {
+  outline: 1px solid var(--color-accent);
+  outline-offset: 4px;
+  border-radius: var(--radius-button);
 }
 
 .hero__art-item {
@@ -98,42 +139,47 @@
 
 .hero__petal-small {
   z-index: 1;
+  --petal-index: 2;
   left: 44.974%;
-  top: 66.401%;
+  bottom: calc(212 / 1512 * 100cqi);
   width: 5.688%;
-  height: 9.453%;
+  aspect-ratio: 86 / 83;
 }
 
 .hero__petal-upper {
   z-index: 2;
+  --petal-index: 4;
   left: 47.950%;
-  top: 52.733%;
+  bottom: calc(266 / 1512 * 100cqi);
   width: 11.905%;
-  height: 16.970%;
+  aspect-ratio: 180 / 149;
 }
 
 .hero__petal-lower {
   z-index: 3;
+  --petal-index: 1;
   left: 32.011%;
-  top: 74.032%;
+  bottom: calc(95 / 1512 * 100cqi);
   width: 10.780%;
-  height: 15.148%;
+  aspect-ratio: 163 / 133;
 }
 
 .hero__petal-large {
   z-index: 4;
+  --petal-index: 0;
   left: 2.315%;
-  top: 69.134%;
+  bottom: calc(31 / 1512 * 100cqi);
   width: 19.180%;
-  height: 27.335%;
+  aspect-ratio: 290 / 240;
 }
 
 .hero__flower {
   z-index: 6;
-  left: 59.855%;
-  top: 14.920%;
+  /* 955 / 1512 wide. Bottom sits 180px above the hand on the 1512 frame, behind the hand. */
+  left: 63.161%;
+  bottom: calc(180 / 1512 * 100cqi);
   width: 30.026%;
-  height: 75.626%;
+  aspect-ratio: 454 / 664;
   overflow: hidden;
   pointer-events: none;
 }
@@ -150,73 +196,197 @@
 
 .hero__petal-tiny {
   z-index: 7;
+  --petal-index: 3;
   left: 55.754%;
-  top: 82.005%;
+  bottom: calc(68 / 1512 * 100cqi);
   width: 6.151%;
-  height: 10.251%;
-}
-
-.hero__second-flower {
-  z-index: 5;
-  left: 75%;
-  top: 50%;
-  width: 14.484%;
-  height: 34.396%;
-}
-
-.hero__second-flower-sway {
-  transform-origin: 18% 96%;
-  animation: second-flower-sway 9s ease-in-out infinite;
-  will-change: transform;
-}
-
-@keyframes second-flower-sway {
-  0%,
-  100% {
-    transform: rotate(-2.2deg);
-  }
-
-  50% {
-    transform: rotate(2.2deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero__second-flower-sway {
-    animation: none;
-    will-change: auto;
-  }
+  aspect-ratio: 93 / 90;
 }
 
 .hero__hand {
   z-index: 8;
-  left: 67.063%;
-  top: 64.465%;
+  left: 69.444%;
+  bottom: 0;
   width: 24.735%;
-  height: 35.535%;
+  aspect-ratio: 374 / 422;
 }
 
-.hero__hand img {
-  object-fit: cover;
-  object-position: top center;
+.hero--play .hero__hand {
+  opacity: 0;
+  --hero-rise: var(--motion-hand-rise);
+  animation: hero-rise var(--motion-hand-duration) var(--motion-ease) var(--motion-hand-delay) both;
+}
+
+.hero--play .hero__flower {
+  clip-path: inset(100% 0 0 0);
+  animation: hero-flower var(--motion-flower-duration) var(--motion-ease) var(--motion-flower-delay) both;
+}
+
+.hero--play .petal {
+  opacity: 0;
+  animation: hero-petal-in var(--motion-petal-duration) var(--motion-ease) both;
+  animation-delay: calc(var(--motion-petal-delay) + var(--petal-index, 0) * var(--motion-petal-stagger));
+}
+
+.hero--play .petal .petal-fall {
+  animation-delay: calc(var(--motion-petal-delay) + var(--petal-index, 0) * var(--motion-petal-stagger));
+  animation-fill-mode: backwards;
+}
+
+.hero--play .hero__eyebrow,
+.hero--play .hero__body {
+  --hero-rise: var(--motion-copy-rise);
+  opacity: 0;
+  transform: translateY(var(--motion-copy-rise));
+  pointer-events: none;
+}
+
+.hero--play .hero__eyebrow.is-in,
+.hero--play .hero__body.is-in {
+  pointer-events: auto;
+  animation: hero-rise var(--motion-copy-duration) var(--motion-ease) both;
+}
+
+.hero--play .hero__body.is-in {
+  animation-delay: var(--motion-copy-stagger);
+}
+
+.hero--settled .hero__flower,
+.hero--settled .petal,
+.hero--settled .hero__hand,
+.hero--settled .hero__eyebrow,
+.hero--settled .hero__body {
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+
+.hero--settled .hero__flower {
+  clip-path: none;
+}
+
+.hero--settled .hero__eyebrow,
+.hero--settled .hero__body {
+  pointer-events: auto;
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--hero-rise));
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-flower {
+  from {
+    clip-path: inset(100% 0 0 0);
+    transform: translateY(var(--motion-flower-rise));
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-petal-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hero-caret {
+  0%,
+  12% {
+    opacity: 1;
+  }
+
+  16%,
+  28% {
+    opacity: 0;
+  }
+
+  32%,
+  44% {
+    opacity: 1;
+  }
+
+  48%,
+  60% {
+    opacity: 0;
+  }
+
+  64% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero--reduced {
+    animation: hero-fade var(--motion-reduced) var(--motion-ease) both;
+  }
+
+  .hero--reduced .hero__flower,
+  .hero--reduced .petal,
+  .hero--reduced .hero__hand,
+  .hero--reduced .hero__eyebrow,
+  .hero--reduced .hero__body,
+  .hero--reduced .hero__caret {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+    animation: none;
+  }
 }
 
 @media (max-width: 800px) {
-  .hero__stage {
-    aspect-ratio: auto;
-    min-height: 100vh;
-    width: 100%;
-  }
-
   .hero__copy {
     position: relative;
     top: auto;
     left: auto;
     width: auto;
-    padding: var(--space-6) var(--space-4);
+    max-width: 100%;
+    padding: calc(var(--header-content, 33px) + 2 * var(--space-4) + var(--space-4)) var(--space-4) var(--space-6);
+  }
+}
+
+/* Floors keep eyebrow, title, and paragraph in that order without overflowing. */
+@media (max-width: 760px) {
+  .hero__eyebrow {
+    font-size: clamp(16px, 4.6vw, var(--text-hero-eyebrow));
+    line-height: clamp(26px, 7.475vw, var(--leading-hero-eyebrow));
   }
 
   .hero__title {
-    font-size: var(--text-page-title);
+    font-size: clamp(34px, 10.4vw, var(--text-hero));
+    line-height: clamp(38px, 11vw, var(--leading-hero));
+  }
+
+  .hero__body {
+    font-size: clamp(16px, 4.6vw, var(--text-hero-body));
+    line-height: clamp(24px, 6.9vw, var(--leading-hero-body));
   }
 }

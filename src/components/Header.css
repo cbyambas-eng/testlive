@@ -162,6 +162,37 @@
   top: 6px;
 }
 
+.header--held {
+  pointer-events: none;
+}
+
+.header--held .header__inner {
+  opacity: 0;
+  transform: translateY(var(--motion-copy-rise));
+}
+
+.header--in .header__inner {
+  animation: header-arrive var(--motion-copy-duration) var(--motion-ease) both;
+}
+
+.header--shown .header__inner {
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+
+@keyframes header-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(var(--motion-copy-rise));
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .header,
   .header__link,
@@ -170,6 +201,20 @@
   .header__menu,
   .header .button {
     transition: none;
+  }
+
+  .header--held,
+  .header--in,
+  .header--shown {
+    pointer-events: auto;
+  }
+
+  .header--held .header__inner,
+  .header--in .header__inner,
+  .header--shown .header__inner {
+    opacity: 1;
+    transform: none;
+    animation: none;
   }
 }
 

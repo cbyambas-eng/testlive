@@ -180,18 +180,23 @@
   bottom: calc(180 / 1512 * 100cqi);
   width: 30.026%;
   aspect-ratio: 454 / 664;
-  overflow: hidden;
-  pointer-events: none;
+  /* Dots travel outside this box. It stays the only hit target. */
+  pointer-events: auto;
 }
 
 .hero__flower-canvas {
+  --flower-slot-x: -73.2%;
+  --flower-slot-y: 0%;
+  --flower-slot-w: 242.61%;
+  --flower-slot-h: 99.94%;
   position: absolute;
-  left: -73.2%;
-  top: 0;
-  width: 242.61%;
-  height: 99.94%;
+  /* 0px until StippleFlower sets the push reach. A length keeps this calc valid. */
+  left: calc(var(--flower-slot-x) - var(--flower-bleed, 0px));
+  top: calc(var(--flower-slot-y) - var(--flower-bleed, 0px));
+  width: calc(var(--flower-slot-w) + (2 * var(--flower-bleed, 0px)));
+  height: calc(var(--flower-slot-h) + (2 * var(--flower-bleed, 0px)));
   display: block;
-  pointer-events: auto;
+  pointer-events: none;
 }
 
 .hero__petal-tiny {

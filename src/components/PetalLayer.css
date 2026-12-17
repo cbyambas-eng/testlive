@@ -15,23 +15,9 @@
 .petal-layer__fade,
 .petal-layer__sway,
 .petal-layer__drift,
-.petal-layer__turn,
-.petal-layer__pitch,
-.petal-layer__yaw,
-.petal-layer__spin {
+.petal-layer__rock {
   width: 100%;
   height: 100%;
-}
-
-.petal-layer__turn {
-  perspective: var(--petal-perspective);
-}
-
-.petal-layer__turn,
-.petal-layer__pitch,
-.petal-layer__yaw,
-.petal-layer__spin {
-  transform-style: preserve-3d;
 }
 
 .petal-layer__fall {
@@ -42,6 +28,7 @@
   height: var(--petal-height);
   animation-name: petal-layer-fall;
   animation-duration: var(--petal-duration);
+  animation-delay: var(--petal-fall-delay);
   animation-timing-function: linear;
   animation-fill-mode: forwards;
 }
@@ -71,59 +58,27 @@
   animation-direction: alternate;
 }
 
-.petal-layer__pitch {
-  animation-name: petal-layer-pitch;
-  animation-duration: var(--petal-tumble-x);
-  animation-delay: var(--petal-tumble-x-delay);
-  animation-timing-function: linear;
+.petal-layer__rock {
+  animation-name: petal-layer-rock;
+  animation-duration: var(--petal-rock-period);
+  animation-delay: var(--petal-rock-delay);
+  animation-timing-function: ease-in-out;
   animation-iteration-count: infinite;
+  animation-direction: alternate;
 }
 
-.petal-layer__yaw {
-  animation-name: petal-layer-yaw;
-  animation-duration: var(--petal-tumble-y);
-  animation-delay: var(--petal-tumble-y-delay);
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-}
-
-.petal-layer__spin {
-  position: relative;
-  animation-name: petal-layer-spin;
-  animation-duration: var(--petal-spin);
-  animation-delay: var(--petal-spin-delay);
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-}
-
-.petal-layer__face {
-  position: absolute;
-  inset: 0;
-  backface-visibility: hidden;
-}
-
-.petal-layer__face--back {
-  transform: rotateY(180deg);
-}
-
-.petal-layer__face img {
+.petal-layer__rock img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
 
-.petal-layer__face--back img {
-  filter: brightness(var(--petal-back-brightness));
-}
-
 .petal-layer--paused .petal-layer__fall,
 .petal-layer--paused .petal-layer__fade,
 .petal-layer--paused .petal-layer__sway,
 .petal-layer--paused .petal-layer__drift,
-.petal-layer--paused .petal-layer__pitch,
-.petal-layer--paused .petal-layer__yaw,
-.petal-layer--paused .petal-layer__spin {
+.petal-layer--paused .petal-layer__rock {
   animation-play-state: paused;
 }
 
@@ -167,21 +122,13 @@
   }
 }
 
-@keyframes petal-layer-pitch {
-  to {
-    transform: rotateX(360deg);
+@keyframes petal-layer-rock {
+  from {
+    transform: rotate(calc(var(--petal-rock) * -1));
   }
-}
 
-@keyframes petal-layer-yaw {
   to {
-    transform: rotateY(360deg);
-  }
-}
-
-@keyframes petal-layer-spin {
-  to {
-    transform: rotateZ(360deg);
+    transform: rotate(var(--petal-rock));
   }
 }
 

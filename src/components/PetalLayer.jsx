@@ -49,14 +49,11 @@ function petalCount() {
     : tokenNumber('--petal-count', 9)
 }
 
-function sideRange(side) {
+function band() {
   const view = window.innerWidth
   const min = view * (tokenNumber('--petal-x-min', 5) / 100)
   const max = view * (tokenNumber('--petal-x-max', 95) / 100)
-  const leftEnd = view * (tokenNumber('--petal-side-end', 33) / 100)
-  const rightStart = view * (tokenNumber('--petal-side-start', 67) / 100)
-  if (side === 'left') return [min, Math.max(min, Math.min(leftEnd, max))]
-  return [Math.min(max, Math.max(rightStart, min)), max]
+  return [min, Math.max(min + 1, max)]
 }
 
 function pickImage(lastImage, avoid) {
@@ -72,27 +69,14 @@ function pickImage(lastImage, avoid) {
 
 function pickX(width, others) {
   const view = window.innerWidth
-  const split = view * (tokenNumber('--petal-side-start', 67) / 100)
-  let leftCount = 0
-  let rightCount = 0
-  for (const other of others) {
-    if (other.x + other.width / 2 < split) leftCount += 1
-    else rightCount += 1
-  }
-  const prefer = leftCount === rightCount ? 'either' : leftCount < rightCount ? 'left' : 'right'
-  const bands = prefer === 'either'
-    ? [sideRange('left'), sideRange('right')]
-    : [sideRange(prefer)]
-
+  const [minCenter, maxCenter] = band()
   const candidates = []
-  for (const [start, end] of bands) {
-    const steps = 8
-    for (let step = 0; step < steps; step += 1) {
-      candidates.push(start + ((end - start) * (step + 0.5)) / steps)
-    }
+  const steps = 18
+  for (let step = 0; step < steps; step += 1) {
+    candidates.push(minCenter + ((maxCenter - minCenter) * (step + 0.5)) / steps)
   }
 
-  let bestCenter = candidates[0]
+  let bestCenter = (minCenter + maxCenter) / 2
   let bestScore = -1
   for (const center of candidates) {
     let nearest = view
@@ -107,42 +91,30 @@ function pickX(width, others) {
   return bestCenter - width / 2
 }
 
-function motion(width, height) {
+function motion(width, height, progress) {
   const fall = randomBetween('--petal-fall-min', '--petal-fall-max', 16, 24)
   const sway = randomBetween('--petal-sway-min', '--petal-sway-max', 20, 40)
   const share = tokenNumber('--petal-sway-share', 0.62)
-  const tumbleX = randomBetween('--petal-tumble-min', '--petal-tumble-max', 2.4, 3.6)
-  const spin = randomBetween('--petal-spin-min', '--petal-spin-max', 5.5, 8.5)
   const swayA = randomBetween('--petal-sway-a-min', '--petal-sway-a-max', 3, 5)
   const swayB = randomBetween('--petal-sway-b-min', '--petal-sway-b-max', 5, 8)
-  const minTumble = tokenNumber('--petal-tumble-min', 2.4)
-  const maxTumble = tokenNumber('--petal-tumble-max', 3.6)
-  let tumbleY = randomBetween('--petal-tumble-min', '--petal-tumble-max', 2.4, 3.6)
-  const gap = (maxTumble - minTumble) * 0.2
-  if (Math.abs(tumbleY - tumbleX) < gap) {
-    tumbleY = tumbleX + gap <= maxTumble ? tumbleX + gap : tumbleX - gap
-  }
+  const rock = randomBetween('--petal-rock-min', '--petal-rock-max', 8, 16)
+  const rockPeriod = randomBetween('--petal-rock-period-min', '--petal-rock-period-max', 3.5, 6)
   const distance = window.innerHeight + height
   return {
     width,
     height,
     distance,
     duration: fall,
+    fallDelay: -fall * progress,
     swayA: sway * share,
     swayB: sway * (1 - share),
     swayAPeriod: swayA,
     swayBPeriod: swayB,
     swayADelay: -Math.random() * swayA,
     swayBDelay: -Math.random() * swayB,
-    tumbleX,
-    tumbleY,
-    spin,
-    tumbleXDelay: -Math.random() * tumbleX,
-    tumbleYDelay: -Math.random() * tumbleY,
-    spinDelay: -Math.random() * spin,
-    dirX: Math.random() < 0.5 ? 'reverse' : 'normal',
-    dirY: Math.random() < 0.5 ? 'reverse' : 'normal',
-    dirZ: Math.random() < 0.5 ? 'reverse' : 'normal',
+    rock,
+    rockPeriod,
+    rockDelay: -Math.random() * rockPeriod,
     opacity: randomBetween('--petal-opacity-min', '--petal-opacity-max', 0.85, 1),
   }
 }
@@ -158,23 +130,17 @@ function sizeFor(art) {
 }
 
 function spreadCenters(count) {
+  const [min, max] = band()
+  const slot = (max - min) / count
   const centers = []
-  const perSide = [Math.ceil(count / 2), Math.floor(count / 2)]
-  ;['left', 'right'].forEach((side, sideIndex) => {
-    const amount = perSide[sideIndex]
-    if (!amount) return
-    const [start, end] = sideRange(side)
-    const span = Math.max(1, end - start)
-    for (let index = 0; index < amount; index += 1) {
-      const slot = span / amount
-      const jitter = (Math.random() - 0.5) * slot * 0.3
-      centers.push(start + (index + 0.5) * slot + jitter)
-    }
-  })
+  for (let index = 0; index < count; index += 1) {
+    const jitter = (Math.random() - 0.5) * slot * 0.35
+    centers.push(min + (index + 0.5) * slot + jitter)
+  }
   return centers
 }
 
-function createPetal(id, others, lastImage, center) {
+function createPetal(id, others, lastImage, center, progress) {
   const image = pickImage(lastImage, -1)
   const art = IMAGES[image]
   const { width, height } = sizeFor(art)
@@ -184,7 +150,7 @@ function createPetal(id, others, lastImage, center) {
     image,
     x,
     flight: 0,
-    ...motion(width, height),
+    ...motion(width, height, progress),
   }
 }
 
@@ -198,7 +164,7 @@ function respawn(petal, others, lastImage) {
     image,
     x: pickX(width, rest),
     flight: petal.flight + 1,
-    ...motion(width, height),
+    ...motion(width, height, 0),
   }
 }
 
@@ -206,9 +172,14 @@ function seedPetals() {
   const full = petalCount()
   const lastImage = { current: -1 }
   const centers = spreadCenters(full)
+  const progress = Array.from({ length: full }, (_, index) => (index + 0.5) / full)
+  for (let index = progress.length - 1; index > 0; index -= 1) {
+    const swap = Math.floor(Math.random() * (index + 1))
+    ;[progress[index], progress[swap]] = [progress[swap], progress[index]]
+  }
   const seeded = []
   for (let i = 0; i < full; i += 1) {
-    seeded.push(createPetal(i, seeded, lastImage, centers[i]))
+    seeded.push(createPetal(i, seeded, lastImage, centers[i], progress[i]))
   }
   return { petals: seeded, nextId: seeded.length, lastImage: lastImage.current }
 }
@@ -297,32 +268,19 @@ export default function PetalLayer({ active }) {
                 '--petal-sway-b': `${petal.swayB}px`,
                 '--petal-sway-a-period': `${petal.swayAPeriod}s`,
                 '--petal-sway-b-period': `${petal.swayBPeriod}s`,
+                '--petal-fall-delay': `${petal.fallDelay}s`,
                 '--petal-sway-a-delay': `${petal.swayADelay}s`,
                 '--petal-sway-b-delay': `${petal.swayBDelay}s`,
-                '--petal-tumble-x': `${petal.tumbleX}s`,
-                '--petal-tumble-y': `${petal.tumbleY}s`,
-                '--petal-spin': `${petal.spin}s`,
-                '--petal-tumble-x-delay': `${petal.tumbleXDelay}s`,
-                '--petal-tumble-y-delay': `${petal.tumbleYDelay}s`,
-                '--petal-spin-delay': `${petal.spinDelay}s`,
+                '--petal-rock': `${petal.rock}deg`,
+                '--petal-rock-period': `${petal.rockPeriod}s`,
+                '--petal-rock-delay': `${petal.rockDelay}s`,
               }}
             >
                 <div className="petal-layer__fade">
                   <div className="petal-layer__sway">
                     <div className="petal-layer__drift">
-                      <div className="petal-layer__turn">
-                        <div className="petal-layer__pitch" style={{ animationDirection: petal.dirX }}>
-                          <div className="petal-layer__yaw" style={{ animationDirection: petal.dirY }}>
-                            <div className="petal-layer__spin" style={{ animationDirection: petal.dirZ }}>
-                              <div className="petal-layer__face">
-                                <img src={art.src} alt="" draggable="false" />
-                              </div>
-                              <div className="petal-layer__face petal-layer__face--back">
-                                <img src={art.src} alt="" draggable="false" />
-                              </div>
-                            </div>
-                          </div>
-                        </div>
+                      <div className="petal-layer__rock">
+                        <img src={art.src} alt="" draggable="false" />
                       </div>
                     </div>
                   </div>

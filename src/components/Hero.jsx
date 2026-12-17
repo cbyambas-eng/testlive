@@ -176,6 +176,7 @@ export default function Hero({ reduced = false, onArrive, onSkip, onReleasePetal
           )
           later(tail, () => {
             stopped = true
+            setSettled(true)
           })
         })
       }

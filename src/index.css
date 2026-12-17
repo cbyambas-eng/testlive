@@ -22,7 +22,12 @@ body {
 }
 
 .page-canvas {
-  background: var(--gradient-page) 0 0 / 100% 100% no-repeat;
+  /* 7972px tall on the 1512 artboard, so the philosophy band stays the warm gray
+     instead of compressing the whole wash into the page height. */
+  background-color: var(--color-bg-hero-1);
+  background-image: var(--gradient-page);
+  background-repeat: no-repeat;
+  background-size: 100% calc(7972 / 1512 * 100vw);
 }
 
 h1,

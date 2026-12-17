@@ -21,7 +21,7 @@
   top: calc(224 / 1512 * 100cqi);
   width: calc(382 / 1512 * 100%);
   aspect-ratio: 382 / 559;
-  overflow: hidden;
+  overflow: visible;
   pointer-events: auto;
 }
 

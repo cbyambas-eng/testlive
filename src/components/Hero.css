@@ -61,6 +61,16 @@
   pointer-events: none;
 }
 
+.hero__diamonds {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  pointer-events: none;
+}
+
 .hero__stage {
   container-type: inline-size;
   position: relative;

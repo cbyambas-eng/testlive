@@ -115,7 +115,7 @@ function motion(width, height, progress) {
     rock,
     rockPeriod,
     rockDelay: -Math.random() * rockPeriod,
-    opacity: randomBetween('--petal-opacity-min', '--petal-opacity-max', 0.85, 1),
+    opacity: randomBetween('--petal-opacity-min', '--petal-opacity-max', 0.85, 0.85),
   }
 }
 

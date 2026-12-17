@@ -186,11 +186,15 @@ export default function Hero({ reduced = false, onArrive, onSkip, onReady }) {
           ))}
         </div>
       </div>
+      <div className="hero__diamonds" aria-hidden="true">
+        <div className="hero__stage">
+          {diamonds.map((diamond) => (
+            <DiamondGlow key={`${diamond.left}-${diamond.top}`} {...diamond} twinkle />
+          ))}
+        </div>
+      </div>
       <section className={`hero ${mode}`} id="top" data-tone="dark">
         <div className="hero__stage">
-        {diamonds.map((diamond) => (
-          <DiamondGlow key={`${diamond.left}-${diamond.top}`} {...diamond} twinkle />
-        ))}
         <GradientOrb
           width="20%"
           height="22%"

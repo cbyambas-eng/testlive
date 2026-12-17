@@ -109,7 +109,7 @@
   --petal-size-narrow: 0.75;
   --petal-large-chance: 0.167;
   --petal-opacity-min: 0.85;
-  --petal-opacity-max: 1;
+  --petal-opacity-max: 0.85;
 
   --noise-opacity: 0.25;
   /* Lets the hero orbs finish fading below the hero instead of ending in a hard line. */

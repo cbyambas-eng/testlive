@@ -9,8 +9,10 @@ import { POINT_COUNT, POINTS_B64, VB_H, VB_W } from './stipplePoints.js'
 
 const BUCKETS = 32
 
-export default function StippleDrift({ className = 'philosophy__canvas' }) {
+export default function StippleDrift({ active = false, className = 'philosophy__canvas' }) {
   const canvasRef = useRef(null)
+  const activeRef = useRef(active)
+  const apiRef = useRef(null)
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -65,7 +67,7 @@ export default function StippleDrift({ className = 'philosophy__canvas' }) {
     let offsetY = 0
     let frame = 0
     let looping = false
-    let onScreen = true
+    let onScreen = false
     let lastStamp = 0
     let dotColor = '#ffffff'
 
@@ -218,7 +220,8 @@ export default function StippleDrift({ className = 'philosophy__canvas' }) {
     }
 
     function start() {
-      if (reducedMotion || looping || !onScreen) return
+      if (reducedMotion || looping || !activeRef.current) return
+      onScreen = true
       looping = true
       frame = window.requestAnimationFrame(loop)
     }
@@ -230,39 +233,44 @@ export default function StippleDrift({ className = 'philosophy__canvas' }) {
       window.cancelAnimationFrame(frame)
     }
 
-    const observer = new ResizeObserver(() => {
+    function show() {
+      if (!activeRef.current) return
       resize()
-      if (reducedMotion) drawFrame(0, ease)
-    })
-    observer.observe(canvas)
-    const visibility = new IntersectionObserver((entries) => {
-      if (entries.some((entry) => entry.isIntersecting)) {
-        onScreen = true
-        start()
-      } else {
-        pause()
+      if (reducedMotion) {
+        drawFrame(0, ease)
+        return
       }
-    })
-    visibility.observe(canvas)
-    const hitTarget = canvas.parentElement ?? canvas
-    hitTarget.addEventListener('pointermove', onMove)
-    hitTarget.addEventListener('pointerleave', onLeave)
-    resize()
-
-    if (reducedMotion) {
-      drawFrame(0, ease)
-    } else {
       start()
     }
 
+    const observer = new ResizeObserver(() => {
+      resize()
+      if (reducedMotion && activeRef.current) drawFrame(0, ease)
+    })
+    observer.observe(canvas)
+    const hitTarget = canvas.parentElement ?? canvas
+    hitTarget.addEventListener('pointermove', onMove)
+    hitTarget.addEventListener('pointerleave', onLeave)
+    apiRef.current = { show, pause }
+    resize()
+    show()
+
     return () => {
       window.cancelAnimationFrame(frame)
+      apiRef.current = null
       observer.disconnect()
-      visibility.disconnect()
       hitTarget.removeEventListener('pointermove', onMove)
       hitTarget.removeEventListener('pointerleave', onLeave)
     }
   }, [])
+
+  useEffect(() => {
+    activeRef.current = active
+    const api = apiRef.current
+    if (!api) return
+    if (active) api.show()
+    else api.pause()
+  }, [active])
 
   return <canvas ref={canvasRef} className={className} aria-hidden="true" />
 }

@@ -66,7 +66,7 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: start;
-    gap: var(--space-64);
+    gap: var(--space-case-gap) var(--space-64);
   }
 
   .selected-work--grid .project-card {

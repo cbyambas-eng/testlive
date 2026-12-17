@@ -55,7 +55,7 @@
   --space-6: 48px;
   --space-7: 96px;
   --space-64: 64px;
-  --space-case-gap: 146px;
+  --space-case-gap: 240px;
 
   --measure-work: 1343px;
   --measure-work-title: 752px;
@@ -88,6 +88,7 @@
   --motion-reveal-blur: 8px;
   --motion-reveal-rise: 12px;
   --motion-reveal-stagger: 120ms;
+  --motion-case-fade: 0.8s;
 
   /* Falling petals. Counts, motion, and size all live here. */
   --petal-count: 32;

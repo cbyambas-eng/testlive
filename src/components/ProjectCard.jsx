@@ -9,20 +9,35 @@ function readToken(name) {
 
 function CaseVideo({ src, poster, label }) {
   const videoRef = useRef(null)
+  const [here, setHere] = useState(() => (
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ))
 
   useEffect(() => {
     const video = videoRef.current
     if (!video) return undefined
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
 
+    let arrived = false
     const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
+      const next = entry.isIntersecting && entry.intersectionRatio >= 0.25
+      arrived = next
+      setHere(next)
+      if (next) {
         const playPromise = video.play()
-        if (playPromise) playPromise.catch(() => {})
+        if (playPromise) {
+          playPromise.then(() => {
+            if (!arrived) video.pause()
+          }).catch(() => {})
+        }
       } else {
         video.pause()
       }
-    }, { threshold: 0.4 })
+    }, {
+      // A band across the middle of the screen, so the reel starts as that study arrives and stops once it scrolls on.
+      rootMargin: '-32% 0px -32% 0px',
+      threshold: [0, 0.25, 0.5, 0.75],
+    })
 
     observer.observe(video)
     return () => observer.disconnect()
@@ -31,10 +46,10 @@ function CaseVideo({ src, poster, label }) {
   return (
     <video
       ref={videoRef}
-      className="project-card__video"
+      className={here ? 'project-card__video is-here' : 'project-card__video'}
       src={src}
       poster={poster}
-      preload="none"
+      preload="metadata"
       loop
       muted
       playsInline

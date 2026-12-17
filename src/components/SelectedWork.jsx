@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { BackgroundEffects, GradientOrb } from './BackgroundEffects.jsx'
 import ComingSoon from './ComingSoon.jsx'
 import ProjectCard from './ProjectCard.jsx'
+import { useReveal } from './Reveal.jsx'
 import ViewToggle from './ViewToggle.jsx'
 import './SelectedWork.css'
 
@@ -106,6 +107,7 @@ const projects = [
 
 export default function SelectedWork() {
   const [layout, setLayout] = useState(storedLayout)
+  const heading = useReveal()
 
   function chooseLayout(next) {
     setLayout(next)
@@ -141,8 +143,8 @@ export default function SelectedWork() {
         />
       </div>
       <div className="selected-work__inner">
-        <div className="selected-work__heading">
-          <h2 className="selected-work__title" id="selected-work-title">
+        <div ref={heading.ref} className={`selected-work__heading ${heading.className}`}>
+          <h2 className="selected-work__title reveal__line" id="selected-work-title" style={{ '--line': 0 }}>
             Selected Work
           </h2>
           <ViewToggle layout={layout} onChange={chooseLayout} />

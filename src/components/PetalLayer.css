@@ -1,5 +1,4 @@
 .petal-layer {
-  --petal-scroll: 0;
   position: fixed;
   z-index: 1;
   inset: 0;
@@ -12,16 +11,6 @@
   overflow: hidden;
   perspective: var(--petal-perspective);
   transform-style: preserve-3d;
-}
-
-.petal-layer__presence {
-  opacity: calc(
-    1 - max(
-      0,
-      min(1, (var(--petal-scroll) - var(--petal-band-start)) / var(--petal-band-span))
-    )
-  );
-  transition: opacity var(--petal-presence) linear;
 }
 
 .petal-layer__fall,

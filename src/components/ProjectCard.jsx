@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import Button from './Button.jsx'
+import { useReveal } from './Reveal.jsx'
 import './ProjectCard.css'
 
 function ProjectScreen({ kind, src, imageAlt }) {
@@ -120,6 +121,7 @@ export default function ProjectCard({
   const src = mediaSrc || imageSrc
   const kind = mediaType || (imageSrc ? 'image' : undefined)
   const screen = { kind, src, imageAlt }
+  const reveal = useReveal()
 
   return (
     <article
@@ -127,8 +129,8 @@ export default function ProjectCard({
       id={caseStudyHref ? caseStudyHref.replace('#', '') : undefined}
       style={{ '--project-panel': panelColor }}
     >
-      <div className="project-card__copy">
-        <p className="project-card__pill">
+      <div ref={reveal.ref} className={`project-card__copy ${reveal.className}`}>
+        <p className="project-card__pill reveal__line" style={{ '--line': 0 }}>
           {segments.map((segment, index) => (
             <span className="project-card__segment" key={segment}>
               {index > 0 ? <span className="project-card__dot" aria-hidden="true" /> : null}
@@ -138,10 +140,10 @@ export default function ProjectCard({
         </p>
         <div className="project-card__group">
           <div className="project-card__heading">
-            <p className="project-card__company">{companyName}</p>
-            <h3 className="project-card__title">{projectTitle}</h3>
+            <p className="project-card__company reveal__line" style={{ '--line': 1 }}>{companyName}</p>
+            <h3 className="project-card__title reveal__line" style={{ '--line': 2 }}>{projectTitle}</h3>
           </div>
-          <p className="project-card__description">{description}</p>
+          <p className="project-card__description reveal__line" style={{ '--line': 3 }}>{description}</p>
         </div>
         <Button href={caseStudyHref}>Read case study</Button>
       </div>

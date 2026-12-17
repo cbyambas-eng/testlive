@@ -18,8 +18,8 @@
   background-color: transparent;
   border-bottom: 1px solid transparent;
   transition:
-    background-color 200ms ease,
-    border-color 200ms ease,
+    background-color var(--motion-scroll-ease) var(--motion-ease),
+    border-color var(--motion-scroll-ease) var(--motion-ease),
     padding 200ms ease,
     margin-bottom 200ms ease;
 }

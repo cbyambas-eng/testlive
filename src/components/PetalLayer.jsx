@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import petal01 from '../assets/petals/petal-01.png'
 import petal02 from '../assets/petals/petal-02.png'
 import petal03 from '../assets/petals/petal-03.png'
@@ -42,18 +42,21 @@ function randomBetween(minName, maxName, minFallback, maxFallback) {
   return min + Math.random() * (max - min)
 }
 
-function counts() {
+function petalCount() {
   const narrow = window.innerWidth < tokenNumber('--petal-narrow', 760)
-  if (narrow) {
-    return {
-      full: tokenNumber('--petal-count-narrow', 6),
-      sparse: tokenNumber('--petal-count-narrow-sparse', 4),
-    }
-  }
-  return {
-    full: tokenNumber('--petal-count', 10),
-    sparse: tokenNumber('--petal-count-sparse', 6),
-  }
+  return narrow
+    ? tokenNumber('--petal-count-narrow', 3)
+    : tokenNumber('--petal-count', 4)
+}
+
+function sideRange(side) {
+  const view = window.innerWidth
+  const min = view * (tokenNumber('--petal-x-min', 5) / 100)
+  const max = view * (tokenNumber('--petal-x-max', 95) / 100)
+  const leftEnd = view * (tokenNumber('--petal-side-end', 33) / 100)
+  const rightStart = view * (tokenNumber('--petal-side-start', 67) / 100)
+  if (side === 'left') return [min, Math.max(min, Math.min(leftEnd, max))]
+  return [Math.min(max, Math.max(rightStart, min)), max]
 }
 
 function pickImage(lastImage, avoid) {
@@ -69,31 +72,29 @@ function pickImage(lastImage, avoid) {
 
 function pickX(width, others) {
   const view = window.innerWidth
-  const minCenter = view * (tokenNumber('--petal-x-min', 5) / 100)
-  const maxCenter = view * (tokenNumber('--petal-x-max', 95) / 100)
-  const mid = view / 2
+  const split = view * (tokenNumber('--petal-side-start', 67) / 100)
   let leftCount = 0
   let rightCount = 0
   for (const other of others) {
-    if (other.x + other.width / 2 < mid) leftCount += 1
+    if (other.x + other.width / 2 < split) leftCount += 1
     else rightCount += 1
   }
-  const mustLeft = leftCount === 0 && rightCount > 0
-  const mustRight = rightCount === 0 && leftCount > 0
+  const prefer = leftCount === rightCount ? 'either' : leftCount < rightCount ? 'left' : 'right'
+  const bands = prefer === 'either'
+    ? [sideRange('left'), sideRange('right')]
+    : [sideRange(prefer)]
 
   const candidates = []
-  const steps = 16
-  for (let step = 0; step < steps; step += 1) {
-    candidates.push(minCenter + ((maxCenter - minCenter) * (step + 0.5)) / steps)
-  }
-  for (let sample = 0; sample < 8; sample += 1) {
-    candidates.push(minCenter + Math.random() * (maxCenter - minCenter))
+  for (const [start, end] of bands) {
+    const steps = 8
+    for (let step = 0; step < steps; step += 1) {
+      candidates.push(start + ((end - start) * (step + 0.5)) / steps)
+    }
   }
 
-  let bestCenter = (minCenter + maxCenter) / 2
+  let bestCenter = candidates[0]
   let bestScore = -1
   for (const center of candidates) {
-    if ((mustLeft && center >= mid) || (mustRight && center < mid)) continue
     let nearest = view
     for (const other of others) {
       nearest = Math.min(nearest, Math.abs(center - (other.x + other.width / 2)))
@@ -107,16 +108,16 @@ function pickX(width, others) {
 }
 
 function motion(width, height) {
-  const fall = randomBetween('--petal-fall-min', '--petal-fall-max', 11, 17)
+  const fall = randomBetween('--petal-fall-min', '--petal-fall-max', 16, 24)
   const sway = randomBetween('--petal-sway-min', '--petal-sway-max', 20, 40)
   const share = tokenNumber('--petal-sway-share', 0.62)
-  const tumbleX = randomBetween('--petal-tumble-min', '--petal-tumble-max', 7, 12)
-  const spin = randomBetween('--petal-spin-min', '--petal-spin-max', 20, 32)
+  const tumbleX = randomBetween('--petal-tumble-min', '--petal-tumble-max', 18, 28)
+  const spin = randomBetween('--petal-spin-min', '--petal-spin-max', 36, 52)
   const swayA = randomBetween('--petal-sway-a-min', '--petal-sway-a-max', 3, 5)
   const swayB = randomBetween('--petal-sway-b-min', '--petal-sway-b-max', 5, 8)
-  const minTumble = tokenNumber('--petal-tumble-min', 7)
-  const maxTumble = tokenNumber('--petal-tumble-max', 12)
-  let tumbleY = randomBetween('--petal-tumble-min', '--petal-tumble-max', 7, 12)
+  const minTumble = tokenNumber('--petal-tumble-min', 18)
+  const maxTumble = tokenNumber('--petal-tumble-max', 28)
+  let tumbleY = randomBetween('--petal-tumble-min', '--petal-tumble-max', 18, 28)
   const gap = (maxTumble - minTumble) * 0.2
   if (Math.abs(tumbleY - tumbleX) < gap) {
     tumbleY = tumbleX + gap <= maxTumble ? tumbleX + gap : tumbleX - gap
@@ -157,15 +158,19 @@ function sizeFor(art) {
 }
 
 function spreadCenters(count) {
-  const view = window.innerWidth
-  const min = view * (tokenNumber('--petal-x-min', 5) / 100)
-  const max = view * (tokenNumber('--petal-x-max', 95) / 100)
-  const slot = (max - min) / count
   const centers = []
-  for (let index = 0; index < count; index += 1) {
-    const jitter = (Math.random() - 0.5) * slot * 0.35
-    centers.push(min + (index + 0.5) * slot + jitter)
-  }
+  const perSide = [Math.ceil(count / 2), Math.floor(count / 2)]
+  ;['left', 'right'].forEach((side, sideIndex) => {
+    const amount = perSide[sideIndex]
+    if (!amount) return
+    const [start, end] = sideRange(side)
+    const span = Math.max(1, end - start)
+    for (let index = 0; index < amount; index += 1) {
+      const slot = span / amount
+      const jitter = (Math.random() - 0.5) * slot * 0.3
+      centers.push(start + (index + 0.5) * slot + jitter)
+    }
+  })
   return centers
 }
 
@@ -197,15 +202,8 @@ function respawn(petal, others, lastImage) {
   }
 }
 
-function bandFor(index, full, sparse) {
-  if (index < sparse) return { start: 2, span: 1 }
-  const surplus = Math.max(1, full - sparse)
-  const rank = index - sparse
-  return { start: rank / surplus, span: 1 / surplus }
-}
-
 function seedPetals() {
-  const { full } = counts()
+  const full = petalCount()
   const lastImage = { current: -1 }
   const centers = spreadCenters(full)
   const seeded = []
@@ -223,8 +221,6 @@ export default function PetalLayer({ active }) {
     started: false,
   })
   const [paused, setPaused] = useState(() => document.visibilityState === 'hidden')
-  const layerRef = useRef(null)
-
   if (active && !field.started) {
     setField({ ...seedPetals(), started: true })
   }
@@ -236,35 +232,9 @@ export default function PetalLayer({ active }) {
   }, [])
 
   useEffect(() => {
-    const layer = layerRef.current
-    if (!layer) return undefined
-    let frame = 0
-    const measure = () => {
-      frame = 0
-      const hero = document.querySelector('.hero')
-      if (!hero) return
-      const bottom = hero.getBoundingClientRect().bottom
-      const progress = Math.min(1, Math.max(0, 1 - bottom / window.innerHeight))
-      layer.style.setProperty('--petal-scroll', progress.toFixed(3))
-    }
-    const onScroll = () => {
-      if (frame) return
-      frame = requestAnimationFrame(measure)
-    }
-    measure()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll, { passive: true })
-    return () => {
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
-      if (frame) cancelAnimationFrame(frame)
-    }
-  }, [active])
-
-  useEffect(() => {
     if (!active) return undefined
     const onResize = () => {
-      const { full } = counts()
+      const full = petalCount()
       setField((current) => {
         if (current.petals.length === full) return current
         if (current.petals.length > full) {
@@ -300,53 +270,43 @@ export default function PetalLayer({ active }) {
   }
 
   const { petals } = field
-  const { full, sparse } = typeof window === 'undefined'
-    ? { full: 10, sparse: 6 }
-    : counts()
+  const full = typeof window === 'undefined' ? 4 : petalCount()
   const className = paused ? 'petal-layer petal-layer--paused' : 'petal-layer'
 
   return (
-    <div className={className} ref={layerRef} aria-hidden="true">
+    <div className={className} aria-hidden="true">
       <div className="petal-layer__space">
         {petals.map((petal, index) => {
           if (index >= full) return null
           const art = IMAGES[petal.image]
-          const band = bandFor(index, full, sparse)
           return (
             <div
               key={`${petal.id}-${petal.flight}`}
-              className="petal-layer__presence"
+              className="petal-layer__fall"
+              data-id={petal.id}
+              data-flight={petal.flight}
+              onAnimationEnd={onFallEnd}
               style={{
-                '--petal-band-start': band.start,
-                '--petal-band-span': band.span,
+                '--petal-x': `${petal.x}px`,
+                '--petal-width': `${petal.width}px`,
+                '--petal-height': `${petal.height}px`,
+                '--petal-distance': `${petal.distance}px`,
+                '--petal-duration': `${petal.duration}s`,
+                '--petal-alpha': petal.opacity,
+                '--petal-sway-a': `${petal.swayA}px`,
+                '--petal-sway-b': `${petal.swayB}px`,
+                '--petal-sway-a-period': `${petal.swayAPeriod}s`,
+                '--petal-sway-b-period': `${petal.swayBPeriod}s`,
+                '--petal-sway-a-delay': `${petal.swayADelay}s`,
+                '--petal-sway-b-delay': `${petal.swayBDelay}s`,
+                '--petal-tumble-x': `${petal.tumbleX}s`,
+                '--petal-tumble-y': `${petal.tumbleY}s`,
+                '--petal-spin': `${petal.spin}s`,
+                '--petal-tumble-x-delay': `${petal.tumbleXDelay}s`,
+                '--petal-tumble-y-delay': `${petal.tumbleYDelay}s`,
+                '--petal-spin-delay': `${petal.spinDelay}s`,
               }}
             >
-              <div
-                className="petal-layer__fall"
-                data-id={petal.id}
-                data-flight={petal.flight}
-                onAnimationEnd={onFallEnd}
-                style={{
-                  '--petal-x': `${petal.x}px`,
-                  '--petal-width': `${petal.width}px`,
-                  '--petal-height': `${petal.height}px`,
-                  '--petal-distance': `${petal.distance}px`,
-                  '--petal-duration': `${petal.duration}s`,
-                  '--petal-alpha': petal.opacity,
-                  '--petal-sway-a': `${petal.swayA}px`,
-                  '--petal-sway-b': `${petal.swayB}px`,
-                  '--petal-sway-a-period': `${petal.swayAPeriod}s`,
-                  '--petal-sway-b-period': `${petal.swayBPeriod}s`,
-                  '--petal-sway-a-delay': `${petal.swayADelay}s`,
-                  '--petal-sway-b-delay': `${petal.swayBDelay}s`,
-                  '--petal-tumble-x': `${petal.tumbleX}s`,
-                  '--petal-tumble-y': `${petal.tumbleY}s`,
-                  '--petal-spin': `${petal.spin}s`,
-                  '--petal-tumble-x-delay': `${petal.tumbleXDelay}s`,
-                  '--petal-tumble-y-delay': `${petal.tumbleYDelay}s`,
-                  '--petal-spin-delay': `${petal.spinDelay}s`,
-                }}
-              >
                 <div className="petal-layer__fade">
                   <div className="petal-layer__sway">
                     <div className="petal-layer__drift">
@@ -366,7 +326,6 @@ export default function PetalLayer({ active }) {
                   </div>
                 </div>
               </div>
-            </div>
           )
         })}
       </div>

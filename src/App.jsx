@@ -3,6 +3,7 @@ import Header from './components/Header.jsx'
 import Hero from './components/Hero.jsx'
 import PetalLayer from './components/PetalLayer.jsx'
 import SelectedWork from './components/SelectedWork.jsx'
+import SmoothScroll from './components/SmoothScroll.jsx'
 
 function prefersReducedMotion() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -15,6 +16,7 @@ export default function App() {
 
   return (
     <>
+      <SmoothScroll />
       <div className="header-sentinel" data-header-sentinel="" aria-hidden="true" />
       <Header presence={presence} />
       <Hero

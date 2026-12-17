@@ -74,17 +74,24 @@
   --motion-copy-duration: 600ms;
   --motion-copy-rise: 10px;
   --motion-reduced: 400ms;
+  --motion-lenis: 1.1s;
+  --motion-scroll-ease: 0.7s;
+  --motion-reveal-duration: 0.9s;
+  --motion-reveal-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-reveal-blur: 8px;
+  --motion-reveal-rise: 12px;
+  --motion-reveal-stagger: 120ms;
 
   /* Falling petals. Counts, motion, size, and the back-face brightness all live here. */
-  --petal-count: 10;
-  --petal-count-sparse: 6;
-  --petal-count-narrow: 6;
-  --petal-count-narrow-sparse: 4;
+  --petal-count: 4;
+  --petal-count-narrow: 3;
   --petal-narrow: 760px;
   --petal-x-min: 5%;
   --petal-x-max: 95%;
-  --petal-fall-min: 11s;
-  --petal-fall-max: 17s;
+  --petal-side-end: 33%;
+  --petal-side-start: 67%;
+  --petal-fall-min: 16s;
+  --petal-fall-max: 24s;
   --petal-fade: 2s;
   --petal-sway-min: 20px;
   --petal-sway-max: 40px;
@@ -93,10 +100,10 @@
   --petal-sway-a-max: 5s;
   --petal-sway-b-min: 5s;
   --petal-sway-b-max: 8s;
-  --petal-tumble-min: 7s;
-  --petal-tumble-max: 12s;
-  --petal-spin-min: 20s;
-  --petal-spin-max: 32s;
+  --petal-tumble-min: 18s;
+  --petal-tumble-max: 28s;
+  --petal-spin-min: 36s;
+  --petal-spin-max: 52s;
   --petal-size-min: 44px;
   --petal-size-max: 72px;
   --petal-size-large-min: 88px;
@@ -107,7 +114,6 @@
   --petal-opacity-max: 1;
   --petal-perspective: 900px;
   --petal-back-brightness: 0.72;
-  --petal-presence: 0.6s;
 
   --noise-opacity: 0.25;
   /* Lets the hero orbs finish fading below the hero instead of ending in a hard line. */

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { BackgroundEffects, DiamondGlow, GradientOrb } from './BackgroundEffects.jsx'
-import StippleFlower from './StippleFlower.jsx'
+import BloomShimmer from './BloomShimmer.jsx'
 import './Hero.css'
 
 const TITLE = 'hi, i am chuka'
@@ -236,16 +236,14 @@ export default function Hero({ reduced = false, onArrive, onSkip }) {
             place="hero__petal-large"
             name="petal-large"
           />
-          <div className="hero__art-item hero__flower">
-            <StippleFlower />
-          </div>
+          <BloomShimmer className="hero__art-item hero__flower" />
           <Petal
             src={new URL('../assets/hero/petal-tiny.png', import.meta.url).href}
             place="hero__petal-tiny"
             name="petal-tiny"
           />
           <HeroArt
-            src={new URL('../assets/hero/hand.png', import.meta.url).href}
+            src={new URL('../assets/hero/hand-pinch.png', import.meta.url).href}
             className="hero__hand"
           />
         </div>

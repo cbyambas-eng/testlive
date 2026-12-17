@@ -1,0 +1,33 @@
+/* The rose keeps its drawing's proportions (817 x 900); set its width where you place it.
+   --bloom-glint should live in src/tokens/tokens.css (see README). */
+.bloom-shimmer {
+  --bloom-bleed: 8%;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 817 / 900;
+}
+
+.bloom-shimmer__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* bleeds past the drawing on every side so twinkles on the outline are never clipped;
+   keep the bleed in step with BLEED in BloomShimmer.jsx */
+.bloom-shimmer__glints {
+  position: absolute;
+  top: calc(-1 * var(--bloom-bleed));
+  left: calc(-1 * var(--bloom-bleed));
+  width: calc(100% + 2 * var(--bloom-bleed));
+  height: calc(100% + 2 * var(--bloom-bleed));
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bloom-shimmer__glints {
+    display: none;
+  }
+}

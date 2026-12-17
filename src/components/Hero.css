@@ -173,29 +173,13 @@
   aspect-ratio: 290 / 240;
 }
 
-.hero__flower {
-  z-index: 6;
-  /* 955 / 1512 wide. Bottom sits 180px above the hand on the 1512 frame, behind the hand. */
-  left: 63.161%;
-  bottom: calc(180 / 1512 * 100cqi);
-  width: 30.026%;
-  aspect-ratio: 454 / 664;
-  /* Dots travel outside this box. It stays the only hit target. */
-  pointer-events: auto;
-}
-
-.hero__flower-canvas {
-  --flower-slot-x: -73.2%;
-  --flower-slot-y: 0%;
-  --flower-slot-w: 242.61%;
-  --flower-slot-h: 99.94%;
+.hero__flower.bloom-shimmer {
   position: absolute;
-  /* 0px until StippleFlower sets the push reach. A length keeps this calc valid. */
-  left: calc(var(--flower-slot-x) - var(--flower-bleed, 0px));
-  top: calc(var(--flower-slot-y) - var(--flower-bleed, 0px));
-  width: calc(var(--flower-slot-w) + (2 * var(--flower-bleed, 0px)));
-  height: calc(var(--flower-slot-h) + (2 * var(--flower-bleed, 0px)));
-  display: block;
+  z-index: 6;
+  /* Figma rose, 932 × 99, 559 wide on the 1512 frame, lifted 76px and shifted 16px right. The drawing keeps 817 × 900. */
+  left: 62.698%;
+  bottom: calc(239 / 1512 * 100cqi);
+  width: 36.971%;
   pointer-events: none;
 }
 
@@ -210,10 +194,11 @@
 
 .hero__hand {
   z-index: 8;
-  left: 69.444%;
-  bottom: 0;
-  width: 24.735%;
-  aspect-ratio: 374 / 422;
+  /* Pinch hand is 768 × 1024. Shifted 16px further right so the thumb-and-index opening stays on the stem. Lowered 24px toward the artboard, where the wrist meets the hero bottom. */
+  left: 67.989%;
+  bottom: calc(-85 / 1512 * 100cqi);
+  width: 32.011%;
+  aspect-ratio: 768 / 1024;
 }
 
 .hero--play .hero__hand {
@@ -223,8 +208,9 @@
 }
 
 .hero--play .hero__flower {
+  /* Hidden until the hand has risen. forwards keeps this clip through the delay. */
   clip-path: inset(100% 0 0 0);
-  animation: hero-flower var(--motion-flower-duration) var(--motion-ease) var(--motion-flower-delay) both;
+  animation: hero-flower var(--motion-flower-duration) var(--motion-ease) var(--motion-flower-delay) forwards;
 }
 
 .hero--play .petal {
@@ -289,13 +275,12 @@
 
 @keyframes hero-flower {
   from {
-    clip-path: inset(100% 0 0 0);
-    transform: translateY(var(--motion-flower-rise));
+    /* The pinch is about 81% down the drawing. The stem is already in the hand; the bloom grows up from that line. 8% matches the glint bleed. */
+    clip-path: inset(81% -8% -8% -8%);
   }
 
   to {
-    clip-path: inset(0 0 0 0);
-    transform: translateY(0);
+    clip-path: inset(-8% -8% -8% -8%);
   }
 }
 

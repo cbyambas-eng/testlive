@@ -173,29 +173,13 @@
   aspect-ratio: 290 / 240;
 }
 
-.hero__flower {
-  z-index: 6;
-  /* 955 / 1512 wide. Bottom sits 180px above the hand on the 1512 frame, behind the hand. */
-  left: 63.161%;
-  bottom: calc(180 / 1512 * 100cqi);
-  width: 30.026%;
-  aspect-ratio: 454 / 664;
-  /* Dots travel outside this box. It stays the only hit target. */
-  pointer-events: auto;
-}
-
-.hero__flower-canvas {
-  --flower-slot-x: -73.2%;
-  --flower-slot-y: 0%;
-  --flower-slot-w: 242.61%;
-  --flower-slot-h: 99.94%;
+.hero__flower.bloom-shimmer {
   position: absolute;
-  /* 0px until StippleFlower sets the push reach. A length keeps this calc valid. */
-  left: calc(var(--flower-slot-x) - var(--flower-bleed, 0px));
-  top: calc(var(--flower-slot-y) - var(--flower-bleed, 0px));
-  width: calc(var(--flower-slot-w) + (2 * var(--flower-bleed, 0px)));
-  height: calc(var(--flower-slot-h) + (2 * var(--flower-bleed, 0px)));
-  display: block;
+  z-index: 6;
+  /* Figma rose, 932 × 99, 559 wide on the 1512 frame. The full drawing keeps 817 × 900, so its stem ends 163px above the frame bottom. */
+  left: 61.640%;
+  bottom: calc(163 / 1512 * 100cqi);
+  width: 36.971%;
   pointer-events: none;
 }
 
@@ -210,10 +194,11 @@
 
 .hero__hand {
   z-index: 8;
-  left: 69.444%;
-  bottom: 0;
-  width: 24.735%;
-  aspect-ratio: 374 / 422;
+  /* Pinch hand is 768 × 1024. The stem tucks into the fingertips; the wrist continues past the hero bottom. */
+  left: 64.286%;
+  bottom: calc(-137 / 1512 * 100cqi);
+  width: 32.011%;
+  aspect-ratio: 768 / 1024;
 }
 
 .hero--play .hero__hand {
@@ -294,7 +279,8 @@
   }
 
   to {
-    clip-path: inset(0 0 0 0);
+    /* 8% matches the glint bleed, so twinkles on the outline are not clipped. */
+    clip-path: inset(-8% -8% -8% -8%);
     transform: translateY(0);
   }
 }

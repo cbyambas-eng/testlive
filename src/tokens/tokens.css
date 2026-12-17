@@ -83,14 +83,14 @@
   --motion-reveal-stagger: 120ms;
 
   /* Falling petals. Counts, motion, and size all live here. */
-  --petal-count: 9;
-  --petal-count-narrow: 8;
+  --petal-count: 16;
+  --petal-count-narrow: 12;
   --petal-narrow: 760px;
-  /* Share of the fall that also travels to the right. */
+  /* Share of the fall that also travels to the left. */
   --petal-drift-min: 0.32;
   --petal-drift-max: 0.55;
-  --petal-fall-min: 16s;
-  --petal-fall-max: 24s;
+  --petal-fall-min: 8s;
+  --petal-fall-max: 12s;
   --petal-fade: 2s;
   --petal-sway-min: 20px;
   --petal-sway-max: 40px;

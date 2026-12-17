@@ -45,8 +45,8 @@ function randomBetween(minName, maxName, minFallback, maxFallback) {
 function petalCount() {
   const narrow = window.innerWidth < tokenNumber('--petal-narrow', 760)
   return narrow
-    ? tokenNumber('--petal-count-narrow', 8)
-    : tokenNumber('--petal-count', 9)
+    ? tokenNumber('--petal-count-narrow', 12)
+    : tokenNumber('--petal-count', 16)
 }
 
 function rose() {
@@ -86,17 +86,17 @@ function pickImage(lastImage, avoid) {
 
 function motion(width, height, progress) {
   const source = rose()
-  const fall = randomBetween('--petal-fall-min', '--petal-fall-max', 16, 24)
+  const fall = randomBetween('--petal-fall-min', '--petal-fall-max', 8, 12)
   const sway = randomBetween('--petal-sway-min', '--petal-sway-max', 20, 40)
   const share = tokenNumber('--petal-sway-share', 0.62)
   const swayA = randomBetween('--petal-sway-a-min', '--petal-sway-a-max', 3, 5)
   const swayB = randomBetween('--petal-sway-b-min', '--petal-sway-b-max', 5, 8)
   const rock = randomBetween('--petal-rock-min', '--petal-rock-max', 8, 16)
   const rockPeriod = randomBetween('--petal-rock-period-min', '--petal-rock-period-max', 3.5, 6)
-  const x = source.x + source.width * (0.38 + Math.random() * 0.34) - width / 2
-  const y = source.y + source.height * (0.46 + Math.random() * 0.24) - height / 2
+  const x = source.x + source.width * (0.12 + Math.random() * 0.28) - width / 2
+  const y = source.y + source.height * (0.52 + Math.random() * 0.22) - height / 2
   const distance = Math.max(window.innerHeight * 0.85, source.pageHeight - y)
-  const drift = distance * randomBetween('--petal-drift-min', '--petal-drift-max', 0.32, 0.55)
+  const drift = -distance * randomBetween('--petal-drift-min', '--petal-drift-max', 0.32, 0.55)
   const duration = fall * (distance / window.innerHeight)
   return {
     x,
@@ -226,7 +226,7 @@ export default function PetalLayer({ active }) {
   }
 
   const { petals } = field
-  const full = typeof window === 'undefined' ? 9 : petalCount()
+  const full = typeof window === 'undefined' ? 16 : petalCount()
   const className = paused ? 'petal-layer petal-layer--paused' : 'petal-layer'
 
   return (

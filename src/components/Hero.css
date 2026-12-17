@@ -208,8 +208,9 @@
 }
 
 .hero--play .hero__flower {
+  /* Hidden until the hand has risen. forwards keeps this clip through the delay. */
   clip-path: inset(100% 0 0 0);
-  animation: hero-flower var(--motion-flower-duration) var(--motion-ease) var(--motion-flower-delay) both;
+  animation: hero-flower var(--motion-flower-duration) var(--motion-ease) var(--motion-flower-delay) forwards;
 }
 
 .hero--play .petal {
@@ -274,14 +275,12 @@
 
 @keyframes hero-flower {
   from {
-    clip-path: inset(100% 0 0 0);
-    transform: translateY(var(--motion-flower-rise));
+    /* The pinch is about 81% down the drawing. The stem is already in the hand; the bloom grows up from that line. 8% matches the glint bleed. */
+    clip-path: inset(81% -8% -8% -8%);
   }
 
   to {
-    /* 8% matches the glint bleed, so twinkles on the outline are not clipped. */
     clip-path: inset(-8% -8% -8% -8%);
-    transform: translateY(0);
   }
 }
 

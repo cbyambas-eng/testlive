@@ -1,13 +1,16 @@
-.hero {
+.hero-slot {
   position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  display: flex;
-  justify-content: center;
   width: 100vw;
-  min-height: 100vh;
-  min-height: 100svh;
   margin-left: calc(50% - 50vw);
+}
+
+.hero__wash {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  /* 1px overlap covers a hairline where this wash meets the page gradient. */
+  bottom: -1px;
+  pointer-events: none;
   background: linear-gradient(
     180deg,
     var(--color-bg-hero-1) 0%,
@@ -16,13 +19,46 @@
   );
 }
 
-.hero__backdrop {
-  position: absolute;
-  inset: 0;
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
   width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+.hero__noise {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
   overflow: hidden;
   pointer-events: none;
-  z-index: 0;
+}
+
+.hero__orb-clip {
+  position: absolute;
+  /* Above the page grain so an orb that crosses the hero keeps the same color on both sides. */
+  z-index: 1;
+  top: 0;
+  right: 0;
+  left: 0;
+  /* The lowest hero orb ends near 112% of the hero, so the clip sits past that fade. */
+  height: calc(var(--hero-orb-room) * 100%);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero__backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: calc(100% / var(--hero-orb-room));
+  pointer-events: none;
 }
 
 .hero__stage {
@@ -228,11 +264,6 @@
   animation-delay: calc(var(--motion-petal-delay) + var(--petal-index, 0) * var(--motion-petal-stagger));
 }
 
-.hero--play .petal .petal-fall {
-  animation-delay: calc(var(--motion-petal-delay) + var(--petal-index, 0) * var(--motion-petal-stagger));
-  animation-fill-mode: backwards;
-}
-
 .hero--play .hero__eyebrow,
 .hero--play .hero__body {
   --hero-rise: var(--motion-copy-rise);
@@ -300,7 +331,7 @@
   }
 
   to {
-    opacity: 1;
+    opacity: var(--petal-opacity);
   }
 }
 

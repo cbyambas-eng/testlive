@@ -17,6 +17,10 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+.page-canvas {
+  background: var(--gradient-page) 0 0 / 100% 100% no-repeat;
+}
+
 h1,
 h2,
 h3,

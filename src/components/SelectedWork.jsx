@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { BackgroundEffects, GradientOrb } from './BackgroundEffects.jsx'
+import { GradientOrb } from './BackgroundEffects.jsx'
 import ComingSoon from './ComingSoon.jsx'
 import ProjectCard from './ProjectCard.jsx'
 import { useReveal } from './Reveal.jsx'
@@ -126,7 +126,6 @@ export default function SelectedWork() {
       aria-labelledby="selected-work-title"
     >
       <div className="selected-work__atmosphere" aria-hidden="true">
-        <BackgroundEffects />
         <GradientOrb
           width="512px"
           height="555px"

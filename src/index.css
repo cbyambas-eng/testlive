@@ -10,7 +10,7 @@ html {
 
 body {
   margin: 0;
-  background: var(--color-bg-page);
+  background: var(--color-bg-hero-1);
   color: var(--color-text-primary);
   font-family: var(--font-body);
   font-weight: 400;
@@ -22,12 +22,19 @@ body {
 }
 
 .page-canvas {
-  /* 7972px tall on the 1512 artboard, so the philosophy band stays the warm gray
-     instead of compressing the whole wash into the page height. */
+  position: relative;
   background-color: var(--color-bg-hero-1);
   background-image: var(--gradient-page);
   background-repeat: no-repeat;
-  background-size: 100% calc(7972 / 1512 * 100vw);
+  background-size: 100% 100%;
+}
+
+.page-canvas__noise {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
 }
 
 h1,

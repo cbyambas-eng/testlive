@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { BackgroundEffects } from './components/BackgroundEffects.jsx'
 import DesignPhilosophy from './components/DesignPhilosophy.jsx'
 import Header from './components/Header.jsx'
 import Hero from './components/Hero.jsx'
@@ -28,6 +29,9 @@ export default function App() {
           onReady={reduced ? undefined : () => setPetalsOn(true)}
         />
         <div className="page-canvas">
+          <div className="page-canvas__noise" aria-hidden="true">
+            <BackgroundEffects />
+          </div>
           <DesignPhilosophy />
           <SelectedWork />
         </div>

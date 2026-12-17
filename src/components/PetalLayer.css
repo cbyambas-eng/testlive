@@ -1,0 +1,144 @@
+.petal-layer {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.petal-layer--front {
+  z-index: 3;
+}
+
+.petal-layer__space {
+  position: absolute;
+  inset: 0;
+}
+
+.petal-layer__fall,
+.petal-layer__fade,
+.petal-layer__sway,
+.petal-layer__drift,
+.petal-layer__rock {
+  width: 100%;
+  height: 100%;
+}
+
+.petal-layer__fall {
+  position: absolute;
+  left: var(--petal-x);
+  top: var(--petal-y);
+  width: var(--petal-width);
+  height: var(--petal-height);
+  animation-name: petal-layer-fall;
+  animation-duration: var(--petal-duration);
+  animation-delay: var(--petal-fall-delay);
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+.petal-layer__fade {
+  animation-name: petal-layer-fade;
+  animation-duration: var(--petal-fade);
+  animation-delay: var(--petal-fall-delay);
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+
+.petal-layer__sway {
+  animation-name: petal-layer-sway;
+  animation-duration: var(--petal-sway-a-period);
+  animation-delay: var(--petal-sway-a-delay);
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+.petal-layer__drift {
+  animation-name: petal-layer-drift;
+  animation-duration: var(--petal-sway-b-period);
+  animation-delay: var(--petal-sway-b-delay);
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+.petal-layer__rock {
+  animation-name: petal-layer-rock;
+  animation-duration: var(--petal-rock-period);
+  animation-delay: var(--petal-rock-delay);
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+.petal-layer__rock img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.petal-layer--paused .petal-layer__fall,
+.petal-layer--paused .petal-layer__fade,
+.petal-layer--paused .petal-layer__sway,
+.petal-layer--paused .petal-layer__drift,
+.petal-layer--paused .petal-layer__rock {
+  animation-play-state: paused;
+}
+
+@keyframes petal-layer-fall {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(var(--petal-drift), var(--petal-distance), 0);
+  }
+}
+
+@keyframes petal-layer-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: var(--petal-alpha);
+  }
+}
+
+@keyframes petal-layer-sway {
+  from {
+    transform: translate3d(calc(var(--petal-sway-a) * -1), 0, 0);
+  }
+
+  to {
+    transform: translate3d(var(--petal-sway-a), 0, 0);
+  }
+}
+
+@keyframes petal-layer-drift {
+  from {
+    transform: translate3d(calc(var(--petal-sway-b) * -1), 0, 0);
+  }
+
+  to {
+    transform: translate3d(var(--petal-sway-b), 0, 0);
+  }
+}
+
+@keyframes petal-layer-rock {
+  from {
+    transform: rotate(calc(var(--petal-rock) * -1));
+  }
+
+  to {
+    transform: rotate(var(--petal-rock));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .petal-layer {
+    display: none;
+  }
+}

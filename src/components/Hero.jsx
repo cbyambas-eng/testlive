@@ -12,22 +12,6 @@ function cssMs(name, fallback) {
   return raw.endsWith('ms') ? value : value * 1000
 }
 
-function Petal({ src, place, name }) {
-  const [hidden, setHidden] = useState(false)
-
-  if (hidden) return null
-
-  return (
-    <div className={`hero__art-item petal ${place} ${name}`}>
-      <div className="petal-fall">
-        <div className="petal-swing">
-          <img src={src} alt="" onError={() => setHidden(true)} />
-        </div>
-      </div>
-    </div>
-  )
-}
-
 function HeroArt({ src, className }) {
   const [hidden, setHidden] = useState(false)
 
@@ -83,7 +67,7 @@ const diamonds = [
   { width: '13.757%', height: '20.729%', top: '24.829%', left: '-2.579%', phase: 1 },
 ]
 
-export default function Hero({ reduced = false, onArrive, onSkip }) {
+export default function Hero({ reduced = false, onArrive, onSkip, onReady }) {
   const [typed, setTyped] = useState(reduced ? TITLE : '')
   const [caret, setCaret] = useState(false)
   const [caretDone, setCaretDone] = useState(false)
@@ -91,10 +75,13 @@ export default function Hero({ reduced = false, onArrive, onSkip }) {
   const [settled, setSettled] = useState(reduced)
   const onArriveRef = useRef(onArrive)
   const onSkipRef = useRef(onSkip)
+  const onReadyRef = useRef(onReady)
+  const readySent = useRef(false)
 
   useEffect(() => {
     onArriveRef.current = onArrive
     onSkipRef.current = onSkip
+    onReadyRef.current = onReady
   })
 
   useEffect(() => {
@@ -135,6 +122,10 @@ export default function Hero({ reduced = false, onArrive, onSkip }) {
           later(tail, () => {
             stopped = true
             setSettled(true)
+            if (!readySent.current) {
+              readySent.current = true
+              onReadyRef.current?.()
+            }
           })
         })
       }
@@ -151,6 +142,10 @@ export default function Hero({ reduced = false, onArrive, onSkip }) {
       setCaretDone(false)
       setCopyIn(true)
       setSettled(true)
+      if (!readySent.current) {
+        readySent.current = true
+        onReadyRef.current?.()
+      }
       onSkipRef.current?.()
     }
 
@@ -179,17 +174,27 @@ export default function Hero({ reduced = false, onArrive, onSkip }) {
   const copyClass = copyIn ? 'is-in' : ''
 
   return (
-    <section className={`hero ${mode}`} id="top" data-tone="dark">
-      <div className="hero__backdrop" aria-hidden="true">
+    <div className="hero-slot">
+      <div className="hero__wash" aria-hidden="true" />
+      <div className="hero__noise" aria-hidden="true">
         <BackgroundEffects />
-        {orbs.map((orb) => (
-          <GradientOrb key={`${orb.left}-${orb.top}`} {...orb} />
-        ))}
       </div>
-      <div className="hero__stage">
-        {diamonds.map((diamond) => (
-          <DiamondGlow key={`${diamond.left}-${diamond.top}`} {...diamond} twinkle />
-        ))}
+      <div className="hero__orb-clip" aria-hidden="true">
+        <div className="hero__backdrop">
+          {orbs.map((orb) => (
+            <GradientOrb key={`${orb.left}-${orb.top}`} {...orb} />
+          ))}
+        </div>
+      </div>
+      <div className="hero__diamonds" aria-hidden="true">
+        <div className="hero__stage">
+          {diamonds.map((diamond) => (
+            <DiamondGlow key={`${diamond.left}-${diamond.top}`} {...diamond} twinkle />
+          ))}
+        </div>
+      </div>
+      <section className={`hero ${mode}`} id="top" data-tone="dark">
+        <div className="hero__stage">
         <GradientOrb
           width="20%"
           height="22%"
@@ -216,38 +221,14 @@ export default function Hero({ reduced = false, onArrive, onSkip }) {
           </p>
         </div>
         <div className="hero__art">
-          <Petal
-            src={new URL('../assets/hero/petal-small.png', import.meta.url).href}
-            place="hero__petal-small"
-            name="petal-small"
-          />
-          <Petal
-            src={new URL('../assets/hero/petal-upper.png', import.meta.url).href}
-            place="hero__petal-upper"
-            name="petal-upper"
-          />
-          <Petal
-            src={new URL('../assets/hero/petal-lower.png', import.meta.url).href}
-            place="hero__petal-lower"
-            name="petal-lower"
-          />
-          <Petal
-            src={new URL('../assets/hero/petal-large.png', import.meta.url).href}
-            place="hero__petal-large"
-            name="petal-large"
-          />
           <BloomShimmer className="hero__art-item hero__flower" />
-          <Petal
-            src={new URL('../assets/hero/petal-tiny.png', import.meta.url).href}
-            place="hero__petal-tiny"
-            name="petal-tiny"
-          />
           <HeroArt
             src={new URL('../assets/hero/hand-pinch.png', import.meta.url).href}
             className="hero__hand"
           />
         </div>
-      </div>
-    </section>
+        </div>
+      </section>
+    </div>
   )
 }

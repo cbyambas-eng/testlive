@@ -65,9 +65,6 @@
   --motion-hand-rise: 24px;
   --motion-flower-delay: 1000ms;
   --motion-flower-duration: 1400ms;
-  --motion-petal-delay: 2400ms;
-  --motion-petal-stagger: 300ms;
-  --motion-petal-duration: 600ms;
   --motion-type-delay: 1600ms;
   --motion-type-step: 80ms;
   --motion-caret-duration: 900ms;
@@ -77,13 +74,59 @@
   --motion-copy-duration: 600ms;
   --motion-copy-rise: 10px;
   --motion-reduced: 400ms;
+  --motion-lenis: 1.1s;
+  --motion-scroll-ease: 0.7s;
+  --motion-reveal-duration: 0.9s;
+  --motion-reveal-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-reveal-blur: 8px;
+  --motion-reveal-rise: 12px;
+  --motion-reveal-stagger: 120ms;
+
+  /* Falling petals. Counts, motion, and size all live here. */
+  --petal-count: 32;
+  --petal-count-narrow: 22;
+  --petal-narrow: 760px;
+  /* Share of the fall that also travels to the left. */
+  --petal-drift-min: 0.58;
+  --petal-drift-max: 0.86;
+  --petal-fall-min: 8s;
+  --petal-fall-max: 12s;
+  --petal-fade: 2s;
+  --petal-sway-min: 20px;
+  --petal-sway-max: 40px;
+  --petal-sway-share: 0.62;
+  --petal-sway-a-min: 3s;
+  --petal-sway-a-max: 5s;
+  --petal-sway-b-min: 5s;
+  --petal-sway-b-max: 8s;
+  --petal-rock-min: 8deg;
+  --petal-rock-max: 16deg;
+  --petal-rock-period-min: 3.5s;
+  --petal-rock-period-max: 6s;
+  --petal-size-min: 78px;
+  --petal-size-max: 124px;
+  --petal-size-large-min: 132px;
+  --petal-size-large-max: 168px;
+  --petal-size-narrow: 0.75;
+  --petal-large-chance: 0.167;
+  --petal-opacity-min: 1;
+  --petal-opacity-max: 1;
 
   --noise-opacity: 0.25;
+  /* Lets the hero orbs finish fading below the hero instead of ending in a hard line. */
+  --hero-orb-room: 1.25;
   --gradient-orb-1: radial-gradient(ellipse 21.255% 21.255% at 50% 50%, rgba(77, 63, 63, 0.6) 0%, rgba(58, 61, 57, 0) 100%);
   --gradient-orb-2: radial-gradient(ellipse 39.013% 39.013% at 53.475% 54.181%, rgba(64, 55, 55, 0.2) 0%, rgba(41, 42, 40, 0.8) 30.972%, rgba(25, 27, 24, 0) 100%);
   --gradient-orb-3: radial-gradient(ellipse 46.897% 46.896% at 50% 50%, rgba(254, 253, 253, 0.7) 0%, rgba(197, 197, 196, 0.525) 25%, rgba(139, 140, 139, 0.35) 50%, rgba(82, 84, 81, 0.175) 75%, rgba(25, 27, 24, 0) 100%);
   --gradient-orb-4: radial-gradient(ellipse 54.694% 54.693% at 50% 50%, rgba(102, 102, 102, 1) 0%, rgba(64, 64, 63, 0.5) 50%, rgba(25, 27, 24, 0) 100%);
   --gradient-orb: var(--gradient-orb-4);
+  /* One wash for everything under the hero. Top matches the hero's bottom color. */
+  --gradient-page: linear-gradient(
+    180deg,
+    var(--color-bg-hero-3) 0%,
+    var(--color-bg-hero-2) 42%,
+    var(--color-bg-hero-1) 100%
+  );
   --gradient-diamond: url("data:image/svg+xml;utf8,<svg viewBox='0 0 338 296' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><g transform='matrix(-9.5948e-7 5.25 -5.9951 -0.018962 169 148)'><rect height='535.61' width='535.72' fill='url(%23grad)' id='quad' shape-rendering='crispEdges'/><use href='%23quad' transform='scale(1 -1)'/><use href='%23quad' transform='scale(-1 1)'/><use href='%23quad' transform='scale(-1 -1)'/></g><defs><linearGradient id='grad' gradientUnits='userSpaceOnUse' x2='5' y2='5'><stop stop-color='rgba(58,58,58,1)' offset='0'/><stop stop-color='rgba(25,27,24,0)' offset='1'/></linearGradient></defs></svg>");
 }
 

@@ -1,0 +1,33 @@
+.reveal__line {
+  opacity: 0;
+  filter: blur(var(--motion-reveal-blur));
+  transform: translate3d(0, var(--motion-reveal-rise), 0);
+}
+
+.reveal.is-in .reveal__line {
+  animation: text-reveal var(--motion-reveal-duration) var(--motion-reveal-ease) both;
+  animation-delay: calc(var(--line, 0) * var(--motion-reveal-stagger));
+}
+
+@keyframes text-reveal {
+  from {
+    opacity: 0;
+    filter: blur(var(--motion-reveal-blur));
+    transform: translate3d(0, var(--motion-reveal-rise), 0);
+  }
+
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal__line {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    animation: none;
+  }
+}

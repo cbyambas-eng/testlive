@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { BackgroundEffects, GradientOrb } from './BackgroundEffects.jsx'
 import ComingSoon from './ComingSoon.jsx'
 import ProjectCard from './ProjectCard.jsx'
+import { useReveal } from './Reveal.jsx'
 import ViewToggle from './ViewToggle.jsx'
 import './SelectedWork.css'
 
@@ -106,6 +107,7 @@ const projects = [
 
 export default function SelectedWork() {
   const [layout, setLayout] = useState(storedLayout)
+  const heading = useReveal()
 
   function chooseLayout(next) {
     setLayout(next)
@@ -123,24 +125,26 @@ export default function SelectedWork() {
       data-tone="dark"
       aria-labelledby="selected-work-title"
     >
-      <BackgroundEffects />
-      <GradientOrb
-        width="512px"
-        height="555px"
-        top="-120px"
-        left="70%"
-        transform="rotate(-10deg) scaleX(1.14) scaleY(0.86)"
-      />
-      <GradientOrb
-        width="689px"
-        height="747px"
-        top="calc(100% - 460px)"
-        left="-200px"
-        transform="rotate(16deg) scaleX(0.86) scaleY(1.12)"
-      />
+      <div className="selected-work__atmosphere" aria-hidden="true">
+        <BackgroundEffects />
+        <GradientOrb
+          width="512px"
+          height="555px"
+          top="-120px"
+          left="70%"
+          transform="rotate(-10deg) scaleX(1.14) scaleY(0.86)"
+        />
+        <GradientOrb
+          width="689px"
+          height="747px"
+          top="calc(100% - 460px)"
+          left="-200px"
+          transform="rotate(16deg) scaleX(0.86) scaleY(1.12)"
+        />
+      </div>
       <div className="selected-work__inner">
-        <div className="selected-work__heading">
-          <h2 className="selected-work__title" id="selected-work-title">
+        <div ref={heading.ref} className={`selected-work__heading ${heading.className}`}>
+          <h2 className="selected-work__title reveal__line" id="selected-work-title" style={{ '--line': 0 }}>
             Selected Work
           </h2>
           <ViewToggle layout={layout} onChange={chooseLayout} />

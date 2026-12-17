@@ -3,11 +3,6 @@
   --color-bg-hero-2: #1a1c1a;
   --color-bg-hero-3: #686060;
   --color-bg-page: #0f0e0e;
-  --color-panel-olive: #484637;
-  --color-panel-maroon: #4d3f3f;
-  --color-panel-teaser: #171917;
-  --color-frame-bg: #242528;
-  --color-frame-border: #515257;
   --color-text-primary: #f3f3f3;
   --color-text-soft: #dbdada;
   --bloom-glint: #fffaf2;
@@ -21,8 +16,8 @@
   --color-text-muted: #787777;
   --color-case-button-border: #e8e8e8;
   --color-case-button-text: #f1f1f1;
+  --color-work-rule: #8f8181;
   --color-frame-glass: #000000;
-  --color-device-metal: #c6c6c3;
 
   --font-display: 'Vidaloka', serif;
   --font-body: 'Raleway', sans-serif;
@@ -37,12 +32,14 @@
   --tracking-hero-body: 0.02em;
   --measure-hero-body: 582px;
   --text-page-title: 64px;
+  --text-work-title: 48px;
+  --text-case-title: 32px;
+  --leading-case-title: 42px;
   --text-project-title: 36px;
   --text-nav: 16px;
   --text-logo: 18px;
   --text-body: 18px;
   --text-meta: 20px;
-  --text-company-name: 20px;
 
   --space-1: 8px;
   --space-2: 12px;
@@ -52,11 +49,15 @@
   --space-6: 48px;
   --space-7: 96px;
   --space-64: 64px;
+  --space-case-gap: 146px;
+
+  --measure-work: 1343px;
+  --measure-work-title: 752px;
+  --measure-case-copy: 409px;
+  --size-dot: 4px;
+  --shadow-case-media: 4px 4px 8px rgba(255, 255, 255, 0.25);
 
   --radius-button: 6px;
-  --radius-card: 12px;
-  --radius-bezel: 11px;
-  --radius-frame: 14px;
 
   /* Hero load sequence. The flower starts after the hand. Copy waits after the last letter. */
   --motion-ease: cubic-bezier(0.22, 0.61, 0.36, 1);

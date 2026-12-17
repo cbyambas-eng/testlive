@@ -2,92 +2,20 @@ import './ViewToggle.css'
 
 function StackIcon() {
   return (
-    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor">
-      <circle cx="4.5" cy="4.5" r="0.95" />
-      <circle cx="7" cy="4.5" r="0.95" />
-      <circle cx="9.5" cy="4.5" r="0.95" />
-      <circle cx="12" cy="4.5" r="0.95" />
-      <circle cx="14.5" cy="4.5" r="0.95" />
-      <circle cx="17" cy="4.5" r="0.95" />
-      <circle cx="19.5" cy="4.5" r="0.95" />
-      <circle cx="4.5" cy="7" r="0.95" />
-      <circle cx="7" cy="7" r="0.95" />
-      <circle cx="9.5" cy="7" r="0.95" />
-      <circle cx="12" cy="7" r="0.95" />
-      <circle cx="14.5" cy="7" r="0.95" />
-      <circle cx="17" cy="7" r="0.95" />
-      <circle cx="19.5" cy="7" r="0.95" />
-      <circle cx="4.5" cy="9.5" r="0.95" />
-      <circle cx="7" cy="9.5" r="0.95" />
-      <circle cx="9.5" cy="9.5" r="0.95" />
-      <circle cx="12" cy="9.5" r="0.95" />
-      <circle cx="14.5" cy="9.5" r="0.95" />
-      <circle cx="17" cy="9.5" r="0.95" />
-      <circle cx="19.5" cy="9.5" r="0.95" />
-      <circle cx="4.5" cy="14.5" r="0.95" />
-      <circle cx="7" cy="14.5" r="0.95" />
-      <circle cx="9.5" cy="14.5" r="0.95" />
-      <circle cx="12" cy="14.5" r="0.95" />
-      <circle cx="14.5" cy="14.5" r="0.95" />
-      <circle cx="17" cy="14.5" r="0.95" />
-      <circle cx="19.5" cy="14.5" r="0.95" />
-      <circle cx="4.5" cy="17" r="0.95" />
-      <circle cx="7" cy="17" r="0.95" />
-      <circle cx="9.5" cy="17" r="0.95" />
-      <circle cx="12" cy="17" r="0.95" />
-      <circle cx="14.5" cy="17" r="0.95" />
-      <circle cx="17" cy="17" r="0.95" />
-      <circle cx="19.5" cy="17" r="0.95" />
-      <circle cx="4.5" cy="19.5" r="0.95" />
-      <circle cx="7" cy="19.5" r="0.95" />
-      <circle cx="9.5" cy="19.5" r="0.95" />
-      <circle cx="12" cy="19.5" r="0.95" />
-      <circle cx="14.5" cy="19.5" r="0.95" />
-      <circle cx="17" cy="19.5" r="0.95" />
-      <circle cx="19.5" cy="19.5" r="0.95" />
+    <svg viewBox="0 0 22 21" width="22" height="21" aria-hidden="true">
+      <rect x="0.5" y="0.5" width="21" height="7" rx="1" />
+      <rect x="0.5" y="13.5" width="21" height="7" rx="1" />
     </svg>
   )
 }
 
 function GridIcon() {
   return (
-    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor">
-      <circle cx="4.5" cy="4.5" r="0.95" />
-      <circle cx="7" cy="4.5" r="0.95" />
-      <circle cx="9.5" cy="4.5" r="0.95" />
-      <circle cx="14.5" cy="4.5" r="0.95" />
-      <circle cx="17" cy="4.5" r="0.95" />
-      <circle cx="19.5" cy="4.5" r="0.95" />
-      <circle cx="4.5" cy="7" r="0.95" />
-      <circle cx="7" cy="7" r="0.95" />
-      <circle cx="9.5" cy="7" r="0.95" />
-      <circle cx="14.5" cy="7" r="0.95" />
-      <circle cx="17" cy="7" r="0.95" />
-      <circle cx="19.5" cy="7" r="0.95" />
-      <circle cx="4.5" cy="9.5" r="0.95" />
-      <circle cx="7" cy="9.5" r="0.95" />
-      <circle cx="9.5" cy="9.5" r="0.95" />
-      <circle cx="14.5" cy="9.5" r="0.95" />
-      <circle cx="17" cy="9.5" r="0.95" />
-      <circle cx="19.5" cy="9.5" r="0.95" />
-      <circle cx="4.5" cy="14.5" r="0.95" />
-      <circle cx="7" cy="14.5" r="0.95" />
-      <circle cx="9.5" cy="14.5" r="0.95" />
-      <circle cx="14.5" cy="14.5" r="0.95" />
-      <circle cx="17" cy="14.5" r="0.95" />
-      <circle cx="19.5" cy="14.5" r="0.95" />
-      <circle cx="4.5" cy="17" r="0.95" />
-      <circle cx="7" cy="17" r="0.95" />
-      <circle cx="9.5" cy="17" r="0.95" />
-      <circle cx="14.5" cy="17" r="0.95" />
-      <circle cx="17" cy="17" r="0.95" />
-      <circle cx="19.5" cy="17" r="0.95" />
-      <circle cx="4.5" cy="19.5" r="0.95" />
-      <circle cx="7" cy="19.5" r="0.95" />
-      <circle cx="9.5" cy="19.5" r="0.95" />
-      <circle cx="14.5" cy="19.5" r="0.95" />
-      <circle cx="17" cy="19.5" r="0.95" />
-      <circle cx="19.5" cy="19.5" r="0.95" />
+    <svg viewBox="0 0 22.1 21.3" width="22" height="21" aria-hidden="true">
+      <rect x="0.5" y="0.5" width="9.214" height="8.429" rx="2" />
+      <rect x="12.29" y="0.5" width="9.214" height="8.429" rx="2" />
+      <rect x="0.5" y="12.29" width="9.214" height="8.429" rx="2" />
+      <rect x="12.29" y="12.29" width="9.214" height="8.429" rx="2" />
     </svg>
   )
 }

@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { BackgroundEffects, GradientOrb } from './BackgroundEffects.jsx'
-import ComingSoon from './ComingSoon.jsx'
 import ProjectCard from './ProjectCard.jsx'
 import { useReveal } from './Reveal.jsx'
 import ViewToggle from './ViewToggle.jsx'
@@ -20,88 +19,66 @@ function storedLayout() {
 
 const projects = [
   {
-    panelColor: 'var(--color-panel-olive)',
-    role: 'Lead Designer',
-    type: '0 → 1',
-    years: '2024 – Present',
-    companyName: 'Wells Fargo',
-    projectTitle: 'Developer Portal Dashboard',
-    description:
-      'Leading design strategy for an external developer platform, partnering with a fintech-focused design system team and shaping dashboard experiences from developer personas and discovery work.',
+    company: 'Wells Fargo',
+    product: 'developer portal',
+    headline: [
+      { text: 'Discovery user journey put a ' },
+      { text: 'guided dashboard', strong: true },
+      { text: ' on the 2026 roadmap' },
+    ],
     caseStudyHref: '#wells-fargo',
-    mediaType: 'image',
-    mediaSrc: new URL(
-      '../assets/case-studies/wells-fargo-developer-portal.png',
-      import.meta.url,
-    ).href,
-    imageAlt: 'Developer Portal Dashboard',
-    frame: 'desktop',
+    mediaSrc: new URL('../assets/case-studies/wells-fargo-developer-portal.mp4', import.meta.url).href,
+    posterSrc: new URL('../assets/case-studies/wells-fargo-developer-portal.jpg', import.meta.url).href,
+    mediaLabel: 'Wells Fargo developer portal',
   },
   {
-    panelColor: 'var(--color-panel-maroon)',
-    role: 'Lead Designer',
-    type: '0 → 1',
-    years: '2021 – 2024',
-    companyName: 'VMware',
-    projectTitle: 'Employee Requested Move',
-    description:
-      'Unified fragmented HR workflows into a single streamlined platform by mapping service blueprints across centers of excellence and running 1:1 interviews to uncover pain points, resulting in a 40% boost in employee productivity.',
-    caseStudyHref: '#erm',
-    mediaType: 'image',
-    mediaSrc: new URL('../assets/case-studies/vmware-erm.png', import.meta.url).href,
-    imageAlt: 'Employee Requested Move',
-    frame: 'desktop',
-  },
-  {
-    panelColor: 'var(--color-panel-olive)',
-    role: 'Lead Designer',
-    type: 'End-to-end',
-    years: '2021 – 2024',
-    companyName: 'VMware',
-    projectTitle: 'Page Composer',
-    description:
-      'Led design and launch of a self-service page composer for 35,000 employees, running 43 behavioral interviews and validating the final design through usability testing. Boosted productivity by 30% through a reusable design system.',
+    company: 'vmware',
+    product: 'page composer',
+    headline: [
+      { text: '43 interviews shaped the page builder for an intranet that reaches ' },
+      { text: '35,000 employees', strong: true },
+    ],
     caseStudyHref: '#page-composer',
-    mediaType: 'video',
-    mediaSrc: new URL(
-      '../assets/case-studies/vmware-page-composer.mp4',
-      import.meta.url,
-    ).href,
-    imageAlt: 'Page Composer',
-    frame: 'desktop',
+    mediaSrc: new URL('../assets/case-studies/vmware-page-composer.mp4', import.meta.url).href,
+    posterSrc: new URL('../assets/case-studies/vmware-page-composer.jpg', import.meta.url).href,
+    mediaLabel: 'VMware page composer',
   },
   {
-    panelColor: 'var(--color-panel-maroon)',
-    role: 'Lead Designer',
-    type: '0 → 1',
-    years: '2018 – 2021',
-    companyName: 'TangoCode',
-    projectTitle: 'MapsCorps',
-    description:
-      'Designed a data collection app for a nonprofit, facilitating full-day workshops to map user journeys and define key workflows, then validating through 1:1 usability interviews. Tripled admin response time with 100% data accuracy.',
+    company: 'vmware',
+    product: 'employee requested move',
+    headline: [
+      { text: 'Bringing employee move requests into one platform led to ' },
+      { text: '40% faster decisions', strong: true },
+    ],
+    caseStudyHref: '#employee-requested-move',
+    mediaSrc: new URL('../assets/case-studies/vmware-employee-requested-move.mp4', import.meta.url).href,
+    posterSrc: new URL('../assets/case-studies/vmware-employee-requested-move.jpg', import.meta.url).href,
+    mediaLabel: 'VMware employee requested move',
+  },
+  {
+    company: 'Tangocode',
+    product: 'fantasy football predictor',
+    headline: [
+      { text: 'Designed the machine learning fantasy app pitched to ' },
+      { text: '10 investors', strong: true },
+    ],
+    caseStudyHref: '#fantasy-football',
+    mediaSrc: new URL('../assets/case-studies/fantasy-football-predictor.mp4', import.meta.url).href,
+    posterSrc: new URL('../assets/case-studies/fantasy-football-predictor.jpg', import.meta.url).href,
+    mediaLabel: 'Fantasy football predictor',
+  },
+  {
+    company: 'Tangocode',
+    product: 'Mapscrops',
+    headline: [
+      { text: 'A data collection app that got a nonprofit to ' },
+      { text: '100% accurate', strong: true },
+      { text: ' field data' },
+    ],
     caseStudyHref: '#mapscorps',
-    mediaType: 'image',
-    mediaSrc: new URL('../assets/case-studies/mapscorps.png', import.meta.url).href,
-    imageAlt: 'MapsCorps',
-    frame: 'phones',
-  },
-  {
-    panelColor: 'var(--color-panel-olive)',
-    role: 'Lead Designer',
-    type: '0 → 1',
-    years: '2018 – 2021',
-    companyName: 'TangoCode',
-    projectTitle: 'Fantasy Football Predictor',
-    description:
-      'Collaborated with a cross-functional team to launch a fantasy football app using machine learning and complex data analytics, positioning it for pitches to 10 targeted venture capital firms.',
-    caseStudyHref: '#fantasy',
-    mediaType: 'video',
-    mediaSrc: new URL(
-      '../assets/case-studies/fantasy-football-predictor.mp4',
-      import.meta.url,
-    ).href,
-    imageAlt: 'Fantasy Football Predictor',
-    frame: 'handsets',
+    mediaSrc: new URL('../assets/case-studies/mapscorps.mp4', import.meta.url).href,
+    posterSrc: new URL('../assets/case-studies/mapscorps.jpg', import.meta.url).href,
+    mediaLabel: 'MapsCorps data collection app',
   },
 ]
 
@@ -144,17 +121,20 @@ export default function SelectedWork() {
       </div>
       <div className="selected-work__inner">
         <div ref={heading.ref} className={`selected-work__heading ${heading.className}`}>
-          <h2 className="selected-work__title reveal__line" id="selected-work-title" style={{ '--line': 0 }}>
-            Selected Work
-          </h2>
-          <ViewToggle layout={layout} onChange={chooseLayout} />
+          <div className="selected-work__banner">
+            <h2 className="selected-work__title reveal__line" id="selected-work-title" style={{ '--line': 0 }}>
+              here's what i've been designing for the last 9 years
+            </h2>
+          </div>
+          <div className="reveal__line" style={{ '--line': 1 }}>
+            <ViewToggle layout={layout} onChange={chooseLayout} />
+          </div>
         </div>
         <div className="selected-work__list">
           {projects.map((project) => (
             <ProjectCard key={project.caseStudyHref} {...project} />
           ))}
         </div>
-        <ComingSoon />
       </div>
     </section>
   )

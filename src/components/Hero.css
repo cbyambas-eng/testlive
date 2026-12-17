@@ -176,9 +176,9 @@
 .hero__flower.bloom-shimmer {
   position: absolute;
   z-index: 6;
-  /* Figma rose, 932 × 99, 559 wide on the 1512 frame, lifted 40px. The drawing keeps 817 × 900. */
+  /* Figma rose, 932 × 99, 559 wide on the 1512 frame, lifted 76px so the top petals stay clear of the nav. The drawing keeps 817 × 900. */
   left: 61.640%;
-  bottom: calc(203 / 1512 * 100cqi);
+  bottom: calc(239 / 1512 * 100cqi);
   width: 36.971%;
   pointer-events: none;
 }
@@ -194,9 +194,9 @@
 
 .hero__hand {
   z-index: 8;
-  /* Pinch hand is 768 × 1024. Shifted left so the thumb-and-index opening sits on the stem, and raised with the rose. */
-  left: 58.466%;
-  bottom: calc(-97 / 1512 * 100cqi);
+  /* Pinch hand is 768 × 1024. Shifted right so the thumb-and-index opening stays on the stem, and raised with the rose. */
+  left: 66.931%;
+  bottom: calc(-61 / 1512 * 100cqi);
   width: 32.011%;
   aspect-ratio: 768 / 1024;
 }

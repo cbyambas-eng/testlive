@@ -176,8 +176,8 @@
 .hero__flower.bloom-shimmer {
   position: absolute;
   z-index: 6;
-  /* Figma rose, 932 × 99, 559 wide on the 1512 frame, lifted 76px so the top petals stay clear of the nav. The drawing keeps 817 × 900. */
-  left: 61.640%;
+  /* Figma rose, 932 × 99, 559 wide on the 1512 frame, lifted 76px and shifted 16px right. The drawing keeps 817 × 900. */
+  left: 62.698%;
   bottom: calc(239 / 1512 * 100cqi);
   width: 36.971%;
   pointer-events: none;

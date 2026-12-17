@@ -36,6 +36,12 @@
   --tracking-hero: 0.01em;
   --tracking-hero-body: 0.02em;
   --measure-hero-body: 582px;
+  --text-philosophy-kicker: 24px;
+  --leading-philosophy-kicker: 28px;
+  --text-philosophy: 36px;
+  --leading-philosophy: 44px;
+  --tracking-philosophy: 0.02em;
+  --measure-philosophy: 704px;
   --text-page-title: 64px;
   --text-project-title: 36px;
   --text-nav: 16px;

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import DesignPhilosophy from './components/DesignPhilosophy.jsx'
 import Header from './components/Header.jsx'
 import Hero from './components/Hero.jsx'
 import PetalLayer from './components/PetalLayer.jsx'
@@ -27,6 +28,7 @@ export default function App() {
           onReady={reduced ? undefined : () => setPetalsOn(true)}
         />
         <div className="page-canvas">
+          <DesignPhilosophy />
           <SelectedWork />
         </div>
         {reduced ? null : <PetalLayer active={petalsOn} />}

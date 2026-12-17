@@ -45,8 +45,8 @@ function randomBetween(minName, maxName, minFallback, maxFallback) {
 function petalCount() {
   const narrow = window.innerWidth < tokenNumber('--petal-narrow', 760)
   return narrow
-    ? tokenNumber('--petal-count-narrow', 3)
-    : tokenNumber('--petal-count', 4)
+    ? tokenNumber('--petal-count-narrow', 8)
+    : tokenNumber('--petal-count', 9)
 }
 
 function sideRange(side) {
@@ -111,13 +111,13 @@ function motion(width, height) {
   const fall = randomBetween('--petal-fall-min', '--petal-fall-max', 16, 24)
   const sway = randomBetween('--petal-sway-min', '--petal-sway-max', 20, 40)
   const share = tokenNumber('--petal-sway-share', 0.62)
-  const tumbleX = randomBetween('--petal-tumble-min', '--petal-tumble-max', 18, 28)
-  const spin = randomBetween('--petal-spin-min', '--petal-spin-max', 36, 52)
+  const tumbleX = randomBetween('--petal-tumble-min', '--petal-tumble-max', 2.4, 3.6)
+  const spin = randomBetween('--petal-spin-min', '--petal-spin-max', 5.5, 8.5)
   const swayA = randomBetween('--petal-sway-a-min', '--petal-sway-a-max', 3, 5)
   const swayB = randomBetween('--petal-sway-b-min', '--petal-sway-b-max', 5, 8)
-  const minTumble = tokenNumber('--petal-tumble-min', 18)
-  const maxTumble = tokenNumber('--petal-tumble-max', 28)
-  let tumbleY = randomBetween('--petal-tumble-min', '--petal-tumble-max', 18, 28)
+  const minTumble = tokenNumber('--petal-tumble-min', 2.4)
+  const maxTumble = tokenNumber('--petal-tumble-max', 3.6)
+  let tumbleY = randomBetween('--petal-tumble-min', '--petal-tumble-max', 2.4, 3.6)
   const gap = (maxTumble - minTumble) * 0.2
   if (Math.abs(tumbleY - tumbleX) < gap) {
     tumbleY = tumbleX + gap <= maxTumble ? tumbleX + gap : tumbleX - gap
@@ -152,8 +152,8 @@ function sizeFor(art) {
   const factor = narrow ? tokenNumber('--petal-size-narrow', 0.75) : 1
   const large = Math.random() < tokenNumber('--petal-large-chance', 0.167)
   const width = factor * (large
-    ? randomBetween('--petal-size-large-min', '--petal-size-large-max', 88, 110)
-    : randomBetween('--petal-size-min', '--petal-size-max', 44, 72))
+    ? randomBetween('--petal-size-large-min', '--petal-size-large-max', 150, 196)
+    : randomBetween('--petal-size-min', '--petal-size-max', 78, 124))
   return { width, height: width * (art.height / art.width) }
 }
 
@@ -270,7 +270,7 @@ export default function PetalLayer({ active }) {
   }
 
   const { petals } = field
-  const full = typeof window === 'undefined' ? 4 : petalCount()
+  const full = typeof window === 'undefined' ? 9 : petalCount()
   const className = paused ? 'petal-layer petal-layer--paused' : 'petal-layer'
 
   return (
@@ -310,14 +310,16 @@ export default function PetalLayer({ active }) {
                 <div className="petal-layer__fade">
                   <div className="petal-layer__sway">
                     <div className="petal-layer__drift">
-                      <div className="petal-layer__pitch" style={{ animationDirection: petal.dirX }}>
-                        <div className="petal-layer__yaw" style={{ animationDirection: petal.dirY }}>
-                          <div className="petal-layer__spin" style={{ animationDirection: petal.dirZ }}>
-                            <div className="petal-layer__face">
-                              <img src={art.src} alt="" draggable="false" />
-                            </div>
-                            <div className="petal-layer__face petal-layer__face--back">
-                              <img src={art.src} alt="" draggable="false" />
+                      <div className="petal-layer__turn">
+                        <div className="petal-layer__pitch" style={{ animationDirection: petal.dirX }}>
+                          <div className="petal-layer__yaw" style={{ animationDirection: petal.dirY }}>
+                            <div className="petal-layer__spin" style={{ animationDirection: petal.dirZ }}>
+                              <div className="petal-layer__face">
+                                <img src={art.src} alt="" draggable="false" />
+                              </div>
+                              <div className="petal-layer__face petal-layer__face--back">
+                                <img src={art.src} alt="" draggable="false" />
+                              </div>
                             </div>
                           </div>
                         </div>

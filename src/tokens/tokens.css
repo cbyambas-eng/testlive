@@ -83,8 +83,8 @@
   --motion-reveal-stagger: 120ms;
 
   /* Falling petals. Counts, motion, size, and the back-face brightness all live here. */
-  --petal-count: 4;
-  --petal-count-narrow: 3;
+  --petal-count: 9;
+  --petal-count-narrow: 8;
   --petal-narrow: 760px;
   --petal-x-min: 5%;
   --petal-x-max: 95%;
@@ -100,19 +100,19 @@
   --petal-sway-a-max: 5s;
   --petal-sway-b-min: 5s;
   --petal-sway-b-max: 8s;
-  --petal-tumble-min: 18s;
-  --petal-tumble-max: 28s;
-  --petal-spin-min: 36s;
-  --petal-spin-max: 52s;
-  --petal-size-min: 44px;
-  --petal-size-max: 72px;
-  --petal-size-large-min: 88px;
-  --petal-size-large-max: 110px;
+  --petal-tumble-min: 2.4s;
+  --petal-tumble-max: 3.6s;
+  --petal-spin-min: 5.5s;
+  --petal-spin-max: 8.5s;
+  --petal-size-min: 78px;
+  --petal-size-max: 124px;
+  --petal-size-large-min: 150px;
+  --petal-size-large-max: 196px;
   --petal-size-narrow: 0.75;
   --petal-large-chance: 0.167;
   --petal-opacity-min: 0.85;
   --petal-opacity-max: 1;
-  --petal-perspective: 900px;
+  --petal-perspective: 640px;
   --petal-back-brightness: 0.72;
 
   --noise-opacity: 0.25;

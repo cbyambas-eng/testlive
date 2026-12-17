@@ -115,11 +115,8 @@
   object-fit: contain;
 }
 
-.petal-layer__shade {
-  position: absolute;
-  inset: 0;
-  background: var(--petal-back);
-  opacity: var(--petal-back-shade);
+.petal-layer__face--back img {
+  filter: brightness(var(--petal-back-brightness));
 }
 
 .petal-layer--paused .petal-layer__fall,

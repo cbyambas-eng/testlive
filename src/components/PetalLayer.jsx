@@ -107,16 +107,16 @@ function pickX(width, others) {
 }
 
 function motion(width, height) {
-  const fall = randomBetween('--petal-fall-min', '--petal-fall-max', 5, 8)
+  const fall = randomBetween('--petal-fall-min', '--petal-fall-max', 11, 17)
   const sway = randomBetween('--petal-sway-min', '--petal-sway-max', 20, 40)
   const share = tokenNumber('--petal-sway-share', 0.62)
-  const tumbleX = randomBetween('--petal-tumble-min', '--petal-tumble-max', 2.5, 5)
-  const spin = randomBetween('--petal-spin-min', '--petal-spin-max', 9, 14)
-  const swayA = randomBetween('--petal-sway-a-min', '--petal-sway-a-max', 1.7, 2.6)
-  const swayB = randomBetween('--petal-sway-b-min', '--petal-sway-b-max', 3.1, 4.6)
-  const minTumble = tokenNumber('--petal-tumble-min', 2.5)
-  const maxTumble = tokenNumber('--petal-tumble-max', 5)
-  let tumbleY = randomBetween('--petal-tumble-min', '--petal-tumble-max', 2.5, 5)
+  const tumbleX = randomBetween('--petal-tumble-min', '--petal-tumble-max', 7, 12)
+  const spin = randomBetween('--petal-spin-min', '--petal-spin-max', 20, 32)
+  const swayA = randomBetween('--petal-sway-a-min', '--petal-sway-a-max', 3, 5)
+  const swayB = randomBetween('--petal-sway-b-min', '--petal-sway-b-max', 5, 8)
+  const minTumble = tokenNumber('--petal-tumble-min', 7)
+  const maxTumble = tokenNumber('--petal-tumble-max', 12)
+  let tumbleY = randomBetween('--petal-tumble-min', '--petal-tumble-max', 7, 12)
   const gap = (maxTumble - minTumble) * 0.2
   if (Math.abs(tumbleY - tumbleX) < gap) {
     tumbleY = tumbleX + gap <= maxTumble ? tumbleX + gap : tumbleX - gap
@@ -146,10 +146,14 @@ function motion(width, height) {
   }
 }
 
-function scaleFor() {
-  const large = Math.random() < tokenNumber('--petal-large-chance', 0.2)
-  if (large) return randomBetween('--petal-scale-large-min', '--petal-scale-large-max', 1.3, 1.6)
-  return randomBetween('--petal-scale-min', '--petal-scale-max', 0.7, 1)
+function sizeFor(art) {
+  const narrow = window.innerWidth < tokenNumber('--petal-narrow', 760)
+  const factor = narrow ? tokenNumber('--petal-size-narrow', 0.75) : 1
+  const large = Math.random() < tokenNumber('--petal-large-chance', 0.167)
+  const width = factor * (large
+    ? randomBetween('--petal-size-large-min', '--petal-size-large-max', 88, 110)
+    : randomBetween('--petal-size-min', '--petal-size-max', 44, 72))
+  return { width, height: width * (art.height / art.width) }
 }
 
 function spreadCenters(count) {
@@ -168,9 +172,7 @@ function spreadCenters(count) {
 function createPetal(id, others, lastImage, center) {
   const image = pickImage(lastImage, -1)
   const art = IMAGES[image]
-  const scale = scaleFor()
-  const width = art.width * scale
-  const height = art.height * scale
+  const { width, height } = sizeFor(art)
   const x = center == null ? pickX(width, others) : center - width / 2
   return {
     id,
@@ -184,9 +186,7 @@ function createPetal(id, others, lastImage, center) {
 function respawn(petal, others, lastImage) {
   const image = pickImage(lastImage, petal.image)
   const art = IMAGES[image]
-  const scale = scaleFor()
-  const width = art.width * scale
-  const height = art.height * scale
+  const { width, height } = sizeFor(art)
   const rest = others.filter((item) => item.id !== petal.id)
   return {
     ...petal,
@@ -358,7 +358,6 @@ export default function PetalLayer({ active }) {
                             </div>
                             <div className="petal-layer__face petal-layer__face--back">
                               <img src={art.src} alt="" draggable="false" />
-                              <span className="petal-layer__shade" />
                             </div>
                           </div>
                         </div>

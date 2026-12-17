@@ -75,7 +75,7 @@
   --motion-copy-rise: 10px;
   --motion-reduced: 400ms;
 
-  /* Falling petals. Counts, motion, size, and the back-face shade all live here. */
+  /* Falling petals. Counts, motion, size, and the back-face brightness all live here. */
   --petal-count: 10;
   --petal-count-sparse: 6;
   --petal-count-narrow: 6;
@@ -83,30 +83,30 @@
   --petal-narrow: 760px;
   --petal-x-min: 5%;
   --petal-x-max: 95%;
-  --petal-fall-min: 5s;
-  --petal-fall-max: 8s;
+  --petal-fall-min: 11s;
+  --petal-fall-max: 17s;
   --petal-fade: 2s;
   --petal-sway-min: 20px;
   --petal-sway-max: 40px;
   --petal-sway-share: 0.62;
-  --petal-sway-a-min: 1.7s;
-  --petal-sway-a-max: 2.6s;
-  --petal-sway-b-min: 3.1s;
-  --petal-sway-b-max: 4.6s;
-  --petal-tumble-min: 2.5s;
-  --petal-tumble-max: 5s;
-  --petal-spin-min: 9s;
-  --petal-spin-max: 14s;
-  --petal-scale-min: 0.7;
-  --petal-scale-max: 1;
-  --petal-scale-large-min: 1.3;
-  --petal-scale-large-max: 1.6;
-  --petal-large-chance: 0.2;
+  --petal-sway-a-min: 3s;
+  --petal-sway-a-max: 5s;
+  --petal-sway-b-min: 5s;
+  --petal-sway-b-max: 8s;
+  --petal-tumble-min: 7s;
+  --petal-tumble-max: 12s;
+  --petal-spin-min: 20s;
+  --petal-spin-max: 32s;
+  --petal-size-min: 44px;
+  --petal-size-max: 72px;
+  --petal-size-large-min: 88px;
+  --petal-size-large-max: 110px;
+  --petal-size-narrow: 0.75;
+  --petal-large-chance: 0.167;
   --petal-opacity-min: 0.85;
   --petal-opacity-max: 1;
   --petal-perspective: 900px;
-  --petal-back: #000000;
-  --petal-back-shade: 0.28;
+  --petal-back-brightness: 0.72;
   --petal-presence: 0.6s;
 
   --noise-opacity: 0.25;

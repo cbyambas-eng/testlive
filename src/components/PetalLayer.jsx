@@ -49,11 +49,28 @@ function petalCount() {
     : tokenNumber('--petal-count', 9)
 }
 
-function band() {
-  const view = window.innerWidth
-  const min = view * (tokenNumber('--petal-x-min', 5) / 100)
-  const max = view * (tokenNumber('--petal-x-max', 95) / 100)
-  return [min, Math.max(min + 1, max)]
+function rose() {
+  const flower = document.querySelector('.hero__flower')
+  const page = document.querySelector('.page')
+  const pageBox = page ? page.getBoundingClientRect() : { left: 0, top: 0 }
+  const pageHeight = page ? page.scrollHeight : window.innerHeight
+  if (!flower) {
+    return {
+      x: window.innerWidth * 0.7,
+      y: window.innerHeight * 0.42,
+      width: window.innerWidth * 0.24,
+      height: window.innerHeight * 0.46,
+      pageHeight,
+    }
+  }
+  const box = flower.getBoundingClientRect()
+  return {
+    x: box.left - pageBox.left,
+    y: box.top - pageBox.top,
+    width: box.width,
+    height: box.height,
+    pageHeight,
+  }
 }
 
 function pickImage(lastImage, avoid) {
@@ -67,31 +84,8 @@ function pickImage(lastImage, avoid) {
   return index
 }
 
-function pickX(width, others) {
-  const view = window.innerWidth
-  const [minCenter, maxCenter] = band()
-  const candidates = []
-  const steps = 18
-  for (let step = 0; step < steps; step += 1) {
-    candidates.push(minCenter + ((maxCenter - minCenter) * (step + 0.5)) / steps)
-  }
-
-  let bestCenter = (minCenter + maxCenter) / 2
-  let bestScore = -1
-  for (const center of candidates) {
-    let nearest = view
-    for (const other of others) {
-      nearest = Math.min(nearest, Math.abs(center - (other.x + other.width / 2)))
-    }
-    if (nearest > bestScore) {
-      bestScore = nearest
-      bestCenter = center
-    }
-  }
-  return bestCenter - width / 2
-}
-
 function motion(width, height, progress) {
+  const source = rose()
   const fall = randomBetween('--petal-fall-min', '--petal-fall-max', 16, 24)
   const sway = randomBetween('--petal-sway-min', '--petal-sway-max', 20, 40)
   const share = tokenNumber('--petal-sway-share', 0.62)
@@ -99,13 +93,20 @@ function motion(width, height, progress) {
   const swayB = randomBetween('--petal-sway-b-min', '--petal-sway-b-max', 5, 8)
   const rock = randomBetween('--petal-rock-min', '--petal-rock-max', 8, 16)
   const rockPeriod = randomBetween('--petal-rock-period-min', '--petal-rock-period-max', 3.5, 6)
-  const distance = window.innerHeight + height
+  const x = source.x + source.width * (0.38 + Math.random() * 0.34) - width / 2
+  const y = source.y + source.height * (0.46 + Math.random() * 0.24) - height / 2
+  const distance = Math.max(window.innerHeight * 0.85, source.pageHeight - y)
+  const drift = distance * randomBetween('--petal-drift-min', '--petal-drift-max', 0.32, 0.55)
+  const duration = fall * (distance / window.innerHeight)
   return {
+    x,
+    y,
     width,
     height,
+    drift,
     distance,
-    duration: fall,
-    fallDelay: -fall * progress,
+    duration,
+    fallDelay: -duration * progress,
     swayA: sway * share,
     swayB: sway * (1 - share),
     swayAPeriod: swayA,
@@ -129,40 +130,25 @@ function sizeFor(art) {
   return { width, height: width * (art.height / art.width) }
 }
 
-function spreadCenters(count) {
-  const [min, max] = band()
-  const slot = (max - min) / count
-  const centers = []
-  for (let index = 0; index < count; index += 1) {
-    const jitter = (Math.random() - 0.5) * slot * 0.35
-    centers.push(min + (index + 0.5) * slot + jitter)
-  }
-  return centers
-}
-
-function createPetal(id, others, lastImage, center, progress) {
+function createPetal(id, lastImage, progress) {
   const image = pickImage(lastImage, -1)
   const art = IMAGES[image]
   const { width, height } = sizeFor(art)
-  const x = center == null ? pickX(width, others) : center - width / 2
   return {
     id,
     image,
-    x,
     flight: 0,
     ...motion(width, height, progress),
   }
 }
 
-function respawn(petal, others, lastImage) {
+function respawn(petal, lastImage) {
   const image = pickImage(lastImage, petal.image)
   const art = IMAGES[image]
   const { width, height } = sizeFor(art)
-  const rest = others.filter((item) => item.id !== petal.id)
   return {
     ...petal,
     image,
-    x: pickX(width, rest),
     flight: petal.flight + 1,
     ...motion(width, height, 0),
   }
@@ -171,7 +157,6 @@ function respawn(petal, others, lastImage) {
 function seedPetals() {
   const full = petalCount()
   const lastImage = { current: -1 }
-  const centers = spreadCenters(full)
   const progress = Array.from({ length: full }, (_, index) => (index + 0.5) / full)
   for (let index = progress.length - 1; index > 0; index -= 1) {
     const swap = Math.floor(Math.random() * (index + 1))
@@ -179,7 +164,7 @@ function seedPetals() {
   }
   const seeded = []
   for (let i = 0; i < full; i += 1) {
-    seeded.push(createPetal(i, seeded, lastImage, centers[i], progress[i]))
+    seeded.push(createPetal(i, lastImage, progress[i]))
   }
   return { petals: seeded, nextId: seeded.length, lastImage: lastImage.current }
 }
@@ -215,7 +200,7 @@ export default function PetalLayer({ active }) {
         const lastImage = { current: current.lastImage }
         let nextId = current.nextId
         while (petals.length < full) {
-          petals.push(createPetal(nextId, petals, lastImage))
+          petals.push(createPetal(nextId, lastImage, 0))
           nextId += 1
         }
         return { ...current, petals, nextId, lastImage: lastImage.current }
@@ -234,7 +219,7 @@ export default function PetalLayer({ active }) {
       if (!petal || petal.flight !== flight) return current
       const lastImage = { current: current.lastImage }
       const petals = current.petals.map((item) => (
-        item.id === id ? respawn(item, current.petals, lastImage) : item
+        item.id === id ? respawn(item, lastImage) : item
       ))
       return { ...current, petals, lastImage: lastImage.current }
     })
@@ -259,6 +244,8 @@ export default function PetalLayer({ active }) {
               onAnimationEnd={onFallEnd}
               style={{
                 '--petal-x': `${petal.x}px`,
+                '--petal-y': `${petal.y}px`,
+                '--petal-drift': `${petal.drift}px`,
                 '--petal-width': `${petal.width}px`,
                 '--petal-height': `${petal.height}px`,
                 '--petal-distance': `${petal.distance}px`,

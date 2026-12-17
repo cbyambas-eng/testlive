@@ -17,18 +17,20 @@ export default function App() {
   return (
     <>
       <SmoothScroll />
-      <div className="header-sentinel" data-header-sentinel="" aria-hidden="true" />
-      <Header presence={presence} />
-      <Hero
-        reduced={reduced}
-        onArrive={() => setPresence('in')}
-        onSkip={() => setPresence('shown')}
-        onReady={reduced ? undefined : () => setPetalsOn(true)}
-      />
-      <div className="page-canvas">
-        <SelectedWork />
+      <div className="page">
+        <div className="header-sentinel" data-header-sentinel="" aria-hidden="true" />
+        <Header presence={presence} />
+        <Hero
+          reduced={reduced}
+          onArrive={() => setPresence('in')}
+          onSkip={() => setPresence('shown')}
+          onReady={reduced ? undefined : () => setPetalsOn(true)}
+        />
+        <div className="page-canvas">
+          <SelectedWork />
+        </div>
+        {reduced ? null : <PetalLayer active={petalsOn} />}
       </div>
-      {reduced ? null : <PetalLayer active={petalsOn} />}
     </>
   )
 }

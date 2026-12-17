@@ -86,8 +86,9 @@
   --petal-count: 9;
   --petal-count-narrow: 8;
   --petal-narrow: 760px;
-  --petal-x-min: 5%;
-  --petal-x-max: 95%;
+  /* Share of the fall that also travels to the right. */
+  --petal-drift-min: 0.32;
+  --petal-drift-max: 0.55;
   --petal-fall-min: 16s;
   --petal-fall-max: 24s;
   --petal-fade: 2s;

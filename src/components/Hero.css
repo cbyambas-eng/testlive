@@ -194,8 +194,8 @@
 
 .hero__hand {
   z-index: 8;
-  /* Pinch hand is 768 × 1024. Shifted right so the thumb-and-index opening stays on the stem. Lowered 24px toward the artboard, where the wrist meets the hero bottom. */
-  left: 66.931%;
+  /* Pinch hand is 768 × 1024. Shifted 16px further right so the thumb-and-index opening stays on the stem. Lowered 24px toward the artboard, where the wrist meets the hero bottom. */
+  left: 67.989%;
   bottom: calc(-85 / 1512 * 100cqi);
   width: 32.011%;
   aspect-ratio: 768 / 1024;

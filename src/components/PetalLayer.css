@@ -41,7 +41,7 @@
   animation-name: petal-layer-fade;
   animation-duration: var(--petal-fade);
   animation-delay: var(--petal-fall-delay);
-  animation-timing-function: linear;
+  animation-timing-function: ease-in;
   animation-fill-mode: both;
 }
 
@@ -98,7 +98,9 @@
 }
 
 @keyframes petal-layer-fade {
-  from {
+  /* Stay clear through the first part of the fall, then ease up to full. */
+  0%,
+  42% {
     opacity: 0;
   }
 

@@ -99,8 +99,8 @@ function motion(width, height, progress) {
   const distance = Math.max(window.innerHeight * 0.85, source.pageHeight - y)
   const drift = -distance * randomBetween('--petal-drift-min', '--petal-drift-max', 0.58, 0.86)
   const duration = fall * (distance / window.innerHeight)
-  const exit = Math.max(160, source.height * 0.46)
-  const fade = Math.max(0.7, duration * (exit / distance))
+  const travel = window.innerHeight * tokenNumber('--petal-fade-travel', 1.8)
+  const fade = Math.max(1.4, duration * (travel / distance))
   return {
     x,
     y,

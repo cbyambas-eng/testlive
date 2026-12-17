@@ -92,6 +92,8 @@
   --petal-fall-min: 8s;
   --petal-fall-max: 12s;
   --petal-fade: 2s;
+  /* Viewport heights a petal travels before it is fully opaque. */
+  --petal-fade-travel: 1.8;
   --petal-sway-min: 20px;
   --petal-sway-max: 40px;
   --petal-sway-share: 0.62;

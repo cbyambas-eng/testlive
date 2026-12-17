@@ -9,18 +9,18 @@
   position: relative;
   width: min(1512px, 100%);
   margin-inline: auto;
-  /* 192px under the hero, then the 678px flower, on the 1512 frame. */
+  /* 122px under the hero, then the 748px flower, on the 1512 frame. */
   aspect-ratio: 1512 / 870;
 }
 
 .philosophy__art {
   position: absolute;
   z-index: 1;
-  /* Flower window: left 45, top 192, 612 × 678. The stem ends on the bottom edge. */
+  /* Flower window: left 45, top 122, 612 × 748. The stem ends on the bottom edge. */
   left: calc(45 / 1512 * 100%);
-  top: calc(192 / 1512 * 100cqi);
+  top: calc(122 / 1512 * 100cqi);
   width: calc(612 / 1512 * 100%);
-  aspect-ratio: 612 / 678;
+  aspect-ratio: 612 / 748;
   overflow: visible;
   pointer-events: auto;
   /* Bottom stays on the frame so the stem tip is cut. The other sides stay open for hover. */
@@ -28,11 +28,11 @@
 }
 
 .philosophy__canvas {
-  /* Artwork is scaled past the frame (132.06% tall) so the stem tip falls outside it. */
+  /* Artwork is scaled past the frame (119.7% tall) so the stem tip falls outside it. */
   --flower-slot-x: -73.2%;
   --flower-slot-y: 0%;
   --flower-slot-w: 242.61%;
-  --flower-slot-h: 132.06%;
+  --flower-slot-h: 119.7%;
   position: absolute;
   left: calc(var(--flower-slot-x) - var(--flower-bleed, 0px));
   top: calc(var(--flower-slot-y) - var(--flower-bleed, 0px));

@@ -6,6 +6,10 @@
   pointer-events: none;
 }
 
+.petal-layer--front {
+  z-index: 3;
+}
+
 .petal-layer__space {
   position: absolute;
   inset: 0;

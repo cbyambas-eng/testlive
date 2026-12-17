@@ -45,8 +45,8 @@ function randomBetween(minName, maxName, minFallback, maxFallback) {
 function petalCount() {
   const narrow = window.innerWidth < tokenNumber('--petal-narrow', 760)
   return narrow
-    ? tokenNumber('--petal-count-narrow', 12)
-    : tokenNumber('--petal-count', 16)
+    ? tokenNumber('--petal-count-narrow', 22)
+    : tokenNumber('--petal-count', 32)
 }
 
 function rose() {
@@ -87,20 +87,25 @@ function pickImage(lastImage, avoid) {
 function motion(width, height, progress) {
   const source = rose()
   const fall = randomBetween('--petal-fall-min', '--petal-fall-max', 8, 12)
+  const front = Math.random() < 0.5
   const sway = randomBetween('--petal-sway-min', '--petal-sway-max', 20, 40)
   const share = tokenNumber('--petal-sway-share', 0.62)
   const swayA = randomBetween('--petal-sway-a-min', '--petal-sway-a-max', 3, 5)
   const swayB = randomBetween('--petal-sway-b-min', '--petal-sway-b-max', 5, 8)
   const rock = randomBetween('--petal-rock-min', '--petal-rock-max', 8, 16)
   const rockPeriod = randomBetween('--petal-rock-period-min', '--petal-rock-period-max', 3.5, 6)
-  const x = source.x + source.width * (0.12 + Math.random() * 0.28) - width / 2
-  const y = source.y + source.height * (0.52 + Math.random() * 0.22) - height / 2
+  const x = source.x + source.width * (0.08 + Math.random() * 0.78) - width / 2
+  const y = source.y + source.height * (0.34 + Math.random() * 0.4) - height / 2
   const distance = Math.max(window.innerHeight * 0.85, source.pageHeight - y)
-  const drift = -distance * randomBetween('--petal-drift-min', '--petal-drift-max', 0.32, 0.55)
+  const drift = -distance * randomBetween('--petal-drift-min', '--petal-drift-max', 0.58, 0.86)
   const duration = fall * (distance / window.innerHeight)
+  const exit = Math.max(160, source.height * 0.46)
+  const fade = Math.max(0.7, duration * (exit / distance))
   return {
     x,
     y,
+    front,
+    fade,
     width,
     height,
     drift,
@@ -116,7 +121,7 @@ function motion(width, height, progress) {
     rock,
     rockPeriod,
     rockDelay: -Math.random() * rockPeriod,
-    opacity: randomBetween('--petal-opacity-min', '--petal-opacity-max', 0.85, 0.85),
+    opacity: randomBetween('--petal-opacity-min', '--petal-opacity-max', 1, 1),
   }
 }
 
@@ -125,7 +130,7 @@ function sizeFor(art) {
   const factor = narrow ? tokenNumber('--petal-size-narrow', 0.75) : 1
   const large = Math.random() < tokenNumber('--petal-large-chance', 0.167)
   const width = factor * (large
-    ? randomBetween('--petal-size-large-min', '--petal-size-large-max', 150, 196)
+    ? randomBetween('--petal-size-large-min', '--petal-size-large-max', 132, 168)
     : randomBetween('--petal-size-min', '--petal-size-max', 78, 124))
   return { width, height: width * (art.height / art.width) }
 }
@@ -226,43 +231,48 @@ export default function PetalLayer({ active }) {
   }
 
   const { petals } = field
-  const full = typeof window === 'undefined' ? 16 : petalCount()
-  const className = paused ? 'petal-layer petal-layer--paused' : 'petal-layer'
+  const full = typeof window === 'undefined' ? 32 : petalCount()
+  const pausedClass = paused ? ' petal-layer--paused' : ''
 
-  return (
-    <div className={className} aria-hidden="true">
-      <div className="petal-layer__space">
-        {petals.map((petal, index) => {
-          if (index >= full) return null
-          const art = IMAGES[petal.image]
-          return (
-            <div
-              key={`${petal.id}-${petal.flight}`}
-              className="petal-layer__fall"
-              data-id={petal.id}
-              data-flight={petal.flight}
-              onAnimationEnd={onFallEnd}
-              style={{
-                '--petal-x': `${petal.x}px`,
-                '--petal-y': `${petal.y}px`,
-                '--petal-drift': `${petal.drift}px`,
-                '--petal-width': `${petal.width}px`,
-                '--petal-height': `${petal.height}px`,
-                '--petal-distance': `${petal.distance}px`,
-                '--petal-duration': `${petal.duration}s`,
-                '--petal-alpha': petal.opacity,
-                '--petal-sway-a': `${petal.swayA}px`,
-                '--petal-sway-b': `${petal.swayB}px`,
-                '--petal-sway-a-period': `${petal.swayAPeriod}s`,
-                '--petal-sway-b-period': `${petal.swayBPeriod}s`,
-                '--petal-fall-delay': `${petal.fallDelay}s`,
-                '--petal-sway-a-delay': `${petal.swayADelay}s`,
-                '--petal-sway-b-delay': `${petal.swayBDelay}s`,
-                '--petal-rock': `${petal.rock}deg`,
-                '--petal-rock-period': `${petal.rockPeriod}s`,
-                '--petal-rock-delay': `${petal.rockDelay}s`,
-              }}
-            >
+  function layer(front) {
+    return (
+      <div
+        className={`petal-layer${front ? ' petal-layer--front' : ''}${pausedClass}`}
+        aria-hidden="true"
+      >
+        <div className="petal-layer__space">
+          {petals.map((petal, index) => {
+            if (index >= full || petal.front !== front) return null
+            const art = IMAGES[petal.image]
+            return (
+              <div
+                key={`${petal.id}-${petal.flight}`}
+                className="petal-layer__fall"
+                data-id={petal.id}
+                data-flight={petal.flight}
+                onAnimationEnd={onFallEnd}
+                style={{
+                  '--petal-x': `${petal.x}px`,
+                  '--petal-y': `${petal.y}px`,
+                  '--petal-drift': `${petal.drift}px`,
+                  '--petal-width': `${petal.width}px`,
+                  '--petal-height': `${petal.height}px`,
+                  '--petal-distance': `${petal.distance}px`,
+                  '--petal-duration': `${petal.duration}s`,
+                  '--petal-fade': `${petal.fade}s`,
+                  '--petal-alpha': petal.opacity,
+                  '--petal-sway-a': `${petal.swayA}px`,
+                  '--petal-sway-b': `${petal.swayB}px`,
+                  '--petal-sway-a-period': `${petal.swayAPeriod}s`,
+                  '--petal-sway-b-period': `${petal.swayBPeriod}s`,
+                  '--petal-fall-delay': `${petal.fallDelay}s`,
+                  '--petal-sway-a-delay': `${petal.swayADelay}s`,
+                  '--petal-sway-b-delay': `${petal.swayBDelay}s`,
+                  '--petal-rock': `${petal.rock}deg`,
+                  '--petal-rock-period': `${petal.rockPeriod}s`,
+                  '--petal-rock-delay': `${petal.rockDelay}s`,
+                }}
+              >
                 <div className="petal-layer__fade">
                   <div className="petal-layer__sway">
                     <div className="petal-layer__drift">
@@ -273,9 +283,17 @@ export default function PetalLayer({ active }) {
                   </div>
                 </div>
               </div>
-          )
-        })}
+            )
+          })}
+        </div>
       </div>
-    </div>
+    )
+  }
+
+  return (
+    <>
+      {layer(false)}
+      {layer(true)}
+    </>
   )
 }

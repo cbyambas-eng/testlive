@@ -173,42 +173,6 @@
   object-fit: contain;
 }
 
-.hero__petal-small {
-  z-index: 1;
-  --petal-index: 2;
-  left: 44.974%;
-  bottom: calc(212 / 1512 * 100cqi);
-  width: 5.688%;
-  aspect-ratio: 86 / 83;
-}
-
-.hero__petal-upper {
-  z-index: 2;
-  --petal-index: 4;
-  left: 47.950%;
-  bottom: calc(266 / 1512 * 100cqi);
-  width: 11.905%;
-  aspect-ratio: 180 / 149;
-}
-
-.hero__petal-lower {
-  z-index: 3;
-  --petal-index: 1;
-  left: 32.011%;
-  bottom: calc(95 / 1512 * 100cqi);
-  width: 10.780%;
-  aspect-ratio: 163 / 133;
-}
-
-.hero__petal-large {
-  z-index: 4;
-  --petal-index: 0;
-  left: 2.315%;
-  bottom: calc(31 / 1512 * 100cqi);
-  width: 19.180%;
-  aspect-ratio: 290 / 240;
-}
-
 .hero__flower {
   z-index: 6;
   /* 955 / 1512 wide. Bottom sits 180px above the hand on the 1512 frame, behind the hand. */
@@ -235,15 +199,6 @@
   pointer-events: none;
 }
 
-.hero__petal-tiny {
-  z-index: 7;
-  --petal-index: 3;
-  left: 55.754%;
-  bottom: calc(68 / 1512 * 100cqi);
-  width: 6.151%;
-  aspect-ratio: 93 / 90;
-}
-
 .hero__hand {
   z-index: 8;
   left: 69.444%;
@@ -261,12 +216,6 @@
 .hero--play .hero__flower {
   clip-path: inset(100% 0 0 0);
   animation: hero-flower var(--motion-flower-duration) var(--motion-ease) var(--motion-flower-delay) both;
-}
-
-.hero--play .petal {
-  opacity: 0;
-  animation: hero-petal-in var(--motion-petal-duration) var(--motion-ease) both;
-  animation-delay: calc(var(--motion-petal-delay) + var(--petal-index, 0) * var(--motion-petal-stagger));
 }
 
 .hero--play .hero__eyebrow,
@@ -288,7 +237,6 @@
 }
 
 .hero--settled .hero__flower,
-.hero--settled .petal,
 .hero--settled .hero__hand,
 .hero--settled .hero__eyebrow,
 .hero--settled .hero__body {
@@ -327,16 +275,6 @@
   to {
     clip-path: inset(0 0 0 0);
     transform: translateY(0);
-  }
-}
-
-@keyframes hero-petal-in {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: var(--petal-opacity);
   }
 }
 
@@ -386,7 +324,6 @@
   }
 
   .hero--reduced .hero__flower,
-  .hero--reduced .petal,
   .hero--reduced .hero__hand,
   .hero--reduced .hero__eyebrow,
   .hero--reduced .hero__body,

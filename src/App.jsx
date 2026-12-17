@@ -11,17 +11,7 @@ function prefersReducedMotion() {
 export default function App() {
   const reduced = prefersReducedMotion()
   const [presence, setPresence] = useState(reduced ? 'shown' : 'held')
-  const [petals, setPetals] = useState([])
-
-  function releasePetals(next) {
-    const incoming = Array.isArray(next) ? next : [next]
-    setPetals((current) => {
-      const ids = new Set(current.map((petal) => petal.id))
-      const added = incoming.filter((petal) => petal.id && petal.src && !ids.has(petal.id))
-      if (!added.length) return current
-      return [...current, ...added]
-    })
-  }
+  const [petalsOn, setPetalsOn] = useState(false)
 
   return (
     <>
@@ -31,12 +21,12 @@ export default function App() {
         reduced={reduced}
         onArrive={() => setPresence('in')}
         onSkip={() => setPresence('shown')}
-        onReleasePetal={reduced ? undefined : releasePetals}
+        onReady={reduced ? undefined : () => setPetalsOn(true)}
       />
       <div className="page-canvas">
         <SelectedWork />
       </div>
-      {reduced ? null : <PetalLayer petals={petals} />}
+      {reduced ? null : <PetalLayer active={petalsOn} />}
     </>
   )
 }

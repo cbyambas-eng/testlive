@@ -12,60 +12,6 @@ function cssMs(name, fallback) {
   return raw.endsWith('ms') ? value : value * 1000
 }
 
-function rotationOf(node) {
-  const transform = getComputedStyle(node).transform
-  if (!transform || transform === 'none') return 0
-  const match = transform.match(/^matrix\(([^)]+)\)$/)
-  if (!match) return 0
-  const parts = match[1].split(',').map((part) => Number.parseFloat(part.trim()))
-  if (parts.length < 2 || parts.some((part) => !Number.isFinite(part))) return 0
-  const degrees = Math.atan2(parts[1], parts[0]) * (180 / Math.PI)
-  if (!Number.isFinite(degrees) || Math.abs(degrees) < 0.01) return 0
-  return degrees
-}
-
-function readPetal(node) {
-  const rect = node.getBoundingClientRect()
-  const image = node.querySelector('img')
-  return {
-    id: node.dataset.petal,
-    src: node.dataset.src || image?.currentSrc || image?.src || '',
-    x: rect.left,
-    y: rect.top,
-    width: rect.width,
-    height: rect.height,
-    rotation: rotationOf(node),
-  }
-}
-
-function Petal({ src, place, name, handedOff, onRelease }) {
-  const [hidden, setHidden] = useState(false)
-  const [gone, setGone] = useState(false)
-
-  if (hidden || gone || handedOff) return null
-
-  function onAnimationEnd(event) {
-    if (!onRelease) return
-    if (event.animationName !== 'hero-petal-in') return
-    if (event.target !== event.currentTarget) return
-    const petal = readPetal(event.currentTarget)
-    if (!petal.id || !petal.src || petal.width <= 0 || petal.height <= 0) return
-    onRelease(petal)
-    setGone(true)
-  }
-
-  return (
-    <div
-      className={`hero__art-item petal ${place}`}
-      data-petal={name}
-      data-src={src}
-      onAnimationEnd={onAnimationEnd}
-    >
-      <img src={src} alt="" onError={() => setHidden(true)} />
-    </div>
-  )
-}
-
 function HeroArt({ src, className }) {
   const [hidden, setHidden] = useState(false)
 
@@ -121,22 +67,21 @@ const diamonds = [
   { width: '13.757%', height: '20.729%', top: '24.829%', left: '-2.579%', phase: 1 },
 ]
 
-export default function Hero({ reduced = false, onArrive, onSkip, onReleasePetal }) {
+export default function Hero({ reduced = false, onArrive, onSkip, onReady }) {
   const [typed, setTyped] = useState(reduced ? TITLE : '')
   const [caret, setCaret] = useState(false)
   const [caretDone, setCaretDone] = useState(false)
   const [copyIn, setCopyIn] = useState(reduced)
   const [settled, setSettled] = useState(reduced)
-  const [handedOff, setHandedOff] = useState(false)
-  const slotRef = useRef(null)
   const onArriveRef = useRef(onArrive)
   const onSkipRef = useRef(onSkip)
-  const onReleaseRef = useRef(onReleasePetal)
+  const onReadyRef = useRef(onReady)
+  const readySent = useRef(false)
 
   useEffect(() => {
     onArriveRef.current = onArrive
     onSkipRef.current = onSkip
-    onReleaseRef.current = onReleasePetal
+    onReadyRef.current = onReady
   })
 
   useEffect(() => {
@@ -177,6 +122,10 @@ export default function Hero({ reduced = false, onArrive, onSkip, onReleasePetal
           later(tail, () => {
             stopped = true
             setSettled(true)
+            if (!readySent.current) {
+              readySent.current = true
+              onReadyRef.current?.()
+            }
           })
         })
       }
@@ -188,19 +137,15 @@ export default function Hero({ reduced = false, onArrive, onSkip, onReleasePetal
       if (stopped) return
       stopped = true
       timers.forEach((id) => window.clearTimeout(id))
-      const root = slotRef.current
-      if (root && onReleaseRef.current) {
-        const payload = [...root.querySelectorAll('[data-petal]')].map(readPetal).filter(
-          (petal) => petal.id && petal.src && petal.width > 0 && petal.height > 0,
-        )
-        if (payload.length) onReleaseRef.current(payload)
-      }
       setTyped(TITLE)
       setCaret(false)
       setCaretDone(false)
       setCopyIn(true)
       setSettled(true)
-      setHandedOff(true)
+      if (!readySent.current) {
+        readySent.current = true
+        onReadyRef.current?.()
+      }
       onSkipRef.current?.()
     }
 
@@ -229,7 +174,7 @@ export default function Hero({ reduced = false, onArrive, onSkip, onReleasePetal
   const copyClass = copyIn ? 'is-in' : ''
 
   return (
-    <div className="hero-slot" ref={slotRef}>
+    <div className="hero-slot">
       <div className="hero__wash" aria-hidden="true" />
       <div className="hero__noise" aria-hidden="true">
         <BackgroundEffects />
@@ -272,44 +217,9 @@ export default function Hero({ reduced = false, onArrive, onSkip, onReleasePetal
           </p>
         </div>
         <div className="hero__art">
-          <Petal
-            src={new URL('../assets/hero/petal-small.png', import.meta.url).href}
-            place="hero__petal-small"
-            name="petal-small"
-            handedOff={handedOff}
-            onRelease={reduced ? undefined : onReleasePetal}
-          />
-          <Petal
-            src={new URL('../assets/hero/petal-upper.png', import.meta.url).href}
-            place="hero__petal-upper"
-            name="petal-upper"
-            handedOff={handedOff}
-            onRelease={reduced ? undefined : onReleasePetal}
-          />
-          <Petal
-            src={new URL('../assets/hero/petal-lower.png', import.meta.url).href}
-            place="hero__petal-lower"
-            name="petal-lower"
-            handedOff={handedOff}
-            onRelease={reduced ? undefined : onReleasePetal}
-          />
-          <Petal
-            src={new URL('../assets/hero/petal-large.png', import.meta.url).href}
-            place="hero__petal-large"
-            name="petal-large"
-            handedOff={handedOff}
-            onRelease={reduced ? undefined : onReleasePetal}
-          />
           <div className="hero__art-item hero__flower">
             <StippleFlower />
           </div>
-          <Petal
-            src={new URL('../assets/hero/petal-tiny.png', import.meta.url).href}
-            place="hero__petal-tiny"
-            name="petal-tiny"
-            handedOff={handedOff}
-            onRelease={reduced ? undefined : onReleasePetal}
-          />
           <HeroArt
             src={new URL('../assets/hero/hand.png', import.meta.url).href}
             className="hero__hand"

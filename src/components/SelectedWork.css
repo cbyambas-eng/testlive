@@ -13,8 +13,7 @@
   pointer-events: none;
 }
 
-.selected-work__atmosphere .gradient-orb,
-.selected-work__atmosphere .background-effects {
+.selected-work__atmosphere .gradient-orb {
   z-index: 0;
 }
 

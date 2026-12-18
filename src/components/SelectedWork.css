@@ -1,7 +1,8 @@
 .selected-work {
   position: relative;
   overflow-x: clip;
-  padding: var(--space-7) var(--space-6);
+  /* The makers band supplies the gap under the last case study. */
+  padding: var(--space-7) var(--space-6) 0;
 }
 
 .selected-work__atmosphere {

@@ -18,6 +18,9 @@
   --color-case-button-border: #e8e8e8;
   --color-case-button-text: #f1f1f1;
   --color-work-rule: #373737;
+  --color-makers-copy: #c2c2c2;
+  --color-makers-pill: #4d3f3f;
+  --color-makers-pill-text: #e0e0e0;
 
   --font-display: 'Vidaloka', serif;
   --font-body: 'Raleway', sans-serif;
@@ -44,6 +47,14 @@
   --text-logo: 18px;
   --text-body: 18px;
   --text-meta: 20px;
+  --text-company-name: 20px;
+  --text-makers: 28px;
+  --measure-makers: 826px;
+  /* Hand-and-flower stage from the makers frame. */
+  --makers-art-width: 272px;
+  --makers-art-height: 542px;
+  --makers-logo-width: 193px;
+  --makers-logo-height: 118px;
 
   --space-1: 8px;
   --space-2: 12px;
@@ -53,6 +64,8 @@
   --space-6: 48px;
   --space-7: 96px;
   --space-64: 64px;
+  /* Gap between the makers status pills. */
+  --space-makers-pills: 15px;
   --space-case-gap: 240px;
 
   --measure-work: 1343px;

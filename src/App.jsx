@@ -3,6 +3,7 @@ import { BackgroundEffects } from './components/BackgroundEffects.jsx'
 import DesignPhilosophy from './components/DesignPhilosophy.jsx'
 import Header from './components/Header.jsx'
 import Hero from './components/Hero.jsx'
+import MakersFriends from './components/MakersFriends.jsx'
 import PetalLayer from './components/PetalLayer.jsx'
 import SelectedWork from './components/SelectedWork.jsx'
 import SmoothScroll from './components/SmoothScroll.jsx'
@@ -34,6 +35,7 @@ export default function App() {
           </div>
           <DesignPhilosophy />
           <SelectedWork />
+          <MakersFriends />
         </div>
         {reduced ? null : <PetalLayer active={petalsOn} />}
       </div>

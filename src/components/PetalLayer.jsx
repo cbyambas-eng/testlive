@@ -84,22 +84,17 @@ function pickImage(lastImage, avoid) {
   return index
 }
 
-function landingX(width) {
-  const page = document.querySelector('.page')
-  const pageLeft = page ? page.getBoundingClientRect().left : 0
-  const copy = document.querySelector('.project-card__copy')
-  const card = document.querySelector('.project-card')
-  const spread = (Math.random() * 0.92 + 0.04) * window.innerWidth - width / 2
-  if (!copy || !card) return spread
-  const copyBox = copy.getBoundingClientRect()
-  const cardBox = card.getBoundingClientRect()
-  if (copyBox.width > cardBox.width * 0.7) return spread
-  const sway = tokenNumber('--petal-sway-max', 40)
-  const gap = tokenNumber('--space-3', 16)
-  const left = copyBox.right - pageLeft + sway + gap
-  const right = cardBox.right - pageLeft - width * 0.15
-  if (right - left < gap) return spread
-  return left + Math.random() * (right - left)
+function leftEdgeX(width) {
+  const visible = Math.min(width, tokenNumber('--space-6', 48))
+  const minLeft = visible - width
+  return minLeft + Math.random() * -minLeft
+}
+
+function rightEdgeX(width) {
+  const visible = Math.min(width, tokenNumber('--space-6', 48))
+  const minLeft = window.innerWidth - width
+  const maxLeft = window.innerWidth - visible
+  return minLeft + Math.random() * (maxLeft - minLeft)
 }
 
 function motion(width, height, progress) {
@@ -115,9 +110,8 @@ function motion(width, height, progress) {
   const x = source.x + source.width * (0.08 + Math.random() * 0.78) - width / 2
   const y = source.y + source.height * (0.34 + Math.random() * 0.4) - height / 2
   const distance = Math.max(window.innerHeight * 0.85, source.pageHeight - y)
-  const span = tokenNumber('--petal-gather-span', 0.22)
-  const gatherX = Math.random() * window.innerWidth * span - width * 0.35
-  const endX = landingX(width)
+  const gatherX = leftEdgeX(width)
+  const endX = rightEdgeX(width)
   const duration = fall * (distance / window.innerHeight)
   const exit = Math.max(160, source.height * 0.46)
   const fade = Math.max(0.7, duration * (exit / distance))

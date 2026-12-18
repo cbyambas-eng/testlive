@@ -110,16 +110,17 @@
 @keyframes petal-layer-sweep {
   from {
     transform: translate3d(0, 0, 0);
+    animation-timing-function: var(--motion-petal-approach);
   }
 
-  /* 18% matches --petal-gather-at. Petals meet on the left as selected work begins. */
-  18% {
+  /* 32% matches --petal-gather-at. The left edge, after the selected-work header. */
+  32% {
     transform: translate3d(var(--petal-gather-x), 0, 0);
     animation-timing-function: var(--motion-petal-sweep);
   }
 
-  /* 22% matches --petal-sweep-at. They sit on the right, clear of the case-study text. */
-  22% {
+  /* 78% matches --petal-sweep-at. The right edge, after the breeze has carried them across. */
+  78% {
     transform: translate3d(var(--petal-drift), 0, 0);
   }
 

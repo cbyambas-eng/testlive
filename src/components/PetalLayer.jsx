@@ -84,6 +84,19 @@ function pickImage(lastImage, avoid) {
   return index
 }
 
+function leftEdgeX(width) {
+  const visible = Math.min(width, tokenNumber('--space-6', 48))
+  const minLeft = visible - width
+  return minLeft + Math.random() * -minLeft
+}
+
+function rightEdgeX(width) {
+  const visible = Math.min(width, tokenNumber('--space-6', 48))
+  const minLeft = window.innerWidth - width
+  const maxLeft = window.innerWidth - visible
+  return minLeft + Math.random() * (maxLeft - minLeft)
+}
+
 function motion(width, height, progress) {
   const source = rose()
   const fall = randomBetween('--petal-fall-min', '--petal-fall-max', 8, 12)
@@ -97,10 +110,8 @@ function motion(width, height, progress) {
   const x = source.x + source.width * (0.08 + Math.random() * 0.78) - width / 2
   const y = source.y + source.height * (0.34 + Math.random() * 0.4) - height / 2
   const distance = Math.max(window.innerHeight * 0.85, source.pageHeight - y)
-  const gatherAt = tokenNumber('--petal-gather-at', 0.28)
-  const span = tokenNumber('--petal-gather-span', 0.22)
-  const gatherX = Math.random() * window.innerWidth * span - width * 0.35
-  const endX = (Math.random() * 0.92 + 0.04) * window.innerWidth - width / 2
+  const gatherX = leftEdgeX(width)
+  const endX = rightEdgeX(width)
   const duration = fall * (distance / window.innerHeight)
   const exit = Math.max(160, source.height * 0.46)
   const fade = Math.max(0.7, duration * (exit / distance))
@@ -113,7 +124,6 @@ function motion(width, height, progress) {
     height,
     drift: endX - x,
     gatherX: gatherX - x,
-    gatherY: distance * gatherAt,
     distance,
     duration,
     fallDelay: -duration * progress,
@@ -261,7 +271,6 @@ export default function PetalLayer({ active }) {
                   '--petal-y': `${petal.y}px`,
                   '--petal-drift': `${petal.drift}px`,
                   '--petal-gather-x': `${petal.gatherX}px`,
-                  '--petal-gather-y': `${petal.gatherY}px`,
                   '--petal-width': `${petal.width}px`,
                   '--petal-height': `${petal.height}px`,
                   '--petal-distance': `${petal.distance}px`,
@@ -280,11 +289,13 @@ export default function PetalLayer({ active }) {
                   '--petal-rock-delay': `${petal.rockDelay}s`,
                 }}
               >
-                <div className="petal-layer__fade">
-                  <div className="petal-layer__sway">
-                    <div className="petal-layer__drift">
-                      <div className="petal-layer__rock">
-                        <img src={art.src} alt="" draggable="false" />
+                <div className="petal-layer__sweep">
+                  <div className="petal-layer__fade">
+                    <div className="petal-layer__sway">
+                      <div className="petal-layer__drift">
+                        <div className="petal-layer__rock">
+                          <img src={art.src} alt="" draggable="false" />
+                        </div>
                       </div>
                     </div>
                   </div>

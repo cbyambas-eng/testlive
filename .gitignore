@@ -12,9 +12,6 @@ dist
 dist-ssr
 *.local
 
-# Large media served by the published app, outside the source upload.
-public/__cursor/assets/
-
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

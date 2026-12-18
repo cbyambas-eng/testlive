@@ -25,6 +25,7 @@ uniform float uIntensity;
 uniform vec2 uWindow;
 uniform float uThickness;
 uniform float uGlow;
+uniform float uSpill;
 out vec4 outColor;
 
 float roundedBox(vec2 p, vec2 b, float r) {
@@ -59,8 +60,8 @@ void main() {
   float back = lobe(position, uSpot + 0.5);
   float streak = key + back * 0.45;
   float width = max(uThickness * uPx * mix(1.0, max(key, back), 0.6), 0.35);
-  float band = smoothstep(-width - 0.6, -width + 0.6, d) * (1.0 - smoothstep(-0.6, 0.6, d));
-  float hair = smoothstep(-uPx - 0.6, -uPx + 0.6, d) * (1.0 - smoothstep(-0.6, 0.6, d));
+  float band = smoothstep(-width - 0.6, -width + 0.6, d) * (1.0 - smoothstep(uSpill - 0.6, uSpill + 0.6, d));
+  float hair = smoothstep(-uPx - 0.6, -uPx + 0.6, d) * (1.0 - smoothstep(uSpill - 0.6, uSpill + 0.6, d));
   float inside = 1.0 - smoothstep(-0.6, 0.6, d);
   vec2 pool = (p - uEntry) / (uHalf.y * vec2(1.6, 1.1));
   float glow = streak * 0.2 * exp(-abs(d + width * 0.5) / (5.0 * uPx)) + inside * 0.08 * exp(-dot(pool, pool));
@@ -81,7 +82,8 @@ const UNIFORMS = [
   'uIntensity',
   'uWindow',
   'uThickness',
-  'uGlow'
+  'uGlow',
+  'uSpill'
 ];
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
@@ -183,6 +185,7 @@ const SpecularButton = ({
   thickness = 1.2,
   glow = 1,
   speed = 0.35,
+  spill = 0,
   followMouse = true,
   proximity = 250,
   autoAnimate = false,
@@ -211,6 +214,7 @@ const SpecularButton = ({
     shineFade: Math.max(0, shineFade),
     thickness: Math.max(0, thickness),
     glow: Math.max(0, glow),
+    spill: Math.max(0, spill),
     speed,
     followMouse,
     proximity: Math.max(1, proximity),
@@ -327,6 +331,7 @@ const SpecularButton = ({
       gl.uniform2f(uniforms.uWindow, s.shineSize / 360 + state.press * 0.06, s.shineFade / 360 + 0.0001);
       gl.uniform1f(uniforms.uThickness, s.thickness);
       gl.uniform1f(uniforms.uGlow, s.glow);
+      gl.uniform1f(uniforms.uSpill, s.spill * view.ratio);
       gl.bindVertexArray(vao);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       gl.bindVertexArray(null);

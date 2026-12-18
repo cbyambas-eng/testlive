@@ -68,6 +68,21 @@ const projects = [
   },
 ]
 
+const diamonds = [
+  { width: 'calc(338 / 1512 * 100cqi)', height: 'calc(296 / 1512 * 100cqi)', top: '-4%', left: '72%', phase: 2 },
+  { width: 'calc(208 / 1512 * 100cqi)', height: 'calc(182 / 1512 * 100cqi)', top: '7%', left: '-6%', phase: 5 },
+  { width: 'calc(136 / 1512 * 100cqi)', height: 'calc(119 / 1512 * 100cqi)', top: '14%', left: '86%', phase: 1 },
+  { width: 'calc(146 / 1512 * 100cqi)', height: 'calc(128 / 1512 * 100cqi)', top: '24%', left: '-4%', phase: 8 },
+  { width: 'calc(208 / 1512 * 100cqi)', height: 'calc(182 / 1512 * 100cqi)', top: '33%', left: '78%', phase: 3 },
+  { width: 'calc(114 / 1512 * 100cqi)', height: 'calc(100 / 1512 * 100cqi)', top: '41%', left: '4%', phase: 6 },
+  { width: 'calc(338 / 1512 * 100cqi)', height: 'calc(296 / 1512 * 100cqi)', top: '50%', left: '-8%', phase: 0 },
+  { width: 'calc(136 / 1512 * 100cqi)', height: 'calc(119 / 1512 * 100cqi)', top: '59%', left: '84%', phase: 4 },
+  { width: 'calc(208 / 1512 * 100cqi)', height: 'calc(182 / 1512 * 100cqi)', top: '68%', left: '-3%', phase: 7 },
+  { width: 'calc(146 / 1512 * 100cqi)', height: 'calc(128 / 1512 * 100cqi)', top: '77%', left: '76%', phase: 2 },
+  { width: 'calc(114 / 1512 * 100cqi)', height: 'calc(100 / 1512 * 100cqi)', top: '86%', left: '6%', phase: 9 },
+  { width: 'calc(208 / 1512 * 100cqi)', height: 'calc(182 / 1512 * 100cqi)', top: '94%', left: '70%', phase: 5 },
+]
+
 export default function SelectedWork() {
   const heading = useReveal()
 
@@ -79,9 +94,9 @@ export default function SelectedWork() {
       aria-labelledby="selected-work-title"
     >
       <div className="selected-work__atmosphere" aria-hidden="true">
-        <DiamondGlow width="calc(338 / 1512 * 100cqi)" height="calc(296 / 1512 * 100cqi)" top="-6%" left="74%" phase={2} twinkle />
-        <DiamondGlow width="calc(208 / 1512 * 100cqi)" height="calc(182 / 1512 * 100cqi)" top="58%" left="-3%" phase={6} twinkle />
-        <DiamondGlow width="calc(136 / 1512 * 100cqi)" height="calc(119 / 1512 * 100cqi)" top="36%" left="86%" phase={4} twinkle />
+        {diamonds.map((diamond) => (
+          <DiamondGlow key={`${diamond.top}-${diamond.left}`} {...diamond} twinkle />
+        ))}
       </div>
       <div className="selected-work__inner">
         <div ref={heading.ref} className={`selected-work__heading ${heading.className}`}>

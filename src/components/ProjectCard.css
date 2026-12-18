@@ -129,6 +129,10 @@
   background: transparent;
 }
 
+.project-card__shine .specular-button__light {
+  z-index: 3;
+}
+
 .project-card__shine .specular-button__label {
   position: absolute;
   inset: 0;

@@ -142,7 +142,7 @@ export default function ProjectCard({
         <SpecularButton
           href={caseStudyHref}
           className="project-card__shine"
-          radius={0}
+          radius={6}
           size="sm"
           tone="dark"
           textColor={buttonColors.text || undefined}
@@ -150,6 +150,7 @@ export default function ProjectCard({
           baseColor={buttonColors.line || undefined}
           thickness={1}
           glow={0.6}
+          spill={3}
           idleIntensity={0.35}
           shineSize={10}
           shineFade={34}

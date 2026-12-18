@@ -148,13 +148,14 @@ export default function ProjectCard({
           textColor={buttonColors.text || undefined}
           lineColor={buttonColors.line || undefined}
           baseColor={buttonColors.line || undefined}
-          thickness={1}
-          glow={0.6}
-          spill={3}
-          idleIntensity={0.35}
-          shineSize={10}
-          shineFade={34}
-          proximity={160}
+          thickness={1.5}
+          glow={0.5}
+          spill={1}
+          baseOpacity={0}
+          idleIntensity={0}
+          shineSize={3}
+          shineFade={9}
+          proximity={140}
           aria-label={`Read the ${mediaLabel} case study`}
         >
           <div className="project-card__zoom">

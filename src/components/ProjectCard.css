@@ -100,6 +100,8 @@
   flex: 1 1 auto;
   min-width: 0;
   aspect-ratio: var(--ratio-case-media);
+  --shine-gap: 2px;
+  border-radius: var(--radius-button);
   box-shadow: var(--shadow-case-media);
   opacity: 0;
   transform: translateY(var(--motion-card-frame-rise)) scale(var(--motion-card-frame-scale));
@@ -115,11 +117,11 @@
 
 .project-card__shine.specular-button {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  inset: calc(-1 * var(--shine-gap));
+  width: auto;
+  height: auto;
   padding: 0;
-  border-radius: 0;
+  border-radius: var(--radius-button);
   background: transparent;
   font-weight: 400;
   letter-spacing: normal;
@@ -135,15 +137,19 @@
 
 .project-card__shine .specular-button__label {
   position: absolute;
-  inset: 0;
+  inset: var(--shine-gap);
   display: block;
+}
+
+.project-card__shine.specular-button:active:not(:disabled):not([aria-disabled='true']) {
+  transform: scale(var(--motion-card-press-scale));
 }
 
 .project-card__zoom {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  transition: transform var(--motion-card-hover-duration) var(--motion-reveal-ease);
+  border-radius: var(--radius-button);
 }
 
 .project-card__video {
@@ -160,8 +166,9 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .project-card.is-started:hover .project-card__zoom {
+  .project-card.is-started .project-card__media:hover .project-card__video {
     transform: scale(var(--motion-card-hover-scale));
+    transition-duration: var(--motion-card-hover-duration);
   }
 
   .project-card.is-started:hover .project-card__arrow {
@@ -176,7 +183,7 @@
   .project-card__line,
   .project-card__title strong,
   .project-card__arrow,
-  .project-card.is-started:hover .project-card__zoom,
+  .project-card.is-started .project-card__media:hover .project-card__video,
   .project-card.is-started:hover .project-card__arrow,
   .project-card__shine.specular-button:active {
     opacity: 1;

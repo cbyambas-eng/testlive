@@ -108,6 +108,7 @@
   --motion-card-play-delay: 900ms;
   --motion-card-hover-duration: 0.9s;
   --motion-card-hover-scale: 1.02;
+  --motion-card-press-scale: 0.99;
   --motion-card-arrow: 4px;
 
   /* Falling petals. Counts, motion, and size all live here. */

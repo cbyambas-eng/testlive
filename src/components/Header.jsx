@@ -156,14 +156,20 @@ export default function Header({ presence = 'shown' }) {
           >
             <a
               className="header__link"
-              href="https://www.linkedin.com/"
+              href="https://www.linkedin.com/in/chuka-byambasuren-98b98a74/"
               target="_blank"
               rel="noreferrer"
               onClick={() => setOpen(false)}
             >
               linkedin
             </a>
-            <a className="header__link" href="#resume" onClick={() => setOpen(false)}>
+            <a
+              className="header__link"
+              href="https://chuka.design/assests/Resume/Chuka-Byambasuren-2026.pdf"
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => setOpen(false)}
+            >
               resume
             </a>
           </div>

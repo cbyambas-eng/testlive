@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { DiamondGlow } from './BackgroundEffects.jsx'
-import ComingSoon from './ComingSoon.jsx'
 import ProjectCard from './ProjectCard.jsx'
 import { useReveal } from './Reveal.jsx'
 import ViewToggle from './ViewToggle.jsx'
@@ -142,7 +141,6 @@ export default function SelectedWork() {
             <ProjectCard key={project.caseStudyHref} {...project} />
           ))}
         </div>
-        <ComingSoon />
       </div>
     </section>
   )

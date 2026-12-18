@@ -1,0 +1,152 @@
+.makers {
+  position: relative;
+  z-index: 4;
+  padding: var(--space-6) var(--space-6) var(--space-7);
+}
+
+.makers__row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-7);
+  /* 272 art + 96 gap + 826 copy, the makers row on the 1512 frame. */
+  width: min(1194px, 100%);
+  margin-inline: auto;
+}
+
+.makers__art {
+  position: relative;
+  flex: none;
+  width: min(var(--makers-art-width), 100%);
+  aspect-ratio: 272 / 542;
+}
+
+.makers__slot {
+  position: absolute;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.makers__slot img {
+  position: absolute;
+  display: block;
+  max-width: none;
+}
+
+/* Crops from the makers frame, as percentages of each slot. */
+.makers__slot--leaf {
+  left: 43.382%;
+  top: 23.801%;
+  width: 56.618%;
+  height: 43.727%;
+}
+
+.makers__slot--leaf img {
+  width: 584.42%;
+  height: 228.92%;
+  left: -328.01%;
+  top: -128.92%;
+}
+
+.makers__slot--bloom {
+  left: 1.471%;
+  top: 0;
+  width: 67.279%;
+  height: 65.867%;
+}
+
+.makers__slot--bloom img {
+  width: 584.42%;
+  height: 180.82%;
+  left: -154.73%;
+  top: -59.19%;
+}
+
+.makers__slot--hand {
+  left: 0;
+  top: 45.756%;
+  width: 95.956%;
+  height: 54.244%;
+}
+
+.makers__slot--hand img {
+  width: 375.49%;
+  height: 292.05%;
+  left: -13.23%;
+  top: -167.69%;
+}
+
+.makers__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-6);
+  flex: 1 1 var(--measure-makers);
+  width: min(var(--measure-makers), 100%);
+  max-width: var(--measure-makers);
+}
+
+.makers__title {
+  font-weight: 400;
+  line-height: 0;
+}
+
+.makers__logo {
+  display: block;
+  width: var(--makers-logo-width);
+  height: var(--makers-logo-height);
+}
+
+.makers__body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--text-makers);
+  line-height: normal;
+  color: var(--color-makers-copy);
+}
+
+.makers__tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-makers-pills);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.makers__tag {
+  background: var(--color-panel-maroon);
+  border-radius: var(--radius-button);
+  padding: var(--space-1) var(--space-3);
+  font-family: var(--font-body);
+  font-size: var(--text-nav);
+  font-weight: 400;
+  line-height: normal;
+  color: var(--color-makers-pill-text);
+  text-transform: uppercase;
+}
+
+@media (max-width: 560px) {
+  .makers__logo {
+    width: min(var(--makers-logo-width), 100%);
+    height: auto;
+    aspect-ratio: 193 / 118;
+  }
+
+  .makers__body {
+    font-size: clamp(var(--text-company-name), 6vw, var(--text-makers));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .makers__title,
+  .makers__body,
+  .makers__tags {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    animation: none;
+  }
+}

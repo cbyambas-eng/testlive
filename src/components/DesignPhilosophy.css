@@ -46,10 +46,10 @@
 .philosophy__copy {
   position: absolute;
   z-index: 2;
-  /* Text block: left 726, top 237, 700 wide. 45px below the flower's top. */
-  left: calc(726 / 1512 * 100%);
+  /* Text column from the updated frame: left 769, 566 wide. */
+  left: calc(769 / 1512 * 100%);
   top: calc(237 / 1512 * 100cqi);
-  width: calc(700 / 1512 * 100%);
+  width: calc(566 / 1512 * 100%);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -57,16 +57,9 @@
   color: var(--color-text-primary);
 }
 
-.philosophy__kicker {
-  font-family: var(--font-body);
-  font-weight: 400;
-  font-size: calc(var(--text-philosophy-kicker) * (100cqi / 1512px));
-  line-height: calc(var(--leading-philosophy-kicker) * (100cqi / 1512px));
-  text-transform: uppercase;
-}
-
 .philosophy__line {
-  font-family: var(--font-display);
+  margin: 0;
+  font-family: var(--font-body);
   font-weight: 400;
   font-size: calc(var(--text-philosophy) * (100cqi / 1512px));
   line-height: calc(var(--leading-philosophy) * (100cqi / 1512px));
@@ -102,24 +95,14 @@
     width: min(520px, 100%);
   }
 
-  .philosophy__kicker {
-    font-size: var(--text-philosophy-kicker);
-    line-height: var(--leading-philosophy-kicker);
-  }
-
   .philosophy__line {
     font-size: var(--text-philosophy);
     line-height: var(--leading-philosophy);
   }
 }
 
-/* Floors keep the kicker and the two statements readable once the column is narrow. */
+/* Floors keep the two statements readable once the column is narrow. */
 @media (max-width: 760px) {
-  .philosophy__kicker {
-    font-size: clamp(16px, 4.4vw, var(--text-philosophy-kicker));
-    line-height: clamp(22px, 5.8vw, var(--leading-philosophy-kicker));
-  }
-
   .philosophy__line {
     font-size: clamp(22px, 6vw, var(--text-philosophy));
     line-height: clamp(28px, 7.4vw, var(--leading-philosophy));
@@ -127,7 +110,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .philosophy__kicker,
   .philosophy__line {
     opacity: 1;
     filter: none;

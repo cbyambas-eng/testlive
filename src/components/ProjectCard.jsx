@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import Button from './Button.jsx'
+import SpecularButton from './SpecularButton.jsx'
 import './ProjectCard.css'
 
 function readToken(name) {
@@ -138,19 +139,36 @@ export default function ProjectCard({
         </div>
       </div>
       <div className="project-card__media">
-        <div className="project-card__zoom">
-          <video
-            ref={videoRef}
-            className="project-card__video"
-            src={mediaSrc}
-            poster={posterSrc}
-            preload="none"
-            loop
-            muted
-            playsInline
-            aria-label={mediaLabel}
-          />
-        </div>
+        <SpecularButton
+          href={caseStudyHref}
+          className="project-card__shine"
+          radius={0}
+          size="sm"
+          tone="dark"
+          textColor={buttonColors.text || undefined}
+          lineColor={buttonColors.line || undefined}
+          baseColor={buttonColors.line || undefined}
+          thickness={1}
+          glow={0.6}
+          idleIntensity={0.35}
+          shineSize={10}
+          shineFade={34}
+          proximity={160}
+          aria-label={`Read the ${mediaLabel} case study`}
+        >
+          <div className="project-card__zoom">
+            <video
+              ref={videoRef}
+              className="project-card__video"
+              src={mediaSrc}
+              poster={posterSrc}
+              preload="none"
+              loop
+              muted
+              playsInline
+            />
+          </div>
+        </SpecularButton>
       </div>
     </article>
   )

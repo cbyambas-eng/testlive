@@ -17,7 +17,7 @@
   /* Open case study card: outline button, no panel fill behind the reel. */
   --color-case-button-border: #e8e8e8;
   --color-case-button-text: #f1f1f1;
-  --color-work-rule: #8f8181;
+  --color-work-rule: #373737;
 
   --font-display: 'Vidaloka', serif;
   --font-body: 'Raleway', sans-serif;
@@ -30,15 +30,13 @@
   --tracking-hero-eyebrow: 0.02em;
   --tracking-hero: 0.01em;
   --tracking-hero-body: 0.02em;
-  --measure-hero-body: 582px;
-  --text-philosophy-kicker: 24px;
-  --leading-philosophy-kicker: 28px;
-  --text-philosophy: 36px;
-  --leading-philosophy: 44px;
+  --measure-hero-body: 634px;
+  --text-philosophy: 32px;
+  --leading-philosophy: 48px;
   --tracking-philosophy: 0.02em;
-  --measure-philosophy: 700px;
+  --measure-philosophy: 566px;
   --text-page-title: 64px;
-  --text-work-title: 48px;
+  --text-work-title: 42px;
   --text-case-title: 32px;
   --leading-case-title: 42px;
   --text-project-title: 36px;
@@ -58,9 +56,12 @@
   --space-case-gap: 240px;
 
   --measure-work: 1343px;
-  --measure-work-title: 752px;
+  --measure-work-title: 551px;
+  /* Horizontal padding inside the selected-work title rule. */
+  --space-work-inline: 10px;
   --measure-case-copy: 409px;
   --size-dot: 4px;
+  --size-mark: 23px;
   /* Current card reel is 868×541. The ratio stays here so the component does not hard-code that frame. */
   --ratio-case-media: 868 / 541;
   --shadow-case-media: 4px 4px 8px rgba(255, 255, 255, 0.25);

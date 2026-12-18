@@ -154,9 +154,6 @@ export default function Header({ presence = 'shown' }) {
             id={menuId}
             className={open ? 'header__links header__links--open' : 'header__links'}
           >
-            <a className="header__link" href="#about" onClick={() => setOpen(false)}>
-              about
-            </a>
             <a
               className="header__link"
               href="https://www.linkedin.com/"
@@ -177,7 +174,7 @@ export default function Header({ presence = 'shown' }) {
             lineColor={buttonColor}
             baseColor={buttonColor}
           >
-            contact
+            email
           </Button>
           <button
             className="header__menu"

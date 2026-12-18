@@ -217,7 +217,7 @@ export default function Hero({ reduced = false, onArrive, onSkip, onReady }) {
             previously sr. product designer at{' '}
             <a className="hero__link" href="#wells-fargo">Wells Fargo</a>
             {' '}
-            and before that at VMware. when i{'\u2019'}m OOO, catch me making things.
+            & before that at VMware. when i{'\u2019'}m OOO, catch me making things.
           </p>
         </div>
         <div className="hero__art">

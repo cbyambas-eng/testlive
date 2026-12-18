@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
 import petal01 from '../assets/petals/petal-01.png'
 import petal02 from '../assets/petals/petal-02.png'
 import petal03 from '../assets/petals/petal-03.png'
@@ -97,6 +97,49 @@ function rightEdgeX(width) {
   return minLeft + Math.random() * (maxLeft - minLeft)
 }
 
+function sweepCss(holdPct, arrivePct) {
+  return `@keyframes petal-layer-sweep {
+  from {
+    transform: translate3d(0, 0, 0);
+    animation-timing-function: var(--motion-petal-approach);
+  }
+  ${holdPct}% {
+    transform: translate3d(var(--petal-hold-x), 0, 0);
+    animation-timing-function: var(--motion-petal-sweep);
+  }
+  ${arrivePct}% {
+    transform: translate3d(var(--petal-drift), 0, 0);
+  }
+  to {
+    transform: translate3d(var(--petal-drift), 0, 0);
+  }
+}`
+}
+
+function sweepStops() {
+  const page = document.querySelector('.page')
+  const makers = document.getElementById('makers')
+  const flower = document.querySelector('.hero__flower')
+  const pageBox = page ? page.getBoundingClientRect() : { top: 0 }
+  const pageHeight = page ? page.scrollHeight : window.innerHeight
+  const flowerBox = flower ? flower.getBoundingClientRect() : null
+  const release = flowerBox
+    ? flowerBox.top - pageBox.top + flowerBox.height * 0.55
+    : window.innerHeight * 0.42
+  const distance = Math.max(window.innerHeight, pageHeight - release)
+  let hold = tokenNumber('--petal-hold-at', 0.74)
+  let arrive = tokenNumber('--petal-sweep-at', 0.88)
+  if (makers) {
+    const box = makers.getBoundingClientRect()
+    hold = (box.top - pageBox.top - release) / distance
+    arrive = (box.bottom - pageBox.top - release) / distance
+  }
+  const holdPct = Math.round(Math.min(0.86, Math.max(0.35, hold)) * 100)
+  let arrivePct = Math.round(Math.min(0.98, Math.max(0.5, arrive)) * 100)
+  if (arrivePct <= holdPct) arrivePct = Math.min(98, holdPct + 8)
+  return sweepCss(holdPct, arrivePct)
+}
+
 function motion(width, height, progress) {
   const source = rose()
   const fall = randomBetween('--petal-fall-min', '--petal-fall-max', 8, 12)
@@ -110,8 +153,8 @@ function motion(width, height, progress) {
   const x = source.x + source.width * (0.08 + Math.random() * 0.78) - width / 2
   const y = source.y + source.height * (0.34 + Math.random() * 0.4) - height / 2
   const distance = Math.max(window.innerHeight * 0.85, source.pageHeight - y)
-  const gatherX = leftEdgeX(width)
-  const endX = rightEdgeX(width)
+  const rightX = rightEdgeX(width)
+  const leftX = leftEdgeX(width)
   const duration = fall * (distance / window.innerHeight)
   const exit = Math.max(160, source.height * 0.46)
   const fade = Math.max(0.7, duration * (exit / distance))
@@ -122,8 +165,8 @@ function motion(width, height, progress) {
     fade,
     width,
     height,
-    drift: endX - x,
-    gatherX: gatherX - x,
+    holdX: rightX - x,
+    drift: leftX - x,
     distance,
     duration,
     fallDelay: -duration * progress,
@@ -207,6 +250,27 @@ export default function PetalLayer({ active }) {
     return () => document.removeEventListener('visibilitychange', onChange)
   }, [])
 
+  useLayoutEffect(() => {
+    if (!active) return undefined
+    const style = document.createElement('style')
+    style.id = 'petal-sweep-stops'
+    const write = () => {
+      const next = sweepStops()
+      if (style.textContent !== next) style.textContent = next
+    }
+    write()
+    document.head.appendChild(style)
+    const page = document.querySelector('.page')
+    const observer = new ResizeObserver(write)
+    if (page) observer.observe(page)
+    window.addEventListener('resize', write)
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('resize', write)
+      style.remove()
+    }
+  }, [active])
+
   useEffect(() => {
     if (!active) return undefined
     const onResize = () => {
@@ -270,7 +334,7 @@ export default function PetalLayer({ active }) {
                   '--petal-x': `${petal.x}px`,
                   '--petal-y': `${petal.y}px`,
                   '--petal-drift': `${petal.drift}px`,
-                  '--petal-gather-x': `${petal.gatherX}px`,
+                  '--petal-hold-x': `${petal.holdX}px`,
                   '--petal-width': `${petal.width}px`,
                   '--petal-height': `${petal.height}px`,
                   '--petal-distance': `${petal.distance}px`,

@@ -131,11 +131,10 @@
   --petal-count: 32;
   --petal-count-narrow: 22;
   --petal-narrow: 760px;
-  /* 0.32 matches the 32% stop. Petals reach the left edge after the selected-work header. */
-  --petal-gather-at: 0.32;
-  /* 0.78 matches the 78% stop. A long breeze has carried them to the right edge. */
-  --petal-sweep-at: 0.78;
-  /* Slow into the left edge, then a breeze that catches and settles. The fall stays linear. */
+  /* Fallback stops when the makers section is not on the page. Live stops follow that section. */
+  --petal-hold-at: 0.74;
+  --petal-sweep-at: 0.88;
+  /* Drift along the right side, then a breeze that catches and settles on the left. The fall stays linear. */
   --motion-petal-approach: cubic-bezier(0.2, 0.55, 0.25, 1);
   --motion-petal-sweep: cubic-bezier(0.4, 0.02, 0.28, 1);
   --petal-fall-min: 8s;

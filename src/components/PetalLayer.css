@@ -38,6 +38,7 @@
   animation-fill-mode: forwards;
 }
 
+/* Keyframes for petal-layer-sweep are written by PetalLayer so the turn follows the makers section. */
 .petal-layer__sweep {
   animation-name: petal-layer-sweep;
   animation-duration: var(--petal-duration);
@@ -104,28 +105,6 @@
 
   to {
     transform: translate3d(0, var(--petal-distance), 0);
-  }
-}
-
-@keyframes petal-layer-sweep {
-  from {
-    transform: translate3d(0, 0, 0);
-    animation-timing-function: var(--motion-petal-approach);
-  }
-
-  /* 32% matches --petal-gather-at. The left edge, after the selected-work header. */
-  32% {
-    transform: translate3d(var(--petal-gather-x), 0, 0);
-    animation-timing-function: var(--motion-petal-sweep);
-  }
-
-  /* 78% matches --petal-sweep-at. The right edge, after the breeze has carried them across. */
-  78% {
-    transform: translate3d(var(--petal-drift), 0, 0);
-  }
-
-  to {
-    transform: translate3d(var(--petal-drift), 0, 0);
   }
 }
 

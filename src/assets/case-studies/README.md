@@ -1,9 +1,9 @@
 # Case study media
 
-Selected Work expects these files in this folder. They are not included here.
+Selected Work plays these files. Each video fills the case study frame, and the matching jpg is the still shown before playback and when motion is reduced.
 
-- wells-fargo-developer-portal.png
-- vmware-erm.png
-- vmware-page-composer.mp4
-- mapscorps.png
-- fantasy-football-predictor.mp4
+- wells-fargo-developer-portal.mp4 / .jpg
+- vmware-page-composer.mp4 / .jpg
+- vmware-employee-requested-move.mp4 / .jpg
+- fantasy-football-predictor.mp4 / .jpg
+- mapscorps.mp4 / .jpg

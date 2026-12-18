@@ -77,6 +77,7 @@
 }
 
 .philosophy__line {
+  margin: 0;
   font-family: var(--font-body);
   font-weight: 400;
   font-size: calc(var(--text-philosophy) * (100cqi / 1512px));

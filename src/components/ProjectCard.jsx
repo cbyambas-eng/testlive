@@ -1,160 +1,176 @@
 import { useEffect, useRef, useState } from 'react'
 import Button from './Button.jsx'
-import { useReveal } from './Reveal.jsx'
+import SpecularButton from './SpecularButton.jsx'
 import './ProjectCard.css'
 
-function ProjectScreen({ kind, src, imageAlt }) {
-  const [failed, setFailed] = useState(false)
-  const videoRef = useRef(null)
+function readToken(name) {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim()
+}
 
-  useEffect(() => {
-    const video = videoRef.current
-    if (!video) return undefined
+function readRatio(name, fallback) {
+  const value = parseFloat(readToken(name))
+  return Number.isFinite(value) ? value : fallback
+}
 
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        const playPromise = video.play()
-        if (playPromise) playPromise.catch(() => {})
-      } else {
-        video.pause()
-      }
-    })
+function readMillis(name, fallback) {
+  const raw = readToken(name)
+  if (raw.endsWith('ms')) return parseFloat(raw)
+  if (raw.endsWith('s')) return parseFloat(raw) * 1000
+  return fallback
+}
 
-    observer.observe(video)
-    return () => observer.disconnect()
-  }, [src])
+function Headline({ parts }) {
+  return parts.map((part) => (
+    part.strong
+      ? <strong key={part.text}>{part.text}</strong>
+      : <span key={part.text}>{part.text}</span>
+  ))
+}
 
-  if (kind === 'video' && src) {
-    return (
-      <video
-        ref={videoRef}
-        className="project-card__image"
-        src={src}
-        preload="none"
-        loop
-        muted
-        playsInline
-        aria-label={imageAlt || undefined}
+function Arrow() {
+  return (
+    <svg className="project-card__arrow" viewBox="0 0 16 16" aria-hidden="true">
+      <path
+        d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
-    )
-  }
-
-  if (kind === 'image' && src && !failed) {
-    return (
-      <img
-        className="project-card__image"
-        src={src}
-        alt={imageAlt || ''}
-        onError={() => setFailed(true)}
-      />
-    )
-  }
-
-  return (
-    <div
-      className="project-card__placeholder"
-      role="img"
-      aria-label={imageAlt || 'Project preview coming soon'}
-    />
-  )
-}
-
-function DesktopFrame({ kind, src, imageAlt }) {
-  return (
-    <div className="project-card__frame">
-      <div className="project-card__bezel" aria-hidden="true" />
-      <div className="project-card__screen">
-        <ProjectScreen kind={kind} src={src} imageAlt={imageAlt} />
-      </div>
-    </div>
-  )
-}
-
-function PhoneRow({ kind, src, imageAlt }) {
-  return (
-    <div className="project-card__phones">
-      {[0, 1, 2].map((index) => (
-        <div className="project-card__phone" key={index}>
-          <div className="project-card__phone-screen">
-            <ProjectScreen kind={kind} src={src} imageAlt={imageAlt} />
-          </div>
-          <span className="project-card__notch" aria-hidden="true" />
-        </div>
-      ))}
-    </div>
-  )
-}
-
-function HandsetStage({ kind, src, imageAlt }) {
-  return (
-    <div className="project-card__stage">
-      <div className="project-card__handset project-card__handset--right">
-        <div className="project-card__phone-screen">
-          <ProjectScreen kind={kind} src={src} imageAlt={imageAlt} />
-        </div>
-      </div>
-      <div className="project-card__handset project-card__handset--left">
-        <div className="project-card__phone-screen">
-          <ProjectScreen kind={kind} src={src} imageAlt={imageAlt} />
-        </div>
-      </div>
-    </div>
+    </svg>
   )
 }
 
 export default function ProjectCard({
-  role,
-  type,
-  years,
-  panelColor,
-  companyName,
-  projectTitle,
-  description,
-  imageSrc,
-  imageAlt,
-  mediaType,
+  company,
+  product,
+  headline,
   mediaSrc,
+  posterSrc,
+  mediaLabel,
   caseStudyHref,
-  frame = 'desktop',
 }) {
-  const segments = [role, type, years]
-  const src = mediaSrc || imageSrc
-  const kind = mediaType || (imageSrc ? 'image' : undefined)
-  const screen = { kind, src, imageAlt }
-  const reveal = useReveal()
+  const cardRef = useRef(null)
+  const videoRef = useRef(null)
+  const [buttonColors] = useState(() => ({
+    text: readToken('--color-case-button-text'),
+    line: readToken('--color-case-button-border'),
+  }))
+
+  useEffect(() => {
+    const card = cardRef.current
+    const video = videoRef.current
+    if (!card || !video) return undefined
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+
+    const arriveAt = readRatio('--motion-card-arrive-ratio', 0.2)
+    const playDelay = readMillis('--motion-card-play-delay', 900)
+    let hasArrived = false
+    let onScreen = false
+    let started = false
+    let playTimer = 0
+
+    const syncPlayback = () => {
+      if (!started) return
+      if (onScreen) {
+        const playPromise = video.play()
+        if (playPromise) {
+          playPromise.then(() => {
+            if (!onScreen) video.pause()
+          }).catch(() => {})
+        }
+      } else {
+        video.pause()
+      }
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting
+      if (!hasArrived && entry.intersectionRatio >= arriveAt) {
+        hasArrived = true
+        card.classList.add('is-arrived')
+        video.preload = 'auto'
+        video.load()
+        playTimer = window.setTimeout(() => {
+          started = true
+          card.classList.add('is-started')
+          syncPlayback()
+        }, playDelay)
+      }
+      syncPlayback()
+    }, { threshold: arriveAt > 0 ? [0, arriveAt] : [0] })
+
+    observer.observe(card)
+    return () => {
+      observer.disconnect()
+      window.clearTimeout(playTimer)
+      video.pause()
+    }
+  }, [mediaSrc])
 
   return (
     <article
-      className={`project-card project-card--${frame}`}
+      ref={cardRef}
+      className="project-card"
       id={caseStudyHref ? caseStudyHref.replace('#', '') : undefined}
-      style={{ '--project-panel': panelColor }}
     >
-      <div ref={reveal.ref} className={`project-card__copy ${reveal.className}`}>
-        <p className="project-card__pill reveal__line" style={{ '--line': 0 }}>
-          {segments.map((segment, index) => (
-            <span className="project-card__segment" key={segment}>
-              {index > 0 ? <span className="project-card__dot" aria-hidden="true" /> : null}
-              {segment}
-            </span>
-          ))}
-        </p>
-        <div className="project-card__group">
-          <div className="project-card__heading">
-            <p className="project-card__company reveal__line" style={{ '--line': 1 }}>{companyName}</p>
-            <h3 className="project-card__title reveal__line" style={{ '--line': 2 }}>{projectTitle}</h3>
-          </div>
-          <p className="project-card__description reveal__line" style={{ '--line': 3 }}>{description}</p>
+      <div className="project-card__copy">
+        <div className="project-card__body">
+          <p className="project-card__label project-card__line project-card__line--1">
+            <span>{company}</span>
+            <span className="project-card__dot" aria-hidden="true" />
+            <span>{product}</span>
+          </p>
+          <h3 className="project-card__title project-card__line project-card__line--2">
+            <Headline parts={headline} />
+          </h3>
         </div>
-        <Button href={caseStudyHref}>Read case study</Button>
+        <div className="project-card__line project-card__line--3">
+          <Button
+            href={caseStudyHref}
+            textColor={buttonColors.text || undefined}
+            lineColor={buttonColors.line || undefined}
+            baseColor={buttonColors.line || undefined}
+          >
+            Read case study
+            <Arrow />
+          </Button>
+        </div>
       </div>
       <div className="project-card__media">
-        {frame === 'phones' ? (
-          <PhoneRow {...screen} />
-        ) : frame === 'handsets' ? (
-          <HandsetStage {...screen} />
-        ) : (
-          <DesktopFrame {...screen} />
-        )}
+        <SpecularButton
+          href={caseStudyHref}
+          className="project-card__shine"
+          radius={6}
+          size="sm"
+          tone="dark"
+          textColor={buttonColors.text || undefined}
+          lineColor={buttonColors.line || undefined}
+          baseColor={buttonColors.line || undefined}
+          thickness={1.5}
+          glow={0.5}
+          spill={1}
+          baseOpacity={0}
+          idleIntensity={0}
+          shineSize={3}
+          shineFade={9}
+          proximity={140}
+          aria-label={`Read the ${mediaLabel} case study`}
+        >
+          <div className="project-card__zoom">
+            <video
+              ref={videoRef}
+              className="project-card__video"
+              src={mediaSrc}
+              poster={posterSrc}
+              preload="none"
+              loop
+              muted
+              playsInline
+            />
+          </div>
+        </SpecularButton>
       </div>
     </article>
   )

@@ -3,11 +3,6 @@
   --color-bg-hero-2: #1a1c1a;
   --color-bg-hero-3: #686060;
   --color-bg-page: #0f0e0e;
-  --color-panel-olive: #484637;
-  --color-panel-maroon: #4d3f3f;
-  --color-panel-teaser: #171917;
-  --color-frame-bg: #242528;
-  --color-frame-border: #515257;
   --color-text-primary: #f3f3f3;
   --color-text-soft: #dbdada;
   --bloom-glint: #fffaf2;
@@ -19,11 +14,12 @@
   --color-light-line: #e4e4e4;
   --color-accent-on-light: #5e7853;
   --color-text-muted: #787777;
+  /* Open case study card: outline button, no panel fill behind the reel. */
   --color-case-button-border: #e8e8e8;
   --color-case-button-text: #f1f1f1;
-  --color-frame-glass: #000000;
-  --color-device-metal: #c6c6c3;
+  --color-work-rule: #373737;
   --color-makers-copy: #c2c2c2;
+  --color-makers-pill: #4d3f3f;
   --color-makers-pill-text: #e0e0e0;
 
   --font-display: 'Vidaloka', serif;
@@ -37,12 +33,15 @@
   --tracking-hero-eyebrow: 0.02em;
   --tracking-hero: 0.01em;
   --tracking-hero-body: 0.02em;
-  --measure-hero-body: 582px;
+  --measure-hero-body: 634px;
   --text-philosophy: var(--text-hero-body);
   --leading-philosophy: var(--leading-hero-body);
   --tracking-philosophy: var(--tracking-hero-body);
   --measure-philosophy: 566px;
   --text-page-title: 64px;
+  --text-work-title: 42px;
+  --text-case-title: 32px;
+  --leading-case-title: 42px;
   --text-project-title: 36px;
   --text-nav: 16px;
   --text-logo: 18px;
@@ -67,11 +66,20 @@
   --space-64: 64px;
   /* Gap between the makers status pills. */
   --space-makers-pills: 15px;
+  --space-case-gap: 240px;
+
+  --measure-work: 1343px;
+  --measure-work-title: 551px;
+  /* Horizontal padding inside the selected-work title rule. */
+  --space-work-inline: 10px;
+  --measure-case-copy: 409px;
+  --size-dot: 4px;
+  --size-mark: 23px;
+  /* Current card reel is 868×541. The ratio stays here so the component does not hard-code that frame. */
+  --ratio-case-media: 868 / 541;
+  --shadow-case-media: 4px 4px 8px rgba(255, 255, 255, 0.25);
 
   --radius-button: 6px;
-  --radius-card: 12px;
-  --radius-bezel: 11px;
-  --radius-frame: 14px;
 
   /* Hero load sequence. The flower starts after the hand. Copy waits after the last letter. */
   --motion-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
@@ -93,17 +101,36 @@
   --motion-scroll-ease: 0.7s;
   --motion-reveal-duration: 0.9s;
   --motion-reveal-ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --motion-reveal-blur: 8px;
   --motion-reveal-rise: 12px;
   --motion-reveal-stagger: 120ms;
+
+  /* Case study card arrival. The card plays this once, when 20% of it is on screen. */
+  --motion-card-arrive-ratio: 0.2;
+  --motion-card-frame-duration: 1.1s;
+  --motion-card-frame-rise: 32px;
+  --motion-card-frame-scale: 0.97;
+  --motion-card-video-duration: 1.6s;
+  --motion-card-video-scale: 1.06;
+  --motion-card-line-duration: 0.8s;
+  --motion-card-line-rise: 16px;
+  --motion-card-line-delay: 160ms;
+  --motion-card-line-stagger: 90ms;
+  /* Bold words reach full opacity 1.05s after the card arrives. */
+  --motion-card-emphasis-from: 0.5;
+  --motion-card-emphasis-duration: 1.05s;
+  --motion-card-play-delay: 900ms;
+  --motion-card-hover-duration: 0.9s;
+  --motion-card-hover-scale: 1.02;
+  --motion-card-press-scale: 0.99;
+  --motion-card-arrow: 4px;
 
   /* Falling petals. Counts, motion, and size all live here. */
   --petal-count: 32;
   --petal-count-narrow: 22;
   --petal-narrow: 760px;
-  /* Share of the fall that also travels to the left. */
-  --petal-drift-min: 0.58;
-  --petal-drift-max: 0.86;
+  /* 0.28 matches the 28% stop in the fall, where selected work begins. */
+  --petal-gather-at: 0.28;
+  --petal-gather-span: 0.22;
   --petal-fall-min: 8s;
   --petal-fall-max: 12s;
   --petal-fade: 2s;

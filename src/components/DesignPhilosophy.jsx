@@ -90,9 +90,9 @@ export default function DesignPhilosophy() {
             ) : null}
           </div>
           <div ref={reveal.ref} className={`philosophy__copy ${reveal.className}`}>
-            <p className="philosophy__line reveal__line" style={{ '--line': 0 }}>
+            <h2 className="philosophy__line reveal__line" id="philosophy-title" style={{ '--line': 0 }}>
               building a product is a loop of imagining, judging, revising & approving.
-            </p>
+            </h2>
             <p className="philosophy__line reveal__line" style={{ '--line': 1 }}>
               AI tools can only make the building process faster, but in the end your taste & experience can prompt a great experience.
             </p>

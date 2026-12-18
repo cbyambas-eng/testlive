@@ -1,21 +1,7 @@
-import { useState } from 'react'
 import { GradientOrb } from './BackgroundEffects.jsx'
 import ProjectCard from './ProjectCard.jsx'
 import { useReveal } from './Reveal.jsx'
-import ViewToggle from './ViewToggle.jsx'
 import './SelectedWork.css'
-
-const LAYOUT_KEY = 'selected-work-layout'
-
-function storedLayout() {
-  try {
-    const value = window.localStorage.getItem(LAYOUT_KEY)
-    if (value === 'stack' || value === 'grid') return value
-  } catch {
-    /* storage unavailable */
-  }
-  return 'stack'
-}
 
 const projects = [
   {
@@ -83,21 +69,11 @@ const projects = [
 ]
 
 export default function SelectedWork() {
-  const [layout, setLayout] = useState(storedLayout)
   const heading = useReveal()
-
-  function chooseLayout(next) {
-    setLayout(next)
-    try {
-      window.localStorage.setItem(LAYOUT_KEY, next)
-    } catch {
-      /* storage unavailable */
-    }
-  }
 
   return (
     <section
-      className={layout === 'grid' ? 'selected-work selected-work--grid' : 'selected-work'}
+      className="selected-work"
       id="about"
       data-tone="dark"
       aria-labelledby="selected-work-title"
@@ -124,9 +100,6 @@ export default function SelectedWork() {
             <h2 className="selected-work__title reveal__line" id="selected-work-title" style={{ '--line': 0 }}>
               here's what i've been designing for the last 9 years
             </h2>
-          </div>
-          <div className="reveal__line" style={{ '--line': 1 }}>
-            <ViewToggle layout={layout} onChange={chooseLayout} />
           </div>
         </div>
         <div className="selected-work__list">

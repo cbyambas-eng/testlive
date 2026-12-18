@@ -64,8 +64,6 @@
   /* Current card reel is 868×541. The ratio stays here so the component does not hard-code that frame. */
   --ratio-case-media: 868 / 541;
   --shadow-case-media: 4px 4px 8px rgba(255, 255, 255, 0.25);
-  /* Grid cards put the reel above the copy. The stacked row stays text, then reel. */
-  --layout-case-grid: column-reverse;
 
   --radius-button: 6px;
 

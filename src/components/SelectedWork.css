@@ -61,27 +61,6 @@
   gap: var(--space-case-gap);
 }
 
-@media (min-width: 900px) {
-  .selected-work--grid .selected-work__list {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: start;
-    gap: var(--space-case-gap) var(--space-64);
-  }
-
-  .selected-work--grid .project-card {
-    flex-direction: var(--layout-case-grid);
-    gap: var(--space-5);
-    min-width: 0;
-  }
-
-  .selected-work--grid .project-card__copy {
-    flex-basis: auto;
-    width: 100%;
-    padding-top: 0;
-  }
-}
-
 @media (max-width: 560px) {
   .selected-work__title {
     font-size: var(--text-project-title);

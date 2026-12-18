@@ -64,6 +64,8 @@
   --space-6: 48px;
   --space-7: 96px;
   --space-64: 64px;
+  /* Vertical inset of the makers band. */
+  --space-makers-section: 196px;
   /* Gap between the makers status pills. */
   --space-makers-pills: 15px;
   --space-case-gap: 240px;

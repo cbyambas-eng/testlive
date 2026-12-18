@@ -1,148 +1,128 @@
-import { useState } from 'react'
 import { DiamondGlow } from './BackgroundEffects.jsx'
-import ComingSoon from './ComingSoon.jsx'
 import ProjectCard from './ProjectCard.jsx'
 import { useReveal } from './Reveal.jsx'
-import ViewToggle from './ViewToggle.jsx'
 import './SelectedWork.css'
-
-const LAYOUT_KEY = 'selected-work-layout'
-
-function storedLayout() {
-  try {
-    const value = window.localStorage.getItem(LAYOUT_KEY)
-    if (value === 'stack' || value === 'grid') return value
-  } catch {
-    /* storage unavailable */
-  }
-  return 'stack'
-}
 
 const projects = [
   {
-    panelColor: 'var(--color-panel-olive)',
-    role: 'Lead Designer',
-    type: '0 → 1',
-    years: '2024 – Present',
-    companyName: 'Wells Fargo',
-    projectTitle: 'Developer Portal Dashboard',
-    description:
-      'Leading design strategy for an external developer platform, partnering with a fintech-focused design system team and shaping dashboard experiences from developer personas and discovery work.',
+    company: 'Wells Fargo',
+    product: 'developer portal',
+    headline: [
+      { text: 'Discovery user journey put a ' },
+      { text: 'guided dashboard', strong: true },
+      { text: ' on the 2026 roadmap' },
+    ],
     caseStudyHref: '#wells-fargo',
-    mediaType: 'image',
-    mediaSrc: new URL(
-      '../assets/case-studies/wells-fargo-developer-portal.png',
-      import.meta.url,
-    ).href,
-    imageAlt: 'Developer Portal Dashboard',
-    frame: 'desktop',
+    mediaSrc: new URL('../assets/case-studies/wells-fargo-developer-portal.mp4', import.meta.url).href,
+    posterSrc: new URL('../assets/case-studies/wells-fargo-developer-portal.jpg', import.meta.url).href,
+    mediaLabel: 'Wells Fargo developer portal',
   },
   {
-    panelColor: 'var(--color-panel-maroon)',
-    role: 'Lead Designer',
-    type: '0 → 1',
-    years: '2021 – 2024',
-    companyName: 'VMware',
-    projectTitle: 'Employee Requested Move',
-    description:
-      'Unified fragmented HR workflows into a single streamlined platform by mapping service blueprints across centers of excellence and running 1:1 interviews to uncover pain points, resulting in a 40% boost in employee productivity.',
-    caseStudyHref: '#erm',
-    mediaType: 'image',
-    mediaSrc: new URL('../assets/case-studies/vmware-erm.png', import.meta.url).href,
-    imageAlt: 'Employee Requested Move',
-    frame: 'desktop',
-  },
-  {
-    panelColor: 'var(--color-panel-olive)',
-    role: 'Lead Designer',
-    type: 'End-to-end',
-    years: '2021 – 2024',
-    companyName: 'VMware',
-    projectTitle: 'Page Composer',
-    description:
-      'Led design and launch of a self-service page composer for 35,000 employees, running 43 behavioral interviews and validating the final design through usability testing. Boosted productivity by 30% through a reusable design system.',
+    company: 'vmware',
+    product: 'page composer',
+    headline: [
+      { text: '43 interviews shaped the page builder for an intranet that reaches ' },
+      { text: '35,000 employees', strong: true },
+    ],
     caseStudyHref: '#page-composer',
-    mediaType: 'video',
-    mediaSrc: new URL(
-      '../assets/case-studies/vmware-page-composer.mp4',
-      import.meta.url,
-    ).href,
-    imageAlt: 'Page Composer',
-    frame: 'desktop',
+    mediaSrc: new URL('../assets/case-studies/vmware-page-composer.mp4', import.meta.url).href,
+    posterSrc: new URL('../assets/case-studies/vmware-page-composer.jpg', import.meta.url).href,
+    mediaLabel: 'VMware page composer',
   },
   {
-    panelColor: 'var(--color-panel-maroon)',
-    role: 'Lead Designer',
-    type: '0 → 1',
-    years: '2018 – 2021',
-    companyName: 'TangoCode',
-    projectTitle: 'MapsCorps',
-    description:
-      'Designed a data collection app for a nonprofit, facilitating full-day workshops to map user journeys and define key workflows, then validating through 1:1 usability interviews. Tripled admin response time with 100% data accuracy.',
+    company: 'vmware',
+    product: 'employee requested move',
+    headline: [
+      { text: 'Bringing employee move requests into one platform led to ' },
+      { text: '40% faster decisions', strong: true },
+    ],
+    caseStudyHref: '#employee-requested-move',
+    mediaSrc: new URL('../assets/case-studies/vmware-employee-requested-move.mp4', import.meta.url).href,
+    posterSrc: new URL('../assets/case-studies/vmware-employee-requested-move.jpg', import.meta.url).href,
+    mediaLabel: 'VMware employee requested move',
+  },
+  {
+    company: 'Tangocode',
+    product: 'fantasy football predictor',
+    headline: [
+      { text: 'Designed the machine learning fantasy app pitched to ' },
+      { text: '10 investors', strong: true },
+    ],
+    caseStudyHref: '#fantasy-football',
+    mediaSrc: new URL('../assets/case-studies/fantasy-football-predictor.mp4', import.meta.url).href,
+    posterSrc: new URL('../assets/case-studies/fantasy-football-predictor.jpg', import.meta.url).href,
+    mediaLabel: 'Fantasy football predictor',
+  },
+  {
+    company: 'Tangocode',
+    product: 'Mapscrops',
+    headline: [
+      { text: 'A data collection app that got a nonprofit to ' },
+      { text: '100% accurate', strong: true },
+      { text: ' field data' },
+    ],
     caseStudyHref: '#mapscorps',
-    mediaType: 'image',
-    mediaSrc: new URL('../assets/case-studies/mapscorps.png', import.meta.url).href,
-    imageAlt: 'MapsCorps',
-    frame: 'phones',
-  },
-  {
-    panelColor: 'var(--color-panel-olive)',
-    role: 'Lead Designer',
-    type: '0 → 1',
-    years: '2018 – 2021',
-    companyName: 'TangoCode',
-    projectTitle: 'Fantasy Football Predictor',
-    description:
-      'Collaborated with a cross-functional team to launch a fantasy football app using machine learning and complex data analytics, positioning it for pitches to 10 targeted venture capital firms.',
-    caseStudyHref: '#fantasy',
-    mediaType: 'video',
-    mediaSrc: new URL(
-      '../assets/case-studies/fantasy-football-predictor.mp4',
-      import.meta.url,
-    ).href,
-    imageAlt: 'Fantasy Football Predictor',
-    frame: 'handsets',
+    mediaSrc: new URL('../assets/case-studies/mapscorps.mp4', import.meta.url).href,
+    posterSrc: new URL('../assets/case-studies/mapscorps.jpg', import.meta.url).href,
+    mediaLabel: 'MapsCorps data collection app',
   },
 ]
 
-export default function SelectedWork() {
-  const [layout, setLayout] = useState(storedLayout)
-  const heading = useReveal()
+const diamonds = [
+  { width: 'calc(338 / 1512 * 100cqi)', height: 'calc(296 / 1512 * 100cqi)', top: '-4%', left: '72%', phase: 2 },
+  { width: 'calc(208 / 1512 * 100cqi)', height: 'calc(182 / 1512 * 100cqi)', top: '7%', left: '-6%', phase: 5 },
+  { width: 'calc(136 / 1512 * 100cqi)', height: 'calc(119 / 1512 * 100cqi)', top: '14%', left: '86%', phase: 1 },
+  { width: 'calc(146 / 1512 * 100cqi)', height: 'calc(128 / 1512 * 100cqi)', top: '24%', left: '-4%', phase: 8 },
+  { width: 'calc(208 / 1512 * 100cqi)', height: 'calc(182 / 1512 * 100cqi)', top: '33%', left: '78%', phase: 3 },
+  { width: 'calc(114 / 1512 * 100cqi)', height: 'calc(100 / 1512 * 100cqi)', top: '41%', left: '4%', phase: 6 },
+  { width: 'calc(338 / 1512 * 100cqi)', height: 'calc(296 / 1512 * 100cqi)', top: '50%', left: '-8%', phase: 0 },
+  { width: 'calc(136 / 1512 * 100cqi)', height: 'calc(119 / 1512 * 100cqi)', top: '59%', left: '84%', phase: 4 },
+  { width: 'calc(208 / 1512 * 100cqi)', height: 'calc(182 / 1512 * 100cqi)', top: '68%', left: '-3%', phase: 7 },
+  { width: 'calc(146 / 1512 * 100cqi)', height: 'calc(128 / 1512 * 100cqi)', top: '77%', left: '76%', phase: 2 },
+  { width: 'calc(114 / 1512 * 100cqi)', height: 'calc(100 / 1512 * 100cqi)', top: '86%', left: '6%', phase: 9 },
+  { width: 'calc(208 / 1512 * 100cqi)', height: 'calc(182 / 1512 * 100cqi)', top: '94%', left: '70%', phase: 5 },
+  { width: 'calc(136 / 1512 * 100cqi)', height: 'calc(119 / 1512 * 100cqi)', top: '23%', left: '31%', phase: 3 },
+  { width: 'calc(114 / 1512 * 100cqi)', height: 'calc(100 / 1512 * 100cqi)', top: '24%', left: '48%', phase: 8 },
+  { width: 'calc(208 / 1512 * 100cqi)', height: 'calc(182 / 1512 * 100cqi)', top: '22%', left: '62%', phase: 1 },
+  { width: 'calc(208 / 1512 * 100cqi)', height: 'calc(182 / 1512 * 100cqi)', top: '42%', left: '24%', phase: 5 },
+  { width: 'calc(338 / 1512 * 100cqi)', height: 'calc(296 / 1512 * 100cqi)', top: '40%', left: '42%', phase: 0 },
+  { width: 'calc(136 / 1512 * 100cqi)', height: 'calc(119 / 1512 * 100cqi)', top: '43%', left: '66%', phase: 2 },
+  { width: 'calc(114 / 1512 * 100cqi)', height: 'calc(100 / 1512 * 100cqi)', top: '62%', left: '28%', phase: 7 },
+  { width: 'calc(208 / 1512 * 100cqi)', height: 'calc(182 / 1512 * 100cqi)', top: '61%', left: '51%', phase: 4 },
+  { width: 'calc(136 / 1512 * 100cqi)', height: 'calc(119 / 1512 * 100cqi)', top: '62%', left: '70%', phase: 9 },
+  { width: 'calc(136 / 1512 * 100cqi)', height: 'calc(119 / 1512 * 100cqi)', top: '80%', left: '22%', phase: 6 },
+  { width: 'calc(208 / 1512 * 100cqi)', height: 'calc(182 / 1512 * 100cqi)', top: '79%', left: '45%', phase: 3 },
+  { width: 'calc(114 / 1512 * 100cqi)', height: 'calc(100 / 1512 * 100cqi)', top: '81%', left: '64%', phase: 1 },
+]
 
-  function chooseLayout(next) {
-    setLayout(next)
-    try {
-      window.localStorage.setItem(LAYOUT_KEY, next)
-    } catch {
-      /* storage unavailable */
-    }
-  }
+export default function SelectedWork() {
+  const heading = useReveal()
 
   return (
     <section
-      className={layout === 'grid' ? 'selected-work selected-work--grid' : 'selected-work'}
+      className="selected-work"
       id="about"
       data-tone="dark"
       aria-labelledby="selected-work-title"
     >
       <div className="selected-work__atmosphere" aria-hidden="true">
-        <DiamondGlow width="calc(338 / 1512 * 100cqi)" height="calc(296 / 1512 * 100cqi)" top="-6%" left="74%" phase={2} twinkle />
-        <DiamondGlow width="calc(208 / 1512 * 100cqi)" height="calc(182 / 1512 * 100cqi)" top="58%" left="-3%" phase={6} twinkle />
-        <DiamondGlow width="calc(136 / 1512 * 100cqi)" height="calc(119 / 1512 * 100cqi)" top="36%" left="86%" phase={4} twinkle />
+        {diamonds.map((diamond) => (
+          <DiamondGlow key={`${diamond.top}-${diamond.left}`} {...diamond} twinkle />
+        ))}
       </div>
       <div className="selected-work__inner">
         <div ref={heading.ref} className={`selected-work__heading ${heading.className}`}>
-          <h2 className="selected-work__title reveal__line" id="selected-work-title" style={{ '--line': 0 }}>
-            Selected Work
-          </h2>
-          <ViewToggle layout={layout} onChange={chooseLayout} />
+          <div className="selected-work__banner">
+            <h2 className="selected-work__title reveal__line" id="selected-work-title" style={{ '--line': 0 }}>
+              here's what i've been designing for the last 9 years
+            </h2>
+          </div>
         </div>
         <div className="selected-work__list">
           {projects.map((project) => (
             <ProjectCard key={project.caseStudyHref} {...project} />
           ))}
         </div>
-        <ComingSoon />
       </div>
     </section>
   )

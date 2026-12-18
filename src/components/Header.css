@@ -54,8 +54,8 @@
 
 .header__mark {
   display: block;
-  width: 27px;
-  height: 27px;
+  width: var(--size-mark);
+  height: var(--size-mark);
   overflow: visible;
 }
 

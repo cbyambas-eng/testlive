@@ -1,8 +1,8 @@
 .makers {
   position: relative;
   z-index: 4;
-  /* Same space the case studies use between rows. */
-  padding: var(--space-case-gap) var(--space-6) var(--space-5);
+  padding-block: var(--space-makers-section);
+  padding-inline: var(--space-6);
 }
 
 .makers__row {

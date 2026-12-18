@@ -16,6 +16,7 @@
 }
 
 .petal-layer__fall,
+.petal-layer__sweep,
 .petal-layer__fade,
 .petal-layer__sway,
 .petal-layer__drift,
@@ -31,6 +32,14 @@
   width: var(--petal-width);
   height: var(--petal-height);
   animation-name: petal-layer-fall;
+  animation-duration: var(--petal-duration);
+  animation-delay: var(--petal-fall-delay);
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+.petal-layer__sweep {
+  animation-name: petal-layer-sweep;
   animation-duration: var(--petal-duration);
   animation-delay: var(--petal-fall-delay);
   animation-timing-function: linear;
@@ -80,6 +89,7 @@
 }
 
 .petal-layer--paused .petal-layer__fall,
+.petal-layer--paused .petal-layer__sweep,
 .petal-layer--paused .petal-layer__fade,
 .petal-layer--paused .petal-layer__sway,
 .petal-layer--paused .petal-layer__drift,
@@ -92,13 +102,29 @@
     transform: translate3d(0, 0, 0);
   }
 
-  /* 28% matches --petal-gather-at. The petal is on the left, then spreads across selected work. */
-  28% {
-    transform: translate3d(var(--petal-gather-x), var(--petal-gather-y), 0);
+  to {
+    transform: translate3d(0, var(--petal-distance), 0);
+  }
+}
+
+@keyframes petal-layer-sweep {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  /* 18% matches --petal-gather-at. Petals meet on the left as selected work begins. */
+  18% {
+    transform: translate3d(var(--petal-gather-x), 0, 0);
+    animation-timing-function: var(--motion-petal-sweep);
+  }
+
+  /* 22% matches --petal-sweep-at. They sit on the right, clear of the case-study text. */
+  22% {
+    transform: translate3d(var(--petal-drift), 0, 0);
   }
 
   to {
-    transform: translate3d(var(--petal-drift), var(--petal-distance), 0);
+    transform: translate3d(var(--petal-drift), 0, 0);
   }
 }
 

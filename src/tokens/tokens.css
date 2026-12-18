@@ -130,9 +130,13 @@
   --petal-count: 32;
   --petal-count-narrow: 22;
   --petal-narrow: 760px;
-  /* 0.28 matches the 28% stop in the fall, where selected work begins. */
-  --petal-gather-at: 0.28;
+  /* 0.18 matches the 18% stop, where petals meet on the left at the top of selected work. */
+  --petal-gather-at: 0.18;
+  /* 0.22 matches the 22% stop, where the sweep onto the right side has settled. */
+  --petal-sweep-at: 0.22;
   --petal-gather-span: 0.22;
+  /* Sideways gust off the case-study text. The fall itself stays linear. */
+  --motion-petal-sweep: cubic-bezier(0.33, 0, 0.2, 1);
   --petal-fall-min: 8s;
   --petal-fall-max: 12s;
   --petal-fade: 2s;

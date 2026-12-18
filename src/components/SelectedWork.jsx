@@ -81,6 +81,18 @@ const diamonds = [
   { width: 'calc(146 / 1512 * 100cqi)', height: 'calc(128 / 1512 * 100cqi)', top: '77%', left: '76%', phase: 2 },
   { width: 'calc(114 / 1512 * 100cqi)', height: 'calc(100 / 1512 * 100cqi)', top: '86%', left: '6%', phase: 9 },
   { width: 'calc(208 / 1512 * 100cqi)', height: 'calc(182 / 1512 * 100cqi)', top: '94%', left: '70%', phase: 5 },
+  { width: 'calc(136 / 1512 * 100cqi)', height: 'calc(119 / 1512 * 100cqi)', top: '23%', left: '31%', phase: 3 },
+  { width: 'calc(114 / 1512 * 100cqi)', height: 'calc(100 / 1512 * 100cqi)', top: '24%', left: '48%', phase: 8 },
+  { width: 'calc(208 / 1512 * 100cqi)', height: 'calc(182 / 1512 * 100cqi)', top: '22%', left: '62%', phase: 1 },
+  { width: 'calc(208 / 1512 * 100cqi)', height: 'calc(182 / 1512 * 100cqi)', top: '42%', left: '24%', phase: 5 },
+  { width: 'calc(338 / 1512 * 100cqi)', height: 'calc(296 / 1512 * 100cqi)', top: '40%', left: '42%', phase: 0 },
+  { width: 'calc(136 / 1512 * 100cqi)', height: 'calc(119 / 1512 * 100cqi)', top: '43%', left: '66%', phase: 2 },
+  { width: 'calc(114 / 1512 * 100cqi)', height: 'calc(100 / 1512 * 100cqi)', top: '62%', left: '28%', phase: 7 },
+  { width: 'calc(208 / 1512 * 100cqi)', height: 'calc(182 / 1512 * 100cqi)', top: '61%', left: '51%', phase: 4 },
+  { width: 'calc(136 / 1512 * 100cqi)', height: 'calc(119 / 1512 * 100cqi)', top: '62%', left: '70%', phase: 9 },
+  { width: 'calc(136 / 1512 * 100cqi)', height: 'calc(119 / 1512 * 100cqi)', top: '80%', left: '22%', phase: 6 },
+  { width: 'calc(208 / 1512 * 100cqi)', height: 'calc(182 / 1512 * 100cqi)', top: '79%', left: '45%', phase: 3 },
+  { width: 'calc(114 / 1512 * 100cqi)', height: 'calc(100 / 1512 * 100cqi)', top: '81%', left: '64%', phase: 1 },
 ]
 
 export default function SelectedWork() {

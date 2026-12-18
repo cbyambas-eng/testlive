@@ -115,9 +115,9 @@
   --petal-count: 32;
   --petal-count-narrow: 22;
   --petal-narrow: 760px;
-  /* Share of the fall that also travels to the left. */
-  --petal-drift-min: 0.58;
-  --petal-drift-max: 0.86;
+  /* 0.28 matches the 28% stop in the fall, where selected work begins. */
+  --petal-gather-at: 0.28;
+  --petal-gather-span: 0.22;
   --petal-fall-min: 8s;
   --petal-fall-max: 12s;
   --petal-fade: 2s;

@@ -2,7 +2,7 @@
   position: relative;
   z-index: 4;
   /* Same space the case studies use between rows. */
-  padding: var(--space-case-gap) var(--space-6) var(--space-7);
+  padding: var(--space-case-gap) var(--space-6) var(--space-5);
 }
 
 .makers__row {

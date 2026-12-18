@@ -39,28 +39,6 @@
   pointer-events: none;
 }
 
-.hero__orb-clip {
-  position: absolute;
-  /* Above the page grain so an orb that crosses the hero keeps the same color on both sides. */
-  z-index: 1;
-  top: 0;
-  right: 0;
-  left: 0;
-  /* The lowest hero orb ends near 112% of the hero, so the clip sits past that fade. */
-  height: calc(var(--hero-orb-room) * 100%);
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.hero__backdrop {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: calc(100% / var(--hero-orb-room));
-  pointer-events: none;
-}
-
 .hero__diamonds {
   position: absolute;
   z-index: 0;
@@ -78,10 +56,6 @@
   width: min(1512px, 100%);
   min-height: 100vh;
   min-height: 100svh;
-}
-
-.hero__stage .gradient-orb {
-  z-index: 0;
 }
 
 .hero__copy {

@@ -9,14 +9,6 @@
   background-size: 160px 160px;
 }
 
-.gradient-orb {
-  position: absolute;
-  z-index: -1;
-  pointer-events: none;
-  border-radius: 50%;
-  background: var(--orb-gradient, var(--gradient-orb));
-}
-
 .diamond-glow {
   position: absolute;
   pointer-events: none;

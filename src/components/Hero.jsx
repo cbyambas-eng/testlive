@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { BackgroundEffects, DiamondGlow, GradientOrb } from './BackgroundEffects.jsx'
+import { BackgroundEffects, DiamondGlow } from './BackgroundEffects.jsx'
 import BloomShimmer from './BloomShimmer.jsx'
 import './Hero.css'
 
@@ -23,37 +23,6 @@ function HeroArt({ src, className }) {
     </div>
   )
 }
-
-const orbs = [
-  {
-    width: '39.02%',
-    height: '32.69%',
-    top: '79.16%',
-    left: '-5.42%',
-    gradient: 'var(--gradient-orb-2)',
-  },
-  {
-    width: '39.02%',
-    height: '32.69%',
-    top: '48.06%',
-    left: '35.98%',
-    gradient: 'var(--gradient-orb-2)',
-  },
-  {
-    width: '22.42%',
-    height: '35.19%',
-    top: '66.40%',
-    left: '85.19%',
-    gradient: 'var(--gradient-orb-4)',
-  },
-  {
-    width: '45.77%',
-    height: '55.58%',
-    top: '55.01%',
-    left: '-9.92%',
-    gradient: 'var(--gradient-orb-1)',
-  },
-]
 
 const diamonds = [
   { width: '22.354%', height: '33.713%', top: '9.909%', left: '83.466%', phase: 0 },
@@ -179,13 +148,6 @@ export default function Hero({ reduced = false, onArrive, onSkip, onReady }) {
       <div className="hero__noise" aria-hidden="true">
         <BackgroundEffects />
       </div>
-      <div className="hero__orb-clip" aria-hidden="true">
-        <div className="hero__backdrop">
-          {orbs.map((orb) => (
-            <GradientOrb key={`${orb.left}-${orb.top}`} {...orb} />
-          ))}
-        </div>
-      </div>
       <div className="hero__diamonds" aria-hidden="true">
         <div className="hero__stage">
           {diamonds.map((diamond) => (
@@ -195,13 +157,6 @@ export default function Hero({ reduced = false, onArrive, onSkip, onReady }) {
       </div>
       <section className={`hero ${mode}`} id="top" data-tone="dark">
         <div className="hero__stage">
-        <GradientOrb
-          width="20%"
-          height="22%"
-          top="73%"
-          left="70%"
-          gradient="var(--gradient-orb-3)"
-        />
         <div className="hero__copy">
           <p className={`hero__eyebrow ${copyClass}`}>new york</p>
           <h1 className="hero__title" aria-label={TITLE}>

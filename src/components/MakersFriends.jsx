@@ -34,14 +34,16 @@ export default function MakersFriends() {
               height="118"
             />
           </h2>
-          <p className="makers__body reveal__line" style={{ '--line': 1 }}>
-            I love making things, so naturally I&apos;m starting a craft workshop. My old roommate and I are building Makers & Friends, a place to gather and make things together &lt;3
-          </p>
-          <ul className="makers__tags reveal__line" style={{ '--line': 2 }}>
-            {tags.map((tag) => (
-              <li className="makers__tag" key={tag}>{tag}</li>
-            ))}
-          </ul>
+          <div className="makers__details">
+            <p className="makers__body reveal__line" style={{ '--line': 1 }}>
+              I love making things, so naturally I&apos;m starting a craft workshop. My old roommate and I are building Makers & Friends, a place to gather and make things together &lt;3
+            </p>
+            <ul className="makers__tags reveal__line" style={{ '--line': 2 }}>
+              {tags.map((tag) => (
+                <li className="makers__tag" key={tag}>{tag}</li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>

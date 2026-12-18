@@ -98,6 +98,14 @@
   height: var(--makers-logo-height);
 }
 
+.makers__details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  width: 100%;
+}
+
 .makers__body {
   font-family: var(--font-body);
   font-weight: 400;

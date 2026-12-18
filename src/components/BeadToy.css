@@ -1,0 +1,199 @@
+.bead-toy {
+  position: relative;
+  z-index: 4;
+  padding-block: var(--space-7);
+  background: var(--color-beads-bg);
+  color: var(--color-text-primary);
+}
+
+.bead-toy__title {
+  margin: var(--space-64) 0 var(--space-5);
+  padding-inline: var(--space-4);
+  font-family: var(--font-display);
+  font-size: var(--text-project-title);
+  font-weight: 400;
+  line-height: normal;
+  text-align: center;
+}
+
+/* full bleed so the thread (or the arms) can run off both edges */
+.bead-toy__stage {
+  position: relative;
+  width: 100%;
+  height: var(--beads-stage-height);
+  touch-action: manipulation;
+}
+
+.bead-toy__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.bead-toy__controls {
+  padding-inline: var(--space-4);
+}
+
+.bead-toy__message {
+  min-height: 1.6em;
+  max-width: 40em;
+  margin: 0 auto var(--space-3);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  text-align: center;
+  color: var(--color-text-muted);
+  transition: color var(--motion-reduced) var(--motion-ease);
+}
+
+.bead-toy__message.is-done {
+  color: var(--color-text-primary);
+}
+
+.bead-toy__message a {
+  color: var(--color-accent);
+}
+
+.bead-toy__tray {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  max-width: var(--beads-tray-width);
+  margin: 0 auto var(--space-4);
+}
+
+.bead-toy__swatch {
+  display: grid;
+  place-items: center;
+  width: var(--beads-swatch);
+  height: var(--beads-swatch);
+  padding: 0;
+  border: 1px solid var(--color-beads-swatch-line);
+  border-radius: var(--radius-beads-swatch);
+  background: var(--color-beads-swatch);
+  cursor: pointer;
+  transition: transform var(--motion-beads-press) var(--motion-ease), opacity var(--motion-beads-press) var(--motion-ease);
+}
+
+.bead-toy__swatch:hover {
+  border-color: var(--color-beads-swatch-hover);
+}
+
+.bead-toy__swatch:active {
+  transform: scale(0.92);
+}
+
+.bead-toy__swatch:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.bead-toy__swatch canvas {
+  width: 77%;
+  height: 77%;
+}
+
+.bead-toy__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.bead-toy__button {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-text-primary);
+  border-radius: var(--radius-button);
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: var(--text-nav);
+  line-height: 1;
+  color: var(--color-text-primary);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.bead-toy__button:hover {
+  background: var(--color-text-primary);
+  color: var(--color-beads-bg);
+}
+
+.bead-toy__button--primary {
+  background: var(--color-text-primary);
+  color: var(--color-beads-bg);
+}
+
+.bead-toy__button--primary:hover {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+}
+
+.bead-toy__button:disabled {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.bead-toy__swatch:focus-visible,
+.bead-toy__button:focus-visible {
+  outline: 1px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.bead-toy__count {
+  min-height: 1.4em;
+  margin: var(--space-3) 0 0;
+  font-family: var(--font-body);
+  font-size: var(--text-nav);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.bead-toy__sheet {
+  width: min(var(--beads-sheet-width), calc(100% - 2 * var(--space-4)));
+  padding: var(--space-4);
+  border: 1px solid var(--color-beads-swatch-line);
+  border-radius: var(--radius-beads-swatch);
+  background: var(--color-beads-swatch);
+  color: var(--color-text-primary);
+}
+
+.bead-toy__sheet::backdrop {
+  background: var(--color-beads-backdrop);
+}
+
+.bead-toy__picture {
+  display: block;
+  width: 100%;
+  margin-bottom: var(--space-3);
+  border-radius: var(--radius-button);
+}
+
+@media (max-width: 600px) {
+  .bead-toy__stage {
+    height: var(--beads-stage-height-phone);
+  }
+
+  .bead-toy__tray {
+    max-width: var(--beads-tray-width-phone);
+  }
+
+  .bead-toy__swatch {
+    width: var(--beads-swatch-phone);
+    height: var(--beads-swatch-phone);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bead-toy__swatch,
+  .bead-toy__message {
+    transition: none;
+  }
+
+  .bead-toy__swatch:active {
+    transform: none;
+  }
+}

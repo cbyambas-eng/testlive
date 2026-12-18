@@ -70,7 +70,7 @@
   }
 
   .selected-work--grid .project-card {
-    flex-direction: column;
+    flex-direction: var(--layout-case-grid);
     gap: var(--space-5);
     min-width: 0;
   }

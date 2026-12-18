@@ -92,6 +92,7 @@ export default function BeadToy({ hands }) {
 
   return (
     <section className="bead-toy" id="beads" data-tone="dark" aria-labelledby="beads-title">
+      <h2 className="bead-toy__title" id="beads-title">make your own beaded jewelry</h2>
       <div className="bead-toy__stage" ref={stageRef}>
         <canvas
           ref={canvasRef}
@@ -100,7 +101,6 @@ export default function BeadToy({ hands }) {
           aria-label="A thread dips across the stage. Beads you pick slide onto it and gather in the middle."
         />
       </div>
-      <h2 className="bead-toy__title" id="beads-title">make your own beaded jewelry</h2>
       <div className="bead-toy__controls">
         <p className={tied ? 'bead-toy__message is-done' : 'bead-toy__message'} aria-live="polite">
           {tied ? (

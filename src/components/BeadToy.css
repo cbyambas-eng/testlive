@@ -1,13 +1,13 @@
 .bead-toy {
   position: relative;
   z-index: 4;
-  padding-block: var(--space-7);
+  padding: var(--space-5) 0 var(--space-6);
   background: var(--color-beads-bg);
   color: var(--color-text-primary);
 }
 
 .bead-toy__title {
-  margin: var(--space-64) 0 var(--space-5);
+  margin: 0 0 var(--space-3);
   padding-inline: var(--space-4);
   font-family: var(--font-display);
   font-size: var(--text-project-title);
@@ -32,6 +32,10 @@
 }
 
 .bead-toy__controls {
+  position: relative;
+  z-index: 1;
+  /* The stage keeps room under the dip. Pull the tray up into that empty band. */
+  margin-top: calc(var(--beads-controls-lift) * -1);
   padding-inline: var(--space-4);
 }
 
@@ -55,12 +59,13 @@
 }
 
 .bead-toy__tray {
-  display: flex;
-  flex-wrap: wrap;
+  /* Thirteen beads, seven then six, so the options stay on two rows. */
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, var(--beads-swatch)));
   justify-content: center;
   gap: var(--space-2);
-  max-width: var(--beads-tray-width);
-  margin: 0 auto var(--space-4);
+  width: min(100%, calc(7 * var(--beads-swatch) + 6 * var(--space-2)));
+  margin: 0 auto var(--space-3);
 }
 
 .bead-toy__swatch {
@@ -177,13 +182,19 @@
     height: var(--beads-stage-height-phone);
   }
 
+  .bead-toy__controls {
+    margin-top: calc(var(--beads-controls-lift-phone) * -1);
+  }
+
   .bead-toy__tray {
-    max-width: var(--beads-tray-width-phone);
+    grid-template-columns: repeat(7, minmax(0, var(--beads-swatch-phone)));
+    width: min(100%, calc(7 * var(--beads-swatch-phone) + 6 * var(--space-2)));
   }
 
   .bead-toy__swatch {
-    width: var(--beads-swatch-phone);
-    height: var(--beads-swatch-phone);
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
   }
 }
 

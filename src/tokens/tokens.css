@@ -165,8 +165,9 @@
   --radius-beads-swatch: 12px;
   --beads-stage-height: clamp(300px, 36vw, 500px);
   --beads-stage-height-phone: 300px;
-  --beads-tray-width: 430px;
-  --beads-tray-width-phone: 290px;
+  /* How far the tray overlaps the empty canvas under the thread. */
+  --beads-controls-lift: 88px;
+  --beads-controls-lift-phone: 40px;
   --beads-swatch: 52px;
   --beads-swatch-phone: 46px;
   --beads-sheet-width: 440px;

@@ -8,6 +8,7 @@ import Header from './components/Header.jsx'
 import Hero from './components/Hero.jsx'
 import MakersFriends from './components/MakersFriends.jsx'
 import PetalLayer from './components/PetalLayer.jsx'
+import Reach from './components/Reach.jsx'
 import SelectedWork from './components/SelectedWork.jsx'
 import SmoothScroll from './components/SmoothScroll.jsx'
 
@@ -46,6 +47,7 @@ export default function App() {
           <SelectedWork />
           <MakersFriends />
           <BeadToy hands={HANDS} />
+          <Reach />
         </div>
         {reduced ? null : <PetalLayer active={petalsOn} />}
       </div>

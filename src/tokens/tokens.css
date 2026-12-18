@@ -82,6 +82,24 @@
   --shadow-case-media: 4px 4px 8px rgba(255, 255, 255, 0.25);
 
   --radius-button: 6px;
+  /* Copy chip inside the reach-me email button. */
+  --radius-copy: 4px;
+
+  --color-footer-note: #a6a6a6;
+  --color-copy-ink: #1f2316;
+  --text-copy: 10px;
+  --leading-copy: 12px;
+  --space-copy-block: 4px;
+  --space-email-gap: 14px;
+  /* Space after the bead toy, then cats, then the page end. */
+  --space-reach-top: 174px;
+  --space-reach-cats: 189px;
+  --space-reach-bottom: 84px;
+  --measure-reach: 1247px;
+  --measure-footer-note: 509px;
+  --reach-pets-width: 264px;
+  /* How long the email chip stays on "copied". */
+  --motion-reach-copied: 1.6s;
 
   /* Hero load sequence. The flower starts after the hand. Copy waits after the last letter. */
   --motion-ease: cubic-bezier(0.22, 0.61, 0.36, 1);

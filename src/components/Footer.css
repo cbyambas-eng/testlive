@@ -1,0 +1,130 @@
+.site-footer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-reach-cats);
+}
+
+.site-footer__pets {
+  position: relative;
+  width: min(var(--reach-pets-width), 100%);
+  aspect-ratio: 264 / 169;
+}
+
+.site-footer__pet {
+  position: absolute;
+}
+
+.site-footer__frame {
+  position: absolute;
+}
+
+.site-footer__crop {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  overflow: hidden;
+}
+
+.site-footer__crop img {
+  position: absolute;
+  display: block;
+  max-width: none;
+}
+
+.site-footer__name {
+  position: absolute;
+  display: block;
+  height: auto;
+}
+
+/* Crops and tilts from the homepage frame. Joji leans left, Tuna Jr leans right. */
+.site-footer__pet--joji {
+  left: 0;
+  top: 7.13%;
+  width: 39.26%;
+  height: 92.87%;
+}
+
+.site-footer__pet--joji .site-footer__frame {
+  left: 2.27%;
+  top: 10.96%;
+  width: 97.74%;
+  height: 89.04%;
+}
+
+.site-footer__pet--joji .site-footer__crop {
+  width: 83.48%;
+  height: 92.66%;
+  transform: translate(-50%, -50%) rotate(-7.78deg);
+}
+
+.site-footer__pet--joji .site-footer__crop img {
+  width: 367.07%;
+  height: 144.4%;
+  left: -145.97%;
+  top: -22.07%;
+}
+
+.site-footer__pet--joji .site-footer__name {
+  left: 15.2%;
+  top: -1.3%;
+  width: 20.8%;
+  transform: rotate(-7.78deg);
+}
+
+.site-footer__pet--tuna {
+  left: 52.57%;
+  top: 0;
+  width: 47.43%;
+  height: 99.92%;
+}
+
+.site-footer__pet--tuna .site-footer__frame {
+  left: -0.18%;
+  top: 1.02%;
+  width: 99.81%;
+  height: 98.98%;
+}
+
+.site-footer__pet--tuna .site-footer__crop {
+  width: 84.17%;
+  height: 92.37%;
+  transform: translate(-50%, -50%) rotate(7.72deg);
+}
+
+.site-footer__pet--tuna .site-footer__crop img {
+  width: 274.79%;
+  height: 112.53%;
+  left: -104.7%;
+  top: -0.04%;
+}
+
+.site-footer__pet--tuna .site-footer__name {
+  left: 23.4%;
+  top: 4.2%;
+  width: 34.85%;
+  transform: rotate(7.72deg);
+}
+
+.site-footer__note {
+  max-width: min(var(--measure-footer-note), 100%);
+  font-family: var(--font-body);
+  font-size: var(--text-nav);
+  font-weight: 400;
+  line-height: normal;
+  color: var(--color-footer-note);
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-footer__pets,
+  .site-footer__note {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}

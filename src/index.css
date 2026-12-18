@@ -24,9 +24,6 @@ body {
 .page-canvas {
   position: relative;
   background-color: var(--color-bg-hero-1);
-  background-image: var(--gradient-page);
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
 }
 
 .page-canvas__noise {

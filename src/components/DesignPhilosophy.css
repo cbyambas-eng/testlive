@@ -9,18 +9,39 @@
   position: relative;
   width: min(1512px, 100%);
   margin-inline: auto;
-  /* 122px under the hero, then the 748px flower, on the 1512 frame. */
-  aspect-ratio: 1512 / 870;
+  /* 118px under the hero, then the 719px flower, on the 1512 frame. */
+  aspect-ratio: 1512 / 837;
+}
+
+.philosophy__diamonds {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: calc(837 / 1512 * 100cqi);
+  pointer-events: none;
+}
+
+.philosophy__row {
+  position: absolute;
+  z-index: 1;
+  top: calc(118 / 1512 * 100cqi);
+  left: 50%;
+  display: flex;
+  align-items: center;
+  /* 84px between the flower and the statements on the 1512 frame. */
+  gap: calc(84 / 1512 * 100cqi);
+  transform: translateX(-50%);
 }
 
 .philosophy__art {
-  position: absolute;
+  position: relative;
   z-index: 1;
-  /* Flower window: left 45, top 122, 612 × 748. The stem ends on the bottom edge. */
-  left: calc(45 / 1512 * 100%);
-  top: calc(122 / 1512 * 100cqi);
-  width: calc(612 / 1512 * 100%);
-  aspect-ratio: 612 / 748;
+  /* Flower window: 508 × 719. The stem tip ends on the bottom edge. */
+  width: calc(508 / 1512 * 100cqi);
+  aspect-ratio: 508 / 719;
+  flex: none;
   overflow: visible;
   pointer-events: auto;
   /* Bottom stays on the frame so the stem tip is cut. The other sides stay open for hover. */
@@ -28,11 +49,11 @@
 }
 
 .philosophy__canvas {
-  /* Artwork is scaled past the frame (119.7% tall) so the stem tip falls outside it. */
+  /* Artwork is scaled just past the frame (103.27% tall) so the stem tip falls outside it. */
   --flower-slot-x: -73.2%;
   --flower-slot-y: 0%;
   --flower-slot-w: 242.61%;
-  --flower-slot-h: 119.7%;
+  --flower-slot-h: 103.27%;
   position: absolute;
   left: calc(var(--flower-slot-x) - var(--flower-bleed, 0px));
   top: calc(var(--flower-slot-y) - var(--flower-bleed, 0px));
@@ -44,12 +65,10 @@
 }
 
 .philosophy__copy {
-  position: absolute;
+  position: relative;
   z-index: 2;
-  /* Text column from the updated frame: left 769, 566 wide. */
-  left: calc(769 / 1512 * 100%);
-  top: calc(237 / 1512 * 100cqi);
-  width: calc(566 / 1512 * 100%);
+  width: calc(var(--measure-philosophy) * (100cqi / 1512px));
+  flex: none;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -70,18 +89,24 @@
   .philosophy__stage {
     display: flex;
     flex-direction: column;
-    align-items: stretch;
     aspect-ratio: auto;
     height: auto;
-    gap: var(--space-6);
     padding: var(--space-6) var(--space-4) var(--space-5);
+  }
+
+  .philosophy__row {
+    position: relative;
+    top: auto;
+    left: auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-6);
+    width: 100%;
+    transform: none;
   }
 
   .philosophy__art,
   .philosophy__copy {
-    position: relative;
-    top: auto;
-    left: auto;
     width: auto;
   }
 
@@ -92,7 +117,8 @@
 
   .philosophy__art {
     align-self: flex-start;
-    width: min(520px, 100%);
+    /* Artboard flower width, so the stem stays the same proportion on a narrow column. */
+    width: min(508px, 100%);
   }
 
   .philosophy__line {
@@ -101,7 +127,7 @@
   }
 }
 
-/* Floors keep the two statements readable once the column is narrow. */
+/* A floor keeps the statements readable once the column is narrow. */
 @media (max-width: 760px) {
   .philosophy__line {
     font-size: clamp(22px, 6vw, var(--text-philosophy));

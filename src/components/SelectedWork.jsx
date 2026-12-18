@@ -1,4 +1,4 @@
-import { GradientOrb } from './BackgroundEffects.jsx'
+import { DiamondGlow } from './BackgroundEffects.jsx'
 import ProjectCard from './ProjectCard.jsx'
 import { useReveal } from './Reveal.jsx'
 import './SelectedWork.css'
@@ -79,20 +79,9 @@ export default function SelectedWork() {
       aria-labelledby="selected-work-title"
     >
       <div className="selected-work__atmosphere" aria-hidden="true">
-        <GradientOrb
-          width="512px"
-          height="555px"
-          top="-120px"
-          left="70%"
-          transform="rotate(-10deg) scaleX(1.14) scaleY(0.86)"
-        />
-        <GradientOrb
-          width="689px"
-          height="747px"
-          top="calc(100% - 460px)"
-          left="-200px"
-          transform="rotate(16deg) scaleX(0.86) scaleY(1.12)"
-        />
+        <DiamondGlow width="calc(338 / 1512 * 100cqi)" height="calc(296 / 1512 * 100cqi)" top="-6%" left="74%" phase={2} twinkle />
+        <DiamondGlow width="calc(208 / 1512 * 100cqi)" height="calc(182 / 1512 * 100cqi)" top="58%" left="-3%" phase={6} twinkle />
+        <DiamondGlow width="calc(136 / 1512 * 100cqi)" height="calc(119 / 1512 * 100cqi)" top="36%" left="86%" phase={4} twinkle />
       </div>
       <div className="selected-work__inner">
         <div ref={heading.ref} className={`selected-work__heading ${heading.className}`}>

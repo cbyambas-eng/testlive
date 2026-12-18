@@ -60,9 +60,7 @@
 .project-card__media {
   flex: 1 1 auto;
   min-width: 0;
-  aspect-ratio: 868 / 541;
-  background: var(--color-frame-glass);
-  box-shadow: var(--shadow-case-media);
+  aspect-ratio: var(--ratio-case-media);
 }
 
 .project-card__video {
@@ -70,6 +68,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  box-shadow: var(--shadow-case-media);
   opacity: 0;
   transition: opacity var(--motion-case-fade) var(--motion-reveal-ease);
 }

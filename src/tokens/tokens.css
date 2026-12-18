@@ -14,10 +14,10 @@
   --color-light-line: #e4e4e4;
   --color-accent-on-light: #5e7853;
   --color-text-muted: #787777;
+  /* Open case study card: outline button, no panel fill behind the reel. */
   --color-case-button-border: #e8e8e8;
   --color-case-button-text: #f1f1f1;
   --color-work-rule: #8f8181;
-  --color-frame-glass: #000000;
 
   --font-display: 'Vidaloka', serif;
   --font-body: 'Raleway', sans-serif;
@@ -61,6 +61,8 @@
   --measure-work-title: 752px;
   --measure-case-copy: 409px;
   --size-dot: 4px;
+  /* Current card reel is 868×541. The ratio stays here so the component does not hard-code that frame. */
+  --ratio-case-media: 868 / 541;
   --shadow-case-media: 4px 4px 8px rgba(255, 255, 255, 0.25);
 
   --radius-button: 6px;

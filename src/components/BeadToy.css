@@ -1,16 +1,16 @@
 .bead-toy {
   position: relative;
   z-index: 4;
-  padding: var(--space-5) 0 var(--space-6);
+  padding: var(--space-64) 0 var(--space-6);
   background: var(--color-beads-bg);
   color: var(--color-text-primary);
 }
 
 .bead-toy__title {
-  margin: 0 0 var(--space-3);
+  margin: 0;
   padding-inline: var(--space-4);
   font-family: var(--font-display);
-  font-size: var(--text-project-title);
+  font-size: var(--text-work-title);
   font-weight: 400;
   line-height: normal;
   text-align: center;

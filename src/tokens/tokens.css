@@ -89,10 +89,27 @@
   --motion-scroll-ease: 0.7s;
   --motion-reveal-duration: 0.9s;
   --motion-reveal-ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --motion-reveal-blur: 8px;
   --motion-reveal-rise: 12px;
   --motion-reveal-stagger: 120ms;
-  --motion-case-fade: 0.8s;
+
+  /* Case study card arrival. The card plays this once, when 20% of it is on screen. */
+  --motion-card-arrive-ratio: 0.2;
+  --motion-card-frame-duration: 1.1s;
+  --motion-card-frame-rise: 32px;
+  --motion-card-frame-scale: 0.97;
+  --motion-card-video-duration: 1.6s;
+  --motion-card-video-scale: 1.06;
+  --motion-card-line-duration: 0.8s;
+  --motion-card-line-rise: 16px;
+  --motion-card-line-delay: 160ms;
+  --motion-card-line-stagger: 90ms;
+  /* Bold words reach full opacity 1.05s after the card arrives. */
+  --motion-card-emphasis-from: 0.5;
+  --motion-card-emphasis-duration: 1.05s;
+  --motion-card-play-delay: 900ms;
+  --motion-card-hover-duration: 0.9s;
+  --motion-card-hover-scale: 1.02;
+  --motion-card-arrow: 4px;
 
   /* Falling petals. Counts, motion, and size all live here. */
   --petal-count: 32;

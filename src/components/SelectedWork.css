@@ -5,16 +5,12 @@
 }
 
 .selected-work__atmosphere {
+  container-type: inline-size;
   position: absolute;
   z-index: 0;
   inset: 0;
-  /* Upper orb starts 120px above the section. -240px lets that glow fade into the hero; 0 keeps the sides and bottom clipped. */
-  clip-path: inset(-240px 0 0 0);
+  overflow: visible;
   pointer-events: none;
-}
-
-.selected-work__atmosphere .gradient-orb {
-  z-index: 0;
 }
 
 .selected-work__inner {

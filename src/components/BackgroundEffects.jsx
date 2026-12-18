@@ -1,22 +1,5 @@
 import './BackgroundEffects.css'
 
-export function GradientOrb({ width, height, top, left, transform, gradient }) {
-  return (
-    <div
-      className="gradient-orb"
-      style={{
-        width,
-        height,
-        top,
-        left,
-        transform,
-        '--orb-gradient': gradient,
-      }}
-      aria-hidden="true"
-    />
-  )
-}
-
 export function DiamondGlow({ width, height, top, left, twinkle = false, phase = 0 }) {
   return (
     <div

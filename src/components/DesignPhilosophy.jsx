@@ -14,6 +14,8 @@ const diamonds = [
   { width: '8.995%', height: '14.217%', top: '21.147%', left: '37.897%', phase: 4 },
   { width: '8.995%', height: '14.217%', top: '14.098%', left: '78.042%', phase: 8 },
   { width: '13.757%', height: '21.744%', top: '18.757%', left: '-2.579%', phase: 1 },
+  { width: '8.995%', height: '14.217%', top: '78%', left: '4%', phase: 3 },
+  { width: '13.757%', height: '21.744%', top: '80%', left: '90%', phase: 9 },
 ]
 
 export default function DesignPhilosophy() {

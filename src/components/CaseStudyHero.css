@@ -1,0 +1,160 @@
+.case-hero {
+  position: relative;
+  background: var(--color-light-bg);
+}
+
+.case-hero__stage {
+  position: relative;
+  overflow: hidden;
+  min-height: var(--space-case-hero-end);
+  padding: var(--space-case-hero-top) var(--space-case-inline) var(--space-6);
+  background: linear-gradient(
+    180deg,
+    var(--color-bg-hero-1) 0%,
+    var(--color-case-hero-to) 65%
+  );
+}
+
+.case-hero__copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+  width: min(var(--measure-case-hero), 100%);
+  margin-inline: auto;
+  text-align: center;
+}
+
+.case-hero__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-case-hero);
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: var(--tracking-case-hero);
+  color: var(--color-text-primary);
+}
+
+.case-hero__summary {
+  width: min(var(--measure-case-summary), 100%);
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-meta);
+  font-weight: 400;
+  line-height: var(--leading-case-summary);
+  color: var(--color-text-primary);
+}
+
+.case-hero__stipple {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.case-hero__stipple--left {
+  top: var(--space-case-stipple-left-top);
+  left: 7.407%;
+  width: var(--size-case-stipple-left-w);
+  height: var(--size-case-stipple-left-h);
+}
+
+.case-hero__stipple--right {
+  top: var(--space-case-stipple-right-top);
+  right: 5.026%;
+  width: var(--size-case-stipple-right-w);
+  height: var(--size-case-stipple-right-h);
+  opacity: var(--opacity-case-stipple-right);
+}
+
+.case-hero__stipple-flip {
+  width: 100%;
+  height: 100%;
+  transform: rotate(180deg) scaleY(-1);
+}
+
+.case-hero__stipple-crop {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.case-hero__stipple img {
+  position: absolute;
+  max-width: none;
+}
+
+.case-hero__stipple--left img {
+  /* Figma fill crop on the 211×288 flower frame. */
+  top: 10.59%;
+  left: -112.78%;
+  width: 327.22%;
+  height: 144.59%;
+}
+
+.case-hero__stipple--right .case-hero__stipple-flip {
+  /* The layout frame shows the full flower cluster, stems down. */
+  transform: none;
+}
+
+.case-hero__stipple--right img {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.case-hero__band {
+  display: flex;
+  justify-content: center;
+  width: calc(100% - 2 * var(--space-case-band-inset));
+  min-height: var(--space-case-band);
+  margin: var(--space-case-band-top) auto 0;
+  padding: var(--space-case-monitor-top) var(--space-4) var(--space-5);
+  background: var(--color-case-band);
+  border-radius: var(--radius-case-band);
+}
+
+.case-hero__monitor {
+  width: min(var(--size-case-monitor), 100%);
+  padding: var(--space-1);
+  background: var(--color-case-monitor);
+  border: 1px solid var(--color-case-monitor-line);
+  border-radius: var(--radius-case-monitor);
+  box-shadow: var(--shadow-case-monitor);
+}
+
+.case-hero__bezel {
+  overflow: hidden;
+  background: var(--color-case-monitor-glass);
+  border-radius: var(--radius-case-bezel);
+}
+
+.case-hero__screen {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 980px) {
+  .case-hero__stage {
+    min-height: 0;
+    padding: calc(var(--space-case-hero-top) * 0.7) var(--space-4) var(--space-5);
+  }
+
+  .case-hero__title {
+    font-size: var(--text-case-title);
+  }
+
+  .case-hero__stipple {
+    display: none;
+  }
+
+  .case-hero__band {
+    width: calc(100% - 2 * var(--space-4));
+    min-height: 0;
+  }
+}

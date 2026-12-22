@@ -113,7 +113,7 @@ export default function ProjectCard({
     <article
       ref={cardRef}
       className="project-card"
-      id={caseStudyHref ? caseStudyHref.replace('#', '') : undefined}
+      id={caseStudyHref?.startsWith('#') ? caseStudyHref.slice(1) : undefined}
     >
       <div className="project-card__copy">
         <div className="project-card__body">

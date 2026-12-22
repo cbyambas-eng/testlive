@@ -170,7 +170,7 @@ export default function Hero({ reduced = false, onArrive, onSkip, onReady }) {
           </h1>
           <p className={`hero__body ${copyClass}`}>
             previously sr. product designer at{' '}
-            <a className="hero__link" href="#wells-fargo">Wells Fargo</a>
+            <a className="hero__link" href="/work/wells-fargo">Wells Fargo</a>
             {' '}
             & before that at VMware. when i{'\u2019'}m OOO, catch me making things.
           </p>

@@ -7,7 +7,13 @@ function readToneText(node) {
   return getComputedStyle(target).getPropertyValue('--tone-text').trim()
 }
 
-export default function Header({ presence = 'shown' }) {
+export default function Header({
+  presence = 'shown',
+  homeHref = '#top',
+  contactHref = '#contact',
+  workHref = '#about',
+  showWork = false,
+}) {
   const headerRef = useRef(null)
   const menuId = useId()
   const filterId = `mark-${useId().replace(/:/g, '')}`
@@ -105,7 +111,7 @@ export default function Header({ presence = 'shown' }) {
   return (
     <header ref={headerRef} className={className} data-tone={tone}>
       <div className="header__inner">
-        <a className="header__brand" href="#top">
+        <a className="header__brand" href={homeHref}>
           <svg
             className="header__mark"
             width="27"
@@ -154,6 +160,15 @@ export default function Header({ presence = 'shown' }) {
             id={menuId}
             className={open ? 'header__links header__links--open' : 'header__links'}
           >
+            {showWork ? (
+              <a
+                className="header__link"
+                href={workHref}
+                onClick={() => setOpen(false)}
+              >
+                work
+              </a>
+            ) : null}
             <a
               className="header__link"
               href="https://www.linkedin.com/in/chuka-byambasuren-98b98a74/"
@@ -174,7 +189,7 @@ export default function Header({ presence = 'shown' }) {
             </a>
           </div>
           <Button
-            href="#contact"
+            href={contactHref}
             tone={tone}
             textColor={buttonColor}
             lineColor={buttonColor}

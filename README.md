@@ -15,7 +15,8 @@ Before every commit, `npm run lint` and `npm run build` both need to pass with n
 
 - `index.html` — document shell and webfonts
 - `src/main.jsx` — mounts the app
-- `src/App.jsx` — header, hero, and selected work
+- `src/App.jsx` — home page, case study routes, header, hero, and selected work
+- `src/data/caseStudies.js` — shared case study template content
 - `src/index.css` — base element styles
 - `src/tokens/tokens.css` — colors, type, spacing, radii, and gradients
 - `src/components/` — one job per component: `Name.jsx` with its own `Name.css`

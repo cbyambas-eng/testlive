@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
+import { setLenis } from '../scroll.js'
 
 function seconds(name, fallback) {
   const raw = getComputedStyle(document.documentElement).getPropertyValue(name).trim()
@@ -16,6 +17,7 @@ export default function SmoothScroll() {
     const stop = () => {
       lenis?.destroy()
       lenis = undefined
+      setLenis(undefined)
     }
 
     const start = () => {
@@ -28,6 +30,7 @@ export default function SmoothScroll() {
         anchors: { duration },
         smoothWheel: true,
       })
+      setLenis(lenis)
     }
 
     const onChange = () => {

@@ -1,3 +1,4 @@
+import { caseStudyPath } from '../data/caseStudies.js'
 import { DiamondGlow } from './BackgroundEffects.jsx'
 import ProjectCard from './ProjectCard.jsx'
 import { useReveal } from './Reveal.jsx'
@@ -12,7 +13,7 @@ const projects = [
       { text: 'guided dashboard', strong: true },
       { text: ' on the 2026 roadmap' },
     ],
-    caseStudyHref: '#wells-fargo',
+    caseStudyHref: caseStudyPath('wells-fargo'),
     mediaSrc: new URL('../assets/case-studies/wells-fargo-developer-portal.mp4', import.meta.url).href,
     posterSrc: new URL('../assets/case-studies/wells-fargo-developer-portal.jpg', import.meta.url).href,
     mediaLabel: 'Wells Fargo developer portal',
@@ -24,7 +25,7 @@ const projects = [
       { text: '43 interviews shaped the page builder for an intranet that reaches ' },
       { text: '35,000 employees', strong: true },
     ],
-    caseStudyHref: '#page-composer',
+    caseStudyHref: caseStudyPath('page-composer'),
     mediaSrc: new URL('../assets/case-studies/vmware-page-composer.mp4', import.meta.url).href,
     posterSrc: new URL('../assets/case-studies/vmware-page-composer.jpg', import.meta.url).href,
     mediaLabel: 'VMware page composer',
@@ -36,7 +37,7 @@ const projects = [
       { text: 'Bringing employee move requests into one platform led to ' },
       { text: '40% faster decisions', strong: true },
     ],
-    caseStudyHref: '#employee-requested-move',
+    caseStudyHref: caseStudyPath('employee-requested-move'),
     mediaSrc: new URL('../assets/case-studies/vmware-employee-requested-move.mp4', import.meta.url).href,
     posterSrc: new URL('../assets/case-studies/vmware-employee-requested-move.jpg', import.meta.url).href,
     mediaLabel: 'VMware employee requested move',
@@ -48,7 +49,7 @@ const projects = [
       { text: 'Designed the machine learning fantasy app pitched to ' },
       { text: '10 investors', strong: true },
     ],
-    caseStudyHref: '#fantasy-football',
+    caseStudyHref: caseStudyPath('fantasy-football'),
     mediaSrc: new URL('../assets/case-studies/fantasy-football-predictor.mp4', import.meta.url).href,
     posterSrc: new URL('../assets/case-studies/fantasy-football-predictor.jpg', import.meta.url).href,
     mediaLabel: 'Fantasy football predictor',
@@ -61,7 +62,7 @@ const projects = [
       { text: '100% accurate', strong: true },
       { text: ' field data' },
     ],
-    caseStudyHref: '#mapscorps',
+    caseStudyHref: caseStudyPath('mapscorps'),
     mediaSrc: new URL('../assets/case-studies/mapscorps.mp4', import.meta.url).href,
     posterSrc: new URL('../assets/case-studies/mapscorps.jpg', import.meta.url).href,
     mediaLabel: 'MapsCorps data collection app',
